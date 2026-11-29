@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-11-29",
+      "titolo": "Notiziario radiofonico del 29 novembre 2026",
+      "descrizione": "Edizione del notiziario radiofonico di domenica 29 novembre 2026 con le ultime notizie di politica, esteri, tecnologia, sanita, ambiente, cronaca e buone notizie.",
+      "filename": "notiziario-2026-11-29.mp3",
+      "descrizione_breve": "29 novembre 2026 - Nessun rischio d'invasione russa, Roberto Vannacci, Tesi per il tumulto contro, Dalla rimonta di Sanchez all'ondata, Safari su iPhone.",
+      "durata_secondi": 431.021474,
+      "dimensione": 6897623,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-11-29T06:12:11.284819+00:00",
+      "guid": "notiziario-2026-11-29"
+    },
+    {
       "data": "2026-11-28",
       "titolo": "Notiziario del 28 novembre 2026",
       "descrizione": "Il notiziario odierno riporta la storica sentenza della Corte internazionale di giustizia sul Myanmar, il fermo della relatrice Onu Francesca Albanese in Costa Rica, le elezioni in Spagna, le tensioni tra governo e magistratura in Italia e un segnale di speranza dal villaggio di Neve Shalom.",
