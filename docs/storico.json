@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-11-30",
+      "titolo": "Notiziario Radiofonico del 30 novembre 2026",
+      "descrizione": "Le principali notizie di oggi, lunedì 30 novembre 2026.",
+      "filename": "notiziario-2026-11-30.mp3",
+      "descrizione_breve": "30 novembre 2026 - Elezioni in Spagna, Svezia Kristersson incassa i sostegni, La Spagna scarica Sànchez, Musk Starlink e la guerra, Dacia Maraini.",
+      "durata_secondi": 492.275578,
+      "dimensione": 7877319,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-11-30T06:14:11.918819+00:00",
+      "guid": "notiziario-2026-11-30"
+    },
+    {
       "data": "2026-11-29",
       "titolo": "Notiziario radiofonico del 29 novembre 2026",
       "descrizione": "Edizione del notiziario radiofonico di domenica 29 novembre 2026 con le ultime notizie di politica, esteri, tecnologia, sanita, ambiente, cronaca e buone notizie.",

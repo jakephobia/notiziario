@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Sun, 29 Nov 2026 06:12:11 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 06:14:11 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario Radiofonico del 30 novembre 2026</title>
+      <description>30 novembre 2026 - Elezioni in Spagna, Svezia Kristersson incassa i sostegni, La Spagna scarica Sànchez, Musk Starlink e la guerra, Dacia Maraini.</description>
+      <pubDate>Mon, 30 Nov 2026 06:14:11 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-11-30</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-11-30/notiziario-2026-11-30.mp3" length="7877319" type="audio/mpeg" />
+      <itunes:duration>00:08:12</itunes:duration>
+      <itunes:summary>30 novembre 2026 - Elezioni in Spagna, Svezia Kristersson incassa i sostegni, La Spagna scarica Sànchez, Musk Starlink e la guerra, Dacia Maraini.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario radiofonico del 29 novembre 2026</title>
       <description>29 novembre 2026 - Nessun rischio d'invasione russa, Roberto Vannacci, Tesi per il tumulto contro, Dalla rimonta di Sanchez all'ondata, Safari su iPhone.</description>
