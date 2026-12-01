@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Mon, 30 Nov 2026 06:14:11 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 06:12:33 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -16,11 +16,27 @@
     </image>
     <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
     <notiziario:categorie>Italia, Mondo, Tecnologia, Scienza e salute, Ambiente, Buone notizie, Cronaca, Approfondimento</notiziario:categorie>
-    <notiziario:modalita>llm</notiziario:modalita>
+    <notiziario:modalita>fallback</notiziario:modalita>
     <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario di martedì 1 dicembre 2026</title>
+      <description>1 dicembre 2026 - Il ruolo del Gambia nella condanna, Nel centrosinistra nuova fumata nera, Intrusione nel cloud dell'US Air Force, Boom delle protesi, La muffa nera può scatenare.</description>
+      <pubDate>Tue, 01 Dec 2026 06:12:33 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-01</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-01/notiziario-2026-12-01.mp3" length="5544689" type="audio/mpeg" />
+      <itunes:duration>00:05:46</itunes:duration>
+      <itunes:summary>1 dicembre 2026 - Il ruolo del Gambia nella condanna, Nel centrosinistra nuova fumata nera, Intrusione nel cloud dell'US Air Force, Boom delle protesi, La muffa nera può scatenare.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>fallback</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario Radiofonico del 30 novembre 2026</title>
       <description>30 novembre 2026 - Elezioni in Spagna, Svezia Kristersson incassa i sostegni, La Spagna scarica Sànchez, Musk Starlink e la guerra, Dacia Maraini.</description>
