@@ -175,6 +175,10 @@ def _system_prompt() -> str:
         "successo, chi o cosa è coinvolto, quando e dove, perché e quali sono "
         "le conseguenze. Non omettere notizie: una voce per ogni posizione del "
         "materiale. "
+        "Scrivi in stile notizia, non in stile racconto: la prima frase di ogni "
+        "voce deve contenere il fatto principale (chi o cosa, dove, quando). "
+        "Non aprire con scene, descrizioni di persone, 'Con il viso...', "
+        "dialoghi, atmosfere o prefissi di agenzia come 'AGI -' o 'ANSA -'. "
         "Ignora pubblicità, contenuti sponsorizzati, promozioni e inviti "
         "all'acquisto: non citarli nel copione. Per "
         "le notizie di copertina cita le testate indicate. Le notizie del blocco "
@@ -245,6 +249,8 @@ Regole di scrittura:
   cosa è successo, chi o cosa è coinvolto, quando e dove, perché, conseguenze
   o effetti. Non inventare gli elementi che il materiale non contiene.
 - Non esprimere opinioni, previsioni o giudizi.
+- Stile notizia, non racconto: apri con il fatto, non con una scena o una
+  persona che aspetta. Niente "Con il viso...", dialoghi o prefissi "AGI -".
 - Per le copertine scrivi "Secondo ANSA e Repubblica..." citando le testate.
 - Varia le transizioni: non ripetere "Parliamo di", "Passiamo a", "Apriamo con",
   "riguarda un altro fatto" o formule equivalenti.
@@ -2066,12 +2072,173 @@ def espandi_copione(
     return copione
 
 
+def riduci_copione(
+    copione: dict[str, Any],
+    selezioni: list[NotiziaSelezionata],
+    target: int,
+    logger: logging.Logger,
+) -> dict[str, Any]:
+    """Riduce un copione troppo lungo, proteggendo almeno una parte delle copertine."""
+    notizie = copione.get("notizie") or []
+    if not notizie or target <= 0:
+        return copione
+    per_posizione = {selezione.ordine: selezione for selezione in selezioni}
+    limiti: dict[int, int] = {}
+    for indice, voce in enumerate(notizie):
+        posizione = voce.get("posizione")
+        if not isinstance(posizione, int):
+            posizione = indice + 1
+        selezione = per_posizione.get(posizione)
+        parole_target = int(getattr(selezione, "parole_target", 0) or 0)
+        copertina = bool(getattr(selezione, "copertina", False))
+        limiti[indice] = max(40, int(parole_target * 0.4)) if copertina else 20
+
+    def totale() -> int:
+        return sum(
+            conta_parole(paragrafo)
+            for voce in notizie
+            for paragrafo in voce.get("paragrafi", [])
+        )
+
+    modificato = False
+    while totale() > target * 1.05:
+        migliore = None
+        for indice, voce in enumerate(notizie):
+            paragrafi = voce.get("paragrafi") or []
+            if not paragrafi:
+                continue
+            for posizione, paragrafo in enumerate(paragrafi):
+                if len(paragrafi) == 1 and len(estrai_frasi(paragrafo)) <= 1:
+                    continue
+                parole = conta_parole(paragrafo)
+                if parole <= limiti[indice]:
+                    continue
+                if migliore is None or parole > migliore[0]:
+                    migliore = (parole, indice, posizione)
+        if migliore is None:
+            break
+        _, indice, posizione = migliore
+        paragrafi = notizie[indice]["paragrafi"]
+        frasi = estrai_frasi(paragrafi[posizione])
+        if len(frasi) > 1:
+            paragrafi[posizione] = " ".join(frasi[:-1])
+        else:
+            paragrafi.pop(posizione)
+        modificato = True
+
+    if not modificato:
+        return copione
+
+    vecchi = [
+        p.strip()
+        for p in re.split(r"\n\s*\n", str(copione.get("testo") or ""))
+        if p.strip()
+    ]
+    _, chiusura = _separa_chiusura(vecchi)
+    chiusura = chiusura or _CHIUSURA_DEFAULT
+    corpo = [
+        paragrafo
+        for voce in notizie
+        for paragrafo in voce.get("paragrafi", [])
+        if paragrafo.strip()
+    ]
+    copione["testo"] = "\n\n".join(corpo + ([chiusura] if chiusura else []))
+    copione["divario_parole"] = max(
+        0, target - conta_parole(copione["testo"])
+    )
+    logger.info(
+        "Riduzione copione: %d parole (target %d).",
+        conta_parole(copione["testo"]),
+        target,
+    )
+    return copione
+
+
+_PREFISSO_AGENZIA_RE = re.compile(
+    r"^(?:AGI|ANSA|ADNKRONOS|ANSA\.IT|AGI\.IT)\s*[-–—:]+\s*",
+    re.IGNORECASE,
+)
+_APERTURA_NARRATIVA_RE = re.compile(
+    r"^(?:con (?:il|la|i|gli|le)\s+(?:viso|occhi|mani|voce|sorriso|lacrime|sguardo)|"
+    r"nel (?:silenzio|freddo|buio|caos)|davanti|mentre|tra\b|sotto\b|sopra\b|"
+    r"accanto|intorno|alla\b|al\b|dalla\b|dallo\b|nella\b|nello\b)",
+    re.IGNORECASE,
+)
+
+
+def sistema_aperture(
+    copione: dict[str, Any],
+    selezioni: list[NotiziaSelezionata],
+    logger: logging.Logger,
+) -> dict[str, Any]:
+    """Trasforma aperture romanzo in aperture da notizia; toglie i prefissi agenzia."""
+    notizie = copione.get("notizie") or []
+    if not notizie:
+        return copione
+    per_posizione = {selezione.ordine: selezione for selezione in selezioni}
+    modificato = False
+    for indice, voce in enumerate(notizie):
+        paragrafi = voce.get("paragrafi") or []
+        if not paragrafi:
+            continue
+        posizione = voce.get("posizione")
+        if not isinstance(posizione, int):
+            posizione = indice + 1
+        selezione = per_posizione.get(posizione)
+        titolo = str(
+            voce.get("titolo")
+            or (getattr(selezione, "titolo", "") if selezione else "")
+        ).strip()
+        primo = str(paragrafi[0]).strip()
+        pulito = _PREFISSO_AGENZIA_RE.sub("", primo).strip()
+        frasi = estrai_frasi(pulito)
+        if not frasi:
+            continue
+        prima = frasi[0].strip()
+        narrativa = bool(_APERTURA_NARRATIVA_RE.search(prima))
+        if not narrativa and pulito == primo:
+            continue
+        if narrativa and titolo and titolo.casefold() not in " ".join(frasi)[:400].casefold():
+            paragrafi[0] = f"{titolo} {pulito}"
+        else:
+            paragrafi[0] = pulito
+        modificato = True
+    if not modificato:
+        return copione
+    vecchi = [
+        p.strip()
+        for p in re.split(r"\n\s*\n", str(copione.get("testo") or ""))
+        if p.strip()
+    ]
+    _, chiusura = _separa_chiusura(vecchi)
+    chiusura = chiusura or _CHIUSURA_DEFAULT
+    corpo = [
+        paragrafo
+        for voce in notizie
+        for paragrafo in voce.get("paragrafi", [])
+        if paragrafo.strip()
+    ]
+    copione["testo"] = "\n\n".join(corpo + ([chiusura] if chiusura else []))
+    copione["divario_parole"] = max(
+        0, int(copione.get("target_parole") or 0) - conta_parole(copione["testo"])
+    )
+    logger.info("Aperture: applicato formato notizia alle copertine/aperture narrative.")
+    return copione
+
+
 def _espandi_e_logga(
     copione: dict[str, Any],
     selezioni: list[NotiziaSelezionata],
     logger: logging.Logger,
 ) -> dict[str, Any]:
-    """Espande il copione già revisionato e registra il totale finale."""
+    """Sistema le aperture, riduce l'eccesso o espande, poi registra il totale."""
+    copione = sistema_aperture(copione, selezioni, logger)
+    copione = riduci_copione(
+        copione,
+        selezioni,
+        int(copione.get("target_parole") or 0),
+        logger,
+    )
     try:
         copione = espandi_copione(copione, selezioni, logger)
     except Exception as exc:  # pragma: no cover - difesa finale
@@ -2380,6 +2547,7 @@ def genera_copione(
     data_riferimento: datetime,
     logger: logging.Logger | None = None,
     usa_llm: bool = True,
+    target_obiettivo: int = 0,
 ) -> dict[str, Any]:
     """Prova la catena Gemini e usa il fallback solo senza JSON validi.
 
@@ -2400,6 +2568,8 @@ def genera_copione(
         materiale = prepara_materiale(selezioni)
         prompt, budget = _prompt_utente(materiale, data_riferimento, impostazioni)
         target = sum(s.parole_target for s in selezioni) + 15
+        if target_obiettivo > 0:
+            target = max(target, int(target_obiettivo) + 15)
         modelli = modelli_llm(impostazioni)
         if not modelli:
             motivo = "nessun modello LLM configurato"

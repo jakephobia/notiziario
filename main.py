@@ -756,6 +756,7 @@ def esegui(
     )
     preset_nome = args.durata or impostazioni["durata_default"]
     preset = impostazioni["preset"][preset_nome]
+    parole_per_minuto = int(impostazioni.get("parole_per_minuto", 145))
     selezioni = seleziona(
         clusters,
         preset=preset,
@@ -763,7 +764,7 @@ def esegui(
         max_notizie=args.notizie,
         logger=logger,
         buone_notizie=esito_buone.notizie,
-        parole_per_minuto=int(impostazioni.get("parole_per_minuto", 145)),
+        parole_per_minuto=parole_per_minuto,
     )
     if not selezioni:
         raise ErroreBloccante(
@@ -791,6 +792,7 @@ def esegui(
         impostazioni,
         data_riferimento,
         logger=logger,
+        target_obiettivo=int(preset["minuti"]) * parole_per_minuto,
     )
     applica_outro(copione, outro)
     aggiungi_incipit(copione, incipit)

@@ -31,6 +31,7 @@ from notiziario.copione import (
     modelli_llm,
     prepara_materiale,
     prova_llm,
+    sistema_aperture,
 )
 from notiziario.incipit import aggiungi_incipit
 from notiziario.outro import applica_outro, risolvi_outro
@@ -490,6 +491,29 @@ def test_fallback_non_ripete_il_titolo_nella_prima_frase_fonte():
     testo = _paragrafo_copertina(selezione, 0)
     assert "nome scelto" not in testo
     assert testo.count("Barigelli") == 1
+
+
+def test_apertura_romanzata_diventa_notizia():
+    copione = {
+        "target_parole": 100,
+        "testo": (
+            "AGI - Con il viso arrossato dal freddo, Lyuba aspetta un pasto.\n\n"
+            "La città è senza corrente.\n\nQueste erano le notizie di oggi."
+        ),
+        "notizie": [
+            {
+                "posizione": 1,
+                "titolo": "A Kiev tra fame e blackout",
+                "paragrafi": [
+                    "AGI - Con il viso arrossato dal freddo, Lyuba aspetta un pasto."
+                ],
+            }
+        ],
+    }
+    copione = sistema_aperture(copione, [], modulo_copione.logging.getLogger("test"))
+    testo = copione["notizie"][0]["paragrafi"][0]
+    assert testo.startswith("A Kiev tra fame e blackout")
+    assert "AGI -" not in testo
 
 
 def test_fallback_buone_notizie_in_chiusura():
