@@ -25,6 +25,7 @@ from notiziario.copione import (
     _rimuovi_apertura,
     _system_prompt,
     blocchi_per_tts,
+    espandi_copione,
     genera_copione,
     migliora_completezza,
     modelli_llm,
@@ -1220,3 +1221,203 @@ def test_migliora_completezza_non_incolla_titolo_e_prima_frase():
     assert any(p.startswith("Il 20 novembre 2026") for p in paragrafi)
     assert all("Riforma scuola approvata Il" not in p for p in paragrafi)
     assert risultato["qualita"]["aggiunte"] == 2
+
+
+def test_espandi_copione_aggiunge_frasi_nuove_fino_al_target():
+    copertina = crea_cluster(
+        [
+            crea_articolo(
+                "Terremoto in Giappone, scossa di magnitudo 7.2",
+                fonte="ANSA",
+                categoria="mondo",
+                sommario=(
+                    "Un terremoto di magnitudo 7.2 ha colpito la costa del "
+                    "Giappone. L'epicentro è stato localizzato a 30 chilometri "
+                    "da Sendai. Le autorità hanno emesso un'allerta tsunami per "
+                    "3 prefetture. I treni ad alta velocità sono stati sospesi "
+                    "tra Tokyo e Sendai. Non risultano vittime nelle prime ore "
+                    "dopo la scossa. La centrale di Fukushima 1 non ha riportato "
+                    "danni, secondo Tepco. Circa 2000 persone hanno lasciato le "
+                    "zone costiere."
+                ),
+                ore_fa=1,
+            ),
+            crea_articolo(
+                "Giappone, scossa 7.2: allerta tsunami",
+                fonte="Repubblica",
+                categoria="mondo",
+                sommario=(
+                    "La scossa è stata registrata alle 14:46 ora locale. Il "
+                    "governo ha attivato un centro di crisi a Tokyo. Circa 2000 "
+                    "persone hanno lasciato le zone costiere. Le autorità hanno "
+                    "chiesto di non avvicinarsi al mare. Un terremoto di "
+                    "magnitudo 7.2 ha colpito la costa del Giappone."
+                ),
+                ore_fa=1.1,
+            ),
+        ]
+    )
+    secondaria = crea_cluster(
+        [
+            crea_articolo(
+                "Manovra, fondi per la scuola",
+                fonte="Il Sole 24 Ore",
+                categoria="economia",
+                sommario=(
+                    "Il governo ha approvato 500 milioni per i laboratori "
+                    "scolastici. Il ministro dell'Istruzione ha firmato il "
+                    "decreto a Roma. Le scuole riceveranno i fondi entro marzo "
+                    "2027. I sindacati chiedono più tempo per le assunzioni."
+                ),
+                ore_fa=2,
+            )
+        ]
+    )
+    selezioni = [
+        NotiziaSelezionata(copertina, True, 1, 60),
+        NotiziaSelezionata(secondaria, False, 2, 40),
+    ]
+    copione = {
+        "testo": (
+            "Un terremoto ha colpito il Giappone.\n\n"
+            "Il governo ha approvato i fondi per la scuola.\n\n"
+            "Per oggi è tutto. A domani."
+        ),
+        "notizie": [
+            {
+                "posizione": 1,
+                "titolo": "Terremoto in Giappone, scossa di magnitudo 7.2",
+                "categoria": "Mondo",
+                "fonti": ["ANSA", "Repubblica"],
+                "testo": "Un terremoto ha colpito il Giappone.",
+                "paragrafi": ["Un terremoto ha colpito il Giappone."],
+            },
+            {
+                "posizione": 2,
+                "titolo": "Manovra, fondi per la scuola",
+                "categoria": "Economia",
+                "fonti": ["Il Sole 24 Ore"],
+                "testo": "Il governo ha approvato i fondi per la scuola.",
+                "paragrafi": [
+                    "Il governo ha approvato i fondi per la scuola."
+                ],
+            },
+        ],
+        "target_parole": 115,
+        "divario_parole": 115 - 13,
+    }
+
+    risultato = espandi_copione(copione, selezioni, LOGGER)
+
+    testo = risultato["testo"]
+    parole_copertina = conta_parole(
+        " ".join(risultato["notizie"][0]["paragrafi"])
+    )
+    assert parole_copertina >= 54  # almeno il 90% del target della copertina
+    assert "Sendai" in testo
+    assert testo.count("2000 persone") == 1
+    assert testo.rstrip().endswith("Per oggi è tutto. A domani.")
+    assert risultato["espansione"]["aggiunte"] > 0
+    assert risultato["divario_parole"] == max(
+        0, risultato["target_parole"] - conta_parole(testo)
+    )
+    atteso = "\n\n".join(
+        [
+            paragrafo
+            for voce in risultato["notizie"]
+            for paragrafo in voce["paragrafi"]
+        ]
+        + ["Per oggi è tutto. A domani."]
+    )
+    assert testo == atteso
+
+
+def test_copione_llm_corto_conservato_invece_del_fallback(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    sommario_lungo = " ".join(
+        [
+            "Il governo ha approvato un piano da 2 miliardi per la scuola.",
+            "Il piano prevede 500 milioni per i laboratori.",
+            "Altri 300 milioni andranno alla formazione dei docenti.",
+            "Il ministro ha firmato il decreto a Roma il 3 dicembre 2026.",
+            "Le scuole riceveranno i fondi entro marzo 2027.",
+            "I sindacati hanno chiesto un incontro al ministero.",
+            "Le associazioni delle famiglie chiedono più trasparenza.",
+            "Il Parlamento discuterà il piano la prossima settimana.",
+            "Il voto finale è atteso entro la fine dell'anno.",
+            "La spesa complessiva vale circa 30 miliardi di euro.",
+            "Il piano coinvolge 8 regioni e 1200 scuole.",
+            "Sono previsti 40 nuovi corsi di formazione.",
+            "Il fondo vale 700 milioni per il 2027.",
+            "Il ministero ha stanziato 250 milioni per le periferie.",
+            "Le università riceveranno 90 milioni per la ricerca.",
+            "Il decreto prevede 15 milioni per le mense scolastiche.",
+            "La Commissione europea ha approvato il piano il 5 novembre.",
+            "Il presidente del Consiglio ha annunciato 3 nuove misure.",
+            "Il testo è stato approvato con 320 voti favorevoli.",
+            "Il piano durerà 4 anni e sarà verificato ogni 12 mesi.",
+        ]
+    )
+    articolo = crea_articolo(
+        "Scuola, piano da 2 miliardi approvato",
+        fonte="ANSA",
+        categoria="italia",
+        sommario=sommario_lungo,
+    )
+    selezione = NotiziaSelezionata(
+        crea_cluster([articolo]), True, 1, 240
+    )
+    testo_corto = " ".join(
+        [
+            "Il governo ha approvato il piano per la scuola.",
+            "Il provvedimento prevede nuovi fondi per i laboratori.",
+            "Il ministro ha firmato il decreto dopo la riunione.",
+            "Le scuole riceveranno le risorse nei prossimi mesi.",
+            "I sindacati chiedono un confronto con il ministero.",
+            "Il Parlamento discuterà il testo nelle prossime settimane.",
+            "Le famiglie attendono chiarimenti sulle spese.",
+            "Il piano sarà finanziato con risorse nazionali.",
+            "Il voto finale è atteso entro la fine dell'anno.",
+            "Il governo difende le scelte fatte finora.",
+        ]
+    )
+    risposta = __import__("json").dumps(
+        {
+            "titolo_episodio": "Notiziario di prova",
+            "descrizione": "Le notizie di prova.",
+            "testo": testo_corto,
+            "notizie": [
+                {
+                    "posizione": 1,
+                    "titolo": "Scuola, piano approvato",
+                    "categoria": "Italia",
+                    "fonti": ["ANSA"],
+                    "testo": testo_corto,
+                }
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+    def finto(prompt, system, impostazioni, api_key, logger, modello=None, **kwargs):
+        if "Copione da rivedere:" in prompt:
+            raise RuntimeError("revisione fuori dal test")
+        return risposta
+
+    monkeypatch.setattr(modulo_copione, "_chiama_gemini", finto)
+    copione = genera_copione(
+        [selezione],
+        carica_impostazioni(),
+        datetime(2026, 11, 22, 7, 0),
+        logger=LOGGER,
+    )
+
+    assert copione["modalita"] == "llm"
+    assert copione["motivo_fallback"] is None
+    assert "troppo corto" in (copione["motivo_modello"] or "")
+    assert conta_parole(copione["testo"]) > conta_parole(testo_corto)
+    assert copione["divario_parole"] < (
+        copione["target_parole"] - conta_parole(testo_corto)
+    )
+    assert copione["espansione"]["aggiunte"] > 0
+

@@ -333,8 +333,8 @@ def test_rifinisci_copione_chiusura_invalida_tiene_l_originale(monkeypatch):
 
 
 def test_rifinisci_copione_accetta_taglio_al_70_percento(monkeypatch):
-    # Totale al 68% (sotto la vecchia soglia 0.70) ma ogni notizia resta
-    # sopra il 50%: la revisione va applicata, non scartata.
+    # Il copione è già sopra target: il taglio al 68% resta applicabile
+    # perché ogni notizia resta sopra il 50%.
     monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
     risposta = json.dumps(
         {
@@ -351,8 +351,10 @@ def test_rifinisci_copione_accetta_taglio_al_70_percento(monkeypatch):
         "_chiama_gemini",
         lambda *args, **kwargs: risposta,
     )
+    originale = copione_da_rivedere()
+    originale["target_parole"] = 10
     risultato = rifinisci_copione(
-        copione_da_rivedere(), impostazioni_revisione(), LOGGER
+        originale, impostazioni_revisione(), LOGGER
     )
 
     assert risultato["revisione"]["applicata"] is True
@@ -385,6 +387,7 @@ def test_rifinisci_copione_scarta_solo_la_notizia_dimezzata(monkeypatch):
         lambda *args, **kwargs: risposta,
     )
     originale = copione_da_rivedere()
+    originale["target_parole"] = 10
     risultato = rifinisci_copione(
         originale, impostazioni_revisione(), LOGGER
     )
@@ -797,4 +800,36 @@ def test_chiama_gemini_default_invariati(monkeypatch):
     assert (
         configurazione["maxOutputTokens"]
         == impostazioni["llm"]["max_output_tokens"]
+    )
+
+
+def test_rifinisci_copione_rifiuta_taglio_sotto_il_95_sotto_target(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    risposta = json.dumps(
+        {
+            "chiusura": "Per oggi è tutto. A domani.",
+            "notizie": [
+                {"posizione": 1, "paragrafi": ["Nicolas Sarkozy assolto."]},
+                {"posizione": 2, "paragrafi": ["La sorveglianza resta limitata."]},
+            ],
+        },
+        ensure_ascii=False,
+    )
+    monkeypatch.setattr(
+        modulo_revisione,
+        "_chiama_gemini",
+        lambda *args, **kwargs: risposta,
+    )
+    originale = copione_da_rivedere()  # target 40, originale pulito 19 parole
+    risultato = rifinisci_copione(
+        originale, impostazioni_revisione(), LOGGER
+    )
+
+    assert risultato["revisione"]["applicata"] is False
+    assert "95%" in risultato["revisione"]["motivo"]
+    assert risultato["revisione"]["parole_dopo"] == 19
+    assert risultato["testo"] == (
+        "L'ex presidente della Repubblica. Nicolas Sarkozy.\n\n"
+        "Resta indietro la tutela contro la sorveglianza.\n\n"
+        "Per oggi è tutto. A domani."
     )

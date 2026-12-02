@@ -42,7 +42,7 @@ def test_workflow_anteprima_velocita_110():
     assert 'default: "1.1"' in testo
 
 
-def test_workflow_durata_coerente_con_config():
+def test_workflow_durata_dalla_config_ignora_input_stale():
     percorso = ROOT / ".github" / "workflows" / "notiziario.yml"
     dati = yaml.safe_load(percorso.read_text(encoding="utf-8"))
     eventi = dati.get("on") or dati.get(True)
@@ -51,14 +51,17 @@ def test_workflow_durata_coerente_con_config():
     )
     attesa = config["durata_default"]
     input_durata = eventi["workflow_dispatch"]["inputs"]["durata"]
-    assert input_durata["default"] == attesa
     assert attesa in input_durata["options"]
     passo = next(
         p
         for p in dati["jobs"]["episodio"]["steps"]
         if p.get("name") == "Genera episodio"
     )
-    assert f"|| '{attesa}'" in passo["run"]
+    run = passo["run"]
+    assert "github.event.inputs.durata" not in run
+    assert "carica_impostazioni()['durata_default']" in run
+    assert '--durata "$DURATA"' in run
+    assert "Ignorata" in input_durata["description"]
 
 
 def test_workflow_orario_e_dispatch_manuale():
@@ -153,15 +156,13 @@ def test_workflow_prove_voci_google():
     assert "git push" not in testo
     assert "git commit" not in testo
 
-def test_dashboard_workflow_passa_taglio_e_durata():
+def test_dashboard_workflow_passa_taglio_e_durata_ignorata():
     percorso = ROOT / ".github" / "workflows" / "dashboard.yml"
     dati = yaml.safe_load(percorso.read_text(encoding="utf-8"))
     eventi = dati.get("on") or dati.get(True)
     inputs = eventi["workflow_dispatch"]["inputs"]
-    config = json.loads(
-        (ROOT / "config" / "impostazioni.json").read_text(encoding="utf-8-sig")
-    )
-    assert inputs["durata"]["default"] == config["durata_default"]
+    assert "Ignorata" in inputs["durata"]["description"]
+    assert "durata_default" in inputs["durata"]["description"]
     assert "adesso" in inputs
     passo = next(
         p

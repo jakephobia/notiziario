@@ -12,6 +12,7 @@ from .categorie import CATEGORIE_IDS, label_categoria
 from .classificazione import CATEGORIE_OVERLAY_SET
 from .clustering import Cluster
 from .testi import (
+    conta_parole,
     estrai_nomi_propri,
     normalizza_titolo,
     sequenza_significativa,
@@ -226,6 +227,34 @@ def _cluster_ammesso(
     return overlay <= attive
 
 
+def _parole_sommario(cluster: Cluster) -> int:
+    """Parole del sommario più ricco del cluster."""
+    return max(
+        (conta_parole(articolo.sommario) for articolo in cluster.articoli),
+        default=0,
+    )
+
+
+def _copertina_con_materiale(cluster: Cluster) -> bool:
+    """Vero se la notizia ha materiale sufficiente per una copertina.
+
+    Vale il numero di fonti oppure un sommario lungo: il paywall non conta,
+    conta solo quanto materiale c'è davvero.
+    """
+    return cluster.numero_fonti >= 2 or _parole_sommario(cluster) >= 60
+
+
+def _ha_duplicato_nel_pool(
+    cluster: Cluster, pool: list[Cluster], soglia: float
+) -> bool:
+    """Vero se un altro candidato del pool racconta lo stesso evento."""
+    return any(
+        altro is not cluster
+        and _duplicato_di(cluster, [altro], soglia) is not None
+        for altro in pool
+    )
+
+
 def _seleziona_copertine(
     clusters: list[Cluster],
     basi_ammesse: set[str],
@@ -235,8 +264,15 @@ def _seleziona_copertine(
     categorie: dict[int, str],
     etichette: dict[int, set[str]],
     notiziabilita: dict[int, int],
+    logger: logging.Logger | None = None,
 ) -> list[Cluster]:
-    """Copertine per notiziabilità, poi fonti, poi freschezza."""
+    """Copertine per notiziabilità, privilegiando chi ha materiale sufficiente.
+
+    Primo passaggio: cluster multi-fonte o con sommario ricco (>= 60 parole).
+    Se non bastano, secondo passaggio senza vincolo per riempire i posti,
+    con un warning esplicito.
+    """
+    logger = logger or logging.getLogger("notiziario")
     candidati = [
         cluster
         for cluster in clusters
@@ -255,11 +291,33 @@ def _seleziona_copertine(
         )
     )
     copertine: list[Cluster] = []
+    ids_copertine: set[str] = set()
+
+    def aggiungi(cluster: Cluster) -> None:
+        if len(copertine) >= quante or cluster.id in ids_copertine:
+            return
+        if _compatibile(cluster, copertine, soglia):
+            copertine.append(cluster)
+            ids_copertine.add(cluster.id)
+
     for cluster in candidati:
         if len(copertine) >= quante:
             break
-        if _compatibile(cluster, copertine, soglia):
-            copertine.append(cluster)
+        if _copertina_con_materiale(cluster):
+            aggiungi(cluster)
+
+    if len(copertine) < quante:
+        logger.warning(
+            "Copertine: materiale sufficiente per %d su %d richieste; "
+            "uso il fallback senza vincolo per le restanti.",
+            len(copertine),
+            quante,
+        )
+        for cluster in candidati:
+            if len(copertine) >= quante:
+                break
+            if not _copertina_con_materiale(cluster):
+                aggiungi(cluster)
     return copertine
 
 
@@ -334,6 +392,7 @@ def seleziona(
         categorie_origine,
         etichette_origine,
         notiziabilita_origine,
+        logger=logger,
     )
     scelti: list[Cluster] = list(copertine)
     for cluster in copertine:
@@ -390,9 +449,15 @@ def seleziona(
         base = categorie_origine.get(id(cluster), cluster.categoria)
         if base in per_categoria:
             per_categoria[base].append(cluster)
-    # Per le secondarie meglio partire dalle notizie più rilevanti; il numero
-    # di fonti e il materiale disponibile rompono la parità.
-    for lista in per_categoria.values():
+    # Per le secondarie meglio partire dalle notizie più rilevanti; numero di
+    # fonti e lunghezza del sommario rompono la parità. Le notizie con
+    # sommario molto corto finiscono in un secondo passaggio.
+    soglia_secondaria_corta = 20
+    tutti_secondari = [
+        cluster for lista in per_categoria.values() for cluster in lista
+    ]
+    per_categoria_corte: dict[str, list[Cluster]] = {c: [] for c in generali}
+    for base, lista in per_categoria.items():
         lista.sort(
             key=lambda cluster: (
                 -notiziabilita_origine.get(id(cluster), cluster.notiziabilita),
@@ -400,6 +465,19 @@ def seleziona(
                 -len(cluster.sommario),
             )
         )
+        materiali: list[Cluster] = []
+        corte: list[Cluster] = []
+        for cluster in lista:
+            if _parole_sommario(cluster) >= soglia_secondaria_corta:
+                materiali.append(cluster)
+            elif _ha_duplicato_nel_pool(cluster, tutti_secondari, soglia_duplicati):
+                # Un duplicato non è un'alternativa: resta nel pool principale
+                # per non cambiare la notizia rappresentante dell'evento.
+                materiali.append(cluster)
+            else:
+                corte.append(cluster)
+        per_categoria[base] = materiali
+        per_categoria_corte[base] = corte
 
     target_parole = int(preset.get("minuti", 0)) * max(1, parole_per_minuto)
     parole_fisse = (
@@ -433,31 +511,47 @@ def seleziona(
         len(positive),
     )
     secondarie: list[Cluster] = []
-    while len(secondarie) < posti_secondarie:
-        progresso = False
-        for categoria in generali:
-            if len(secondarie) >= posti_secondarie:
+
+    def _pesca_secondarie(pool: dict[str, list[Cluster]]) -> None:
+        nonlocal assorbiti
+        while len(secondarie) < posti_secondarie:
+            progresso = False
+            for categoria in generali:
+                if len(secondarie) >= posti_secondarie:
+                    break
+                lista = pool[categoria]
+                while lista:
+                    candidato = lista.pop(0)
+                    if candidato.id in consumati:
+                        continue
+                    duplicato = _duplicato_di(candidato, scelti, soglia_duplicati)
+                    if duplicato is not None:
+                        if _assorbi(duplicato, candidato):
+                            assorbiti += 1
+                        consumati.add(candidato.id)
+                        continue
+                    secondarie.append(candidato)
+                    scelti.append(candidato)
+                    assorbiti += _assorbi_duplicati(
+                        candidato,
+                        tutti_candidati,
+                        scelti,
+                        consumati,
+                        soglia_duplicati,
+                    )
+                    progresso = True
+                    break
+            if not progresso:
                 break
-            lista = per_categoria[categoria]
-            while lista:
-                candidato = lista.pop(0)
-                if candidato.id in consumati:
-                    continue
-                duplicato = _duplicato_di(candidato, scelti, soglia_duplicati)
-                if duplicato is not None:
-                    if _assorbi(duplicato, candidato):
-                        assorbiti += 1
-                    consumati.add(candidato.id)
-                    continue
-                secondarie.append(candidato)
-                scelti.append(candidato)
-                assorbiti += _assorbi_duplicati(
-                    candidato, tutti_candidati, scelti, consumati, soglia_duplicati
-                )
-                progresso = True
-                break
-        if not progresso:
-            break
+
+    _pesca_secondarie(per_categoria)
+    if len(secondarie) < posti_secondarie and any(per_categoria_corte.values()):
+        logger.info(
+            "Secondarie: uso notizie con sommario sotto %d parole solo perché "
+            "mancano alternative.",
+            soglia_secondaria_corta,
+        )
+        _pesca_secondarie(per_categoria_corte)
 
     selezionate: list[NotiziaSelezionata] = []
     for indice, cluster in enumerate(copertine, start=1):

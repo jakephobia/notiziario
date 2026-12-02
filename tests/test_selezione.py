@@ -5,6 +5,29 @@ from notiziario.config import carica_impostazioni
 from notiziario.selezione import seleziona
 
 
+SOMMARIO_LUNGO_NEUTRO = (
+    "La giornata si è aperta con una lieve crescita dei listini. "
+    "Gli operatori hanno seguito l'andamento delle principali piazze europee. "
+    "Nel pomeriggio gli scambi sono rimasti regolari. "
+    "Gli analisti hanno commentato la seduta con prudenza. "
+    "Le prospettive per le prossime settimane restano incerte. "
+    "I risparmiatori attendono i prossimi dati economici."
+)
+
+SOMMARIO_RICCO = (
+    "Il governo ha approvato la manovra dopo una lunga discussione. "
+    "Il testo prevede fondi per la scuola, la sanità e i trasporti. "
+    "Sono previsti 500 milioni per i laboratori e 300 milioni per le famiglie. "
+    "La discussione in Parlamento continuerà nelle prossime settimane. "
+    "Il voto finale è atteso entro la fine dell'anno. "
+    "Le opposizioni hanno chiesto modifiche al testo. "
+    "Il ministro dell'Economia ha difeso le scelte del governo. "
+    "Le associazioni dei consumatori chiedono più chiarezza. "
+    "I sindacati hanno annunciato un incontro con il governo. "
+    "La manovra vale circa 30 miliardi di euro."
+)
+
+
 def multi(titolo, fonti, categoria, ore_fa=1):
     return crea_cluster(
         [
@@ -40,8 +63,8 @@ def test_copertine_rispettano_categorie_attive():
             "cultura",
             3,
         ),
-        crea_cluster([crea_articolo("Notizia Italia", categoria="italia", ore_fa=1)]),
-        crea_cluster([crea_articolo("Notizia Mondo", categoria="mondo", ore_fa=2)]),
+        multi("Notizia Italia", ["ANSA", "Repubblica"], "italia", 1),
+        multi("Notizia Mondo", ["ANSA", "Il Post"], "mondo", 2),
         crea_cluster([crea_articolo("Notizia Economia", categoria="economia", ore_fa=3)]),
         crea_cluster(
             [crea_articolo("Notizia Tecnologia", categoria="tecnologia", ore_fa=4)]
@@ -301,7 +324,14 @@ def test_copertine_scelte_per_notiziabilita_non_per_fonti():
         1,
     )
     italia = crea_cluster(
-        [crea_articolo("Governo approva la manovra", categoria="italia", ore_fa=5)]
+        [
+            crea_articolo(
+                "Governo approva la manovra",
+                categoria="italia",
+                sommario=SOMMARIO_RICCO,
+                ore_fa=5,
+            )
+        ]
     )
     scelte = seleziona(
         [cultura, italia],
@@ -404,4 +434,159 @@ def test_notizia_selezionata_espone_le_etichette_multiple():
     assert selezione.categoria == "mondo"
     assert {"mondo", "cronaca"} <= selezione.categorie
     assert selezione.notiziabilita == 4
+
+
+def _preset_con_copertine(quante: int = 1) -> dict:
+    return {
+        **carica_impostazioni()["preset"]["standard"],
+        "copertine": quante,
+        "buone_notizie": 0,
+    }
+
+
+def test_copertina_single_source_corta_non_scelta_se_esiste_multi_fonte():
+    preset = _preset_con_copertine(1)
+    importante_corta = crea_cluster(
+        [
+            crea_articolo(
+                "Governo approva la manovra",
+                categoria="italia",
+                sommario="Il governo ha approvato la manovra.",
+                ore_fa=1,
+            )
+        ]
+    )
+    materiale = multi(
+        "Premio Strega, la dozzina",
+        ["ANSA", "Repubblica"],
+        "cultura",
+        2,
+    )
+    scelte = seleziona(
+        [importante_corta, materiale],
+        preset,
+        ["italia", "cultura", "cronaca"],
+        max_notizie=2,
+    )
+    assert scelte[0].copertina
+    assert scelte[0].titolo == "Premio Strega, la dozzina"
+
+
+def test_copertina_single_source_corta_scelta_senza_alternative():
+    preset = _preset_con_copertine(1)
+    unica = crea_cluster(
+        [
+            crea_articolo(
+                "Governo approva la manovra",
+                categoria="italia",
+                sommario="Il governo ha approvato la manovra.",
+                ore_fa=1,
+            )
+        ]
+    )
+    scelte = seleziona(
+        [unica], preset, ["italia", "cronaca"], max_notizie=1
+    )
+    assert scelte and scelte[0].copertina
+    assert scelte[0].titolo == "Governo approva la manovra"
+
+
+def test_copertina_single_source_con_sommario_ricco_e_ammessa():
+    preset = _preset_con_copertine(1)
+    ricca = crea_cluster(
+        [
+            crea_articolo(
+                "Governo approva la manovra",
+                categoria="italia",
+                sommario=SOMMARIO_RICCO,
+                ore_fa=1,
+            )
+        ]
+    )
+    materiale = multi(
+        "Premio Strega, la dozzina",
+        ["ANSA", "Repubblica"],
+        "cultura",
+        2,
+    )
+    scelte = seleziona(
+        [ricca, materiale],
+        preset,
+        ["italia", "cultura", "cronaca"],
+        max_notizie=2,
+    )
+    assert scelte[0].copertina
+    assert scelte[0].titolo == "Governo approva la manovra"
+
+
+def test_secondaria_con_sommario_corto_non_scelta_se_ce_un_alternativa():
+    preset = {
+        **carica_impostazioni()["preset"]["standard"],
+        "copertine": 0,
+        "secondarie": 1,
+        "max_notizie": 1,
+        "buone_notizie": 0,
+    }
+    corta = crea_cluster(
+        [
+            crea_articolo(
+                "Governo approva la manovra",
+                fonte="ANSA",
+                categoria="italia",
+                sommario="Il governo ha approvato la manovra.",
+                ore_fa=1,
+            ),
+            crea_articolo(
+                "Governo approva la manovra",
+                fonte="Repubblica",
+                categoria="italia",
+                sommario="Il governo ha approvato la manovra.",
+                ore_fa=1.1,
+            ),
+        ]
+    )
+    lunga = crea_cluster(
+        [
+            crea_articolo(
+                "La Borsa di Milano chiude in rialzo",
+                categoria="economia",
+                sommario=SOMMARIO_LUNGO_NEUTRO,
+                ore_fa=2,
+            )
+        ]
+    )
+    scelte = seleziona(
+        [corta, lunga],
+        preset,
+        ["italia", "economia", "cronaca"],
+        max_notizie=1,
+    )
+    assert len(scelte) == 1
+    assert scelte[0].titolo == "La Borsa di Milano chiude in rialzo"
+
+
+def test_secondaria_con_sommario_corto_scelta_solo_senza_alternative():
+    preset = {
+        **carica_impostazioni()["preset"]["standard"],
+        "copertine": 0,
+        "secondarie": 1,
+        "max_notizie": 1,
+        "buone_notizie": 0,
+    }
+    corta = crea_cluster(
+        [
+            crea_articolo(
+                "La Borsa di Milano chiude in rialzo",
+                categoria="economia",
+                sommario="Piazza Affari chiude in rialzo.",
+                ore_fa=1,
+            )
+        ]
+    )
+    scelte = seleziona(
+        [corta], preset, ["economia", "cronaca"], max_notizie=1
+    )
+    assert len(scelte) == 1
+    assert scelte[0].titolo == "La Borsa di Milano chiude in rialzo"
+
 

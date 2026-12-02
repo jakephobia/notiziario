@@ -337,7 +337,8 @@ def test_copione_e_md_elencano_le_fonti_assorbite(tmp_path):
     data = datetime(2026, 11, 23, 7, 0, tzinfo=timezone.utc)
     copione = genera_copione(scelte, impostazioni, data, usa_llm=False)
     sezioni, transizioni = sezioni_tts_strutturate(copione)
-    assert len(sezioni) == 1
+    assert sezioni
+    assert len(copione["notizie"]) == 1
     assert transizioni == []
     assert set(copione["notizie"][0]["fonti"]) == {
         "ANSA",

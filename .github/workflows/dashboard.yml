@@ -13,7 +13,7 @@ on:
         default: true
         type: boolean
       durata:
-        description: "Durata dell'episodio"
+        description: "Ignorata: il notiziario usa durata_default da config/impostazioni.json"
         required: true
         default: completo
         type: choice

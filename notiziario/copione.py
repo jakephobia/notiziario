@@ -7,6 +7,7 @@ import logging
 import os
 import re
 import time
+from collections.abc import Iterator
 from datetime import datetime
 from typing import Any
 
@@ -47,6 +48,14 @@ class LlmError(Exception):
 
 class _CopioneInInglese(LlmError):
     """Il modello ha risposto con frasi inglesi: si prova il successivo."""
+
+
+class _CopioneCorto(LlmError):
+    """Il copione è valido ma corto: va conservato come candidato migliore."""
+
+    def __init__(self, messaggio: str, copione: dict[str, Any]):
+        super().__init__(messaggio)
+        self.copione = copione
 
 
 def modelli_llm(impostazioni: dict[str, Any]) -> list[str]:
@@ -548,7 +557,7 @@ def _lunghezza_ai_adeguata(
     selezioni: list[NotiziaSelezionata],
     target: int,
 ) -> bool:
-    """Un copione AI troppo corto non è accettabile: riprova o usa il fallback."""
+    """Vero se il copione AI è abbastanza lungo per il materiale disponibile."""
     materiale = _materiale_caratteri(selezioni)
     if materiale < 800:
         return True
@@ -1711,6 +1720,279 @@ def migliora_completezza(
     return copione
 
 
+_ESPANSIONE_ESCLUSE_RE = re.compile(
+    r"\b(?:leggi\s+anche|articolo\s+correlato|riproduzione\s+riservata|"
+    r"tutti\s+i\s+diritti\s+riservati|fonte\s*:|sponsorizzato|"
+    r"pubblicità|iscriviti|newsletter|abbonati|abbonamento|"
+    r"clicca\s+qui|scopri\s+di\s+più)\b",
+    re.IGNORECASE,
+)
+
+
+def _frasi_da_espandere(
+    testo_materiale: str,
+    entita_esistenti: set[str],
+    frasi_esistenti: list[str],
+) -> Iterator[tuple[str, set[str]]]:
+    """Genera (frase, entità) con almeno un nome, numero o entità nuova.
+
+    Non aggiorna gli insiemi: lo fa il chiamante solo quando accetta la frase,
+    così i candidati scartati per budget non bloccano le notizie successive.
+    """
+    for grezza in estrai_frasi(testo_materiale):
+        frase = re.sub(r"\s+", " ", grezza).strip().strip('"“”')
+        if conta_parole(frase) < 5:
+            continue
+        if _copione_ha_inglese(frase):
+            continue
+        if _ESPANSIONE_ESCLUSE_RE.search(frase):
+            continue
+        entita = _entita_frase(frase)
+        if not (entita - entita_esistenti):
+            continue
+        frase = _normalizza_blocco(_come_frase(frase))
+        if not frase:
+            continue
+        if any(
+            similarita_testi(frase, esistente) >= 0.85
+            for esistente in frasi_esistenti
+        ):
+            continue
+        yield frase, entita
+
+
+def espandi_copione(
+    copione: dict[str, Any],
+    selezioni: list[NotiziaSelezionata],
+    logger: logging.Logger | None = None,
+) -> dict[str, Any]:
+    """Espande ogni notizia sotto target con altre frasi del suo materiale.
+
+    Usa solo frasi già presenti nei contenuti o nei sommari delle fonti e le
+    aggiunge solo se portano almeno un nome, un numero o un'entità nuova.
+    Va chiamata dopo la revisione, così le frasi aggiunte non vengono tagliate.
+    """
+    logger = logger or logging.getLogger("notiziario")
+    notizie = copione.get("notizie")
+    if not isinstance(notizie, list) or not notizie:
+        return copione
+
+    materiale = prepara_materiale(selezioni)
+    targets = {s.ordine: int(s.parole_target) for s in selezioni}
+    copertine = {s.ordine for s in selezioni if s.copertina}
+
+    # Frasi ed entità già presenti in tutto il copione: niente ripetizioni.
+    frasi_esistenti: list[str] = []
+    entita_esistenti: set[str] = set()
+    for voce in notizie:
+        if not isinstance(voce, dict):
+            continue
+        titolo = str(voce.get("titolo") or "").strip()
+        if titolo:
+            frasi_esistenti.append(titolo)
+            entita_esistenti.update(_entita_frase(titolo))
+        for paragrafo in _paragrafi_della_notizia(voce):
+            frasi_esistenti.extend(estrai_frasi(paragrafo))
+            entita_esistenti.update(_entita_frase(paragrafo))
+
+    aggiunte: list[tuple[dict[str, Any], list[str], list[str], str]] = []
+    totale_aggiunte = 0
+    for indice, voce in enumerate(notizie, start=1):
+        if not isinstance(voce, dict):
+            continue
+        indice_materiale, voce_materiale = _indice_materiale(
+            voce, indice, materiale, selezioni
+        )
+        try:
+            posizione = int(voce.get("posizione"))  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            posizione = 0
+        if posizione < 1:
+            try:
+                posizione = int(voce_materiale.get("posizione"))
+            except (TypeError, ValueError):
+                posizione = indice_materiale + 1 if indice_materiale >= 0 else indice
+        target = targets.get(posizione)
+        if target is None:
+            try:
+                target = int(voce_materiale.get("parole_target") or 0)
+            except (TypeError, ValueError):
+                target = 0
+        if target <= 0:
+            continue
+
+        paragrafi = _paragrafi_della_notizia(voce)
+        parole_prima = conta_parole(" ".join(paragrafi))
+        if parole_prima >= target:
+            continue
+        titolo = str(voce.get("titolo") or "").strip()
+        testo_materiale = _testo_materiale(voce_materiale)
+        if not testo_materiale:
+            logger.info(
+                "Espansione: materiale esaurito per la posizione %d (%s): "
+                "%d/%d parole.",
+                posizione,
+                titolo or "senza titolo",
+                parole_prima,
+                target,
+            )
+            if posizione in copertine and parole_prima * 10 < int(target) * 9:
+                logger.warning(
+                    "Espansione: copertina %d (%s) resta sotto il 90%% del "
+                    "target (%d/%d parole).",
+                    posizione,
+                    titolo or "senza titolo",
+                    parole_prima,
+                    target,
+                )
+            continue
+
+        nuove: list[str] = []
+        parole_notizia = parole_prima
+        for frase, entita in _frasi_da_espandere(
+            testo_materiale,
+            entita_esistenti,
+            frasi_esistenti,
+        ):
+            parole_frase = conta_parole(frase)
+            # L'ultima frase può superare il target solo se serve a non
+            # lasciare la notizia sotto il 90%.
+            if (
+                parole_notizia + parole_frase > target + 30
+                and parole_notizia >= target * 0.9
+            ):
+                break
+            nuove.append(frase)
+            frasi_esistenti.append(frase)
+            entita_esistenti.update(entita)
+            parole_notizia += parole_frase
+            if parole_notizia >= target:
+                break
+        if not nuove:
+            logger.info(
+                "Espansione: nessuna frase nuova per la posizione %d (%s): "
+                "%d/%d parole.",
+                posizione,
+                titolo or "senza titolo",
+                parole_prima,
+                target,
+            )
+            if posizione in copertine and parole_prima * 10 < int(target) * 9:
+                logger.warning(
+                    "Espansione: copertina %d (%s) resta sotto il 90%% del "
+                    "target (%d/%d parole).",
+                    posizione,
+                    titolo or "senza titolo",
+                    parole_prima,
+                    target,
+                )
+            continue
+
+        voce["paragrafi"] = paragrafi + nuove
+        aggiunte.append((voce, nuove, paragrafi, titolo))
+        totale_aggiunte += len(nuove)
+        logger.info(
+            "Espansione: posizione %d (%s), %d -> %d parole (target %d), "
+            "%d frasi dal materiale.",
+            posizione,
+            titolo or "senza titolo",
+            parole_prima,
+            parole_notizia,
+            target,
+            len(nuove),
+        )
+        if posizione in copertine and parole_notizia * 10 < int(target) * 9:
+            logger.warning(
+                "Espansione: copertina %d (%s) resta sotto il 90%% del target "
+                "(%d/%d parole).",
+                posizione,
+                titolo or "senza titolo",
+                parole_notizia,
+                target,
+            )
+
+    if aggiunte:
+        testo_originale = str(copione.get("testo") or "").strip()
+        paragrafi_corpo = [
+            p.strip() for p in re.split(r"\n\s*\n", testo_originale) if p.strip()
+        ]
+        paragrafi_corpo, chiusura = _separa_chiusura(paragrafi_corpo)
+        if not chiusura:
+            chiusura = _CHIUSURA_DEFAULT
+        for _, nuove, paragrafi_originali, titolo in aggiunte:
+            posizione_corpo = _ultimo_paragrafo_notizia(
+                paragrafi_corpo, paragrafi_originali, titolo
+            )
+            if posizione_corpo is None:
+                paragrafi_corpo.extend(nuove)
+            else:
+                paragrafi_corpo[
+                    posizione_corpo + 1 : posizione_corpo + 1
+                ] = nuove
+        nuovo_testo = _pulisci_paragrafi(
+            "\n\n".join(paragrafi_corpo + [chiusura])
+        )
+        copione["testo"] = nuovo_testo
+        copione["espansione"] = {"aggiunte": totale_aggiunte}
+        if "parole" in copione:
+            copione["parole"] = conta_parole(nuovo_testo)
+    else:
+        copione["espansione"] = {"aggiunte": 0}
+
+    try:
+        target_totale = int(copione.get("target_parole") or 0)
+    except (TypeError, ValueError):
+        target_totale = 0
+    parole_totali = conta_parole(str(copione.get("testo") or ""))
+    if target_totale:
+        copione["divario_parole"] = max(0, target_totale - parole_totali)
+        if parole_totali * 100 < target_totale * 85:
+            logger.warning(
+                "Copione: totale %d parole, sotto l'85%% del target %d "
+                "(divario %d). Materiale esaurito o notizie troppo corte.",
+                parole_totali,
+                target_totale,
+                max(0, target_totale - parole_totali),
+            )
+    return copione
+
+
+def _espandi_e_logga(
+    copione: dict[str, Any],
+    selezioni: list[NotiziaSelezionata],
+    logger: logging.Logger,
+) -> dict[str, Any]:
+    """Espande il copione già revisionato e registra il totale finale."""
+    try:
+        copione = espandi_copione(copione, selezioni, logger)
+    except Exception as exc:  # pragma: no cover - difesa finale
+        logger.warning(
+            "Espansione del copione non applicata (%s).",
+            type(exc).__name__,
+        )
+    logger.info(
+        "Copione finale: %d parole (target %d, divario %d).",
+        conta_parole(copione.get("testo") or ""),
+        copione.get("target_parole"),
+        copione.get("divario_parole"),
+    )
+    return copione
+
+
+def _rifinisci_e_espandi(
+    copione: dict[str, Any],
+    selezioni: list[NotiziaSelezionata],
+    impostazioni: dict[str, Any],
+    logger: logging.Logger,
+    usa_llm: bool,
+) -> dict[str, Any]:
+    """Revisione e poi espansione: le frasi aggiunte non vengono tagliate."""
+    copione = _rifinisci_senza_fallire(
+        copione, impostazioni, logger, usa_llm=usa_llm
+    )
+    return _espandi_e_logga(copione, selezioni, logger)
+
+
 def _arricchisci_senza_fallire(
     copione: dict[str, Any],
     selezioni: list[NotiziaSelezionata],
@@ -1906,8 +2188,9 @@ def _genera_con_modello(
     if _frasi_con_inglese(copione["testo"]):
         raise _CopioneInInglese("copione con frasi inglesi evidenti")
     if not _lunghezza_ai_adeguata(copione, selezioni, target):
-        raise LlmError(
-            "copione AI troppo corto rispetto al materiale arricchito"
+        raise _CopioneCorto(
+            "copione AI troppo corto rispetto al materiale arricchito",
+            copione,
         )
     return _rifinisci_senza_fallire(
         copione, impostazioni, logger, usa_llm=usa_llm
@@ -1921,7 +2204,11 @@ def genera_copione(
     logger: logging.Logger | None = None,
     usa_llm: bool = True,
 ) -> dict[str, Any]:
-    """Prova la catena Gemini; se manca la chiave o fallisce, usa il fallback."""
+    """Prova la catena Gemini e usa il fallback solo senza JSON validi.
+
+    Un copione AI valido ma più corto del minimo viene conservato come
+    candidato migliore, revisionato ed espanso con il materiale delle fonti.
+    """
     logger = logger or logging.getLogger("notiziario")
     if not selezioni:
         raise ValueError("Nessuna notizia selezionata per il copione.")
@@ -1944,6 +2231,7 @@ def genera_copione(
             modello_primario = modelli[0]
             riserve = modelli[1:]
             motivi: list[str] = []
+            copioni_corti: list[dict[str, Any]] = []
             for tentativo in (1, 2):
                 try:
                     logger.info(
@@ -1973,7 +2261,7 @@ def genera_copione(
                         copione["target_parole"],
                         copione["divario_parole"],
                     )
-                    return copione
+                    return _espandi_e_logga(copione, selezioni, logger)
                 except _CopioneInInglese as exc:
                     motivo_primario = f"{modello_primario}: {_redigi(exc)}"
                     motivi.append(motivo_primario)
@@ -1989,6 +2277,24 @@ def genera_copione(
                             + "\n\nRISCRIVI TUTTO IN ITALIANO. La risposta precedente "
                             "contiene frasi inglesi: traduci titoli e citazioni e non "
                             "lasciare parole inglesi nel copione."
+                        )
+                except _CopioneCorto as exc:
+                    copioni_corti.append(exc.copione)
+                    motivo_primario = f"{modello_primario}: {_redigi(exc)}"
+                    motivi.append(motivo_primario)
+                    logger.warning(
+                        "Copione: %s tentativo %d troppo corto (%d parole); "
+                        "lo conservo come candidato.",
+                        modello_primario,
+                        tentativo,
+                        conta_parole(exc.copione.get("testo") or ""),
+                    )
+                    if tentativo == 1:
+                        prompt = (
+                            prompt
+                            + "\n\nATTENZIONE: il copione era troppo corto rispetto "
+                            "al materiale. Scrivi tutte le notizie presenti nel "
+                            "materiale e usa i dettagli disponibili senza inventare."
                         )
                 except LlmError as exc:
                     motivo_primario = f"{modello_primario}: {_redigi(exc)}"
@@ -2053,7 +2359,7 @@ def genera_copione(
                         modello,
                         conta_parole(copione["testo"]),
                     )
-                    return copione
+                    return _espandi_e_logga(copione, selezioni, logger)
                 except _CopioneInInglese as exc:
                     motivo_riserva = f"{modello}: {_redigi(exc)}"
                     motivi.append(motivo_riserva)
@@ -2062,6 +2368,16 @@ def genera_copione(
                         "modello successivo.",
                         modello,
                         motivo_riserva,
+                    )
+                except _CopioneCorto as exc:
+                    copioni_corti.append(exc.copione)
+                    motivo_riserva = f"{modello}: {_redigi(exc)}"
+                    motivi.append(motivo_riserva)
+                    logger.warning(
+                        "Copione: riserva %s troppo corta (%d parole); "
+                        "la conservo come candidata.",
+                        modello,
+                        conta_parole(exc.copione.get("testo") or ""),
                     )
                 except LlmError as exc:
                     motivo_riserva = f"{modello}: {_redigi(exc)}"
@@ -2083,6 +2399,28 @@ def genera_copione(
                         modello,
                         motivo_riserva,
                     )
+            if copioni_corti:
+                migliore = max(
+                    copioni_corti,
+                    key=lambda c: conta_parole(c.get("testo") or ""),
+                )
+                logger.warning(
+                    "Copione: nessun modello ha raggiunto la lunghezza minima; "
+                    "uso il migliore copione AI valido (%d parole) invece del "
+                    "fallback e lo espando dal materiale.",
+                    conta_parole(migliore.get("testo") or ""),
+                )
+                motivo_corto = (
+                    _redigi("; ".join(motivi)) if motivi else "copione AI corto"
+                )
+                migliore["motivo_modello"] = (
+                    (migliore.get("motivo_modello") or "")
+                    + "; "
+                    + motivo_corto
+                ).strip("; ")
+                return _rifinisci_e_espandi(
+                    migliore, selezioni, impostazioni, logger, usa_llm
+                )
             motivo = "; ".join(motivi) if motivi else motivo
             logger.warning("Passo al copione di fallback deterministico.")
 
@@ -2093,8 +2431,8 @@ def genera_copione(
         impostazioni=impostazioni,
         logger=logger,
     )
-    copione = _rifinisci_senza_fallire(
-        copione, impostazioni, logger, usa_llm=usa_llm
+    copione = _rifinisci_e_espandi(
+        copione, selezioni, impostazioni, logger, usa_llm
     )
     logger.info(
         "Copione di fallback: %d parole (target %d, divario %d; %s).",

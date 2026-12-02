@@ -20,9 +20,9 @@ MODELLO_REVISIONE_DEFAULT = "gemini-3.8-flash"
 TEMPERATURA_REVISIONE_DEFAULT = 0.15
 MAX_OUTPUT_TOKENS_REVISIONE_DEFAULT = 16384
 
-# Rapporto ammesso tra parole revisionate e parole originali: evita sia la
-# perdita di contenuti sia l'aggiunta di fatti. È solo diagnostica: la
-# protezione vera è il controllo per singola notizia.
+# Rapporto ammesso tra parole revisionate e parole originali. È solo
+# diagnostica quando il copione è già sopra target; sotto target vale invece
+# la soglia del 95% applicata in _rifinisci, per non perdere materiale.
 RAPPORTO_MINIMO = 0.60
 RAPPORTO_MASSIMO = 1.15
 
@@ -680,7 +680,8 @@ def _rifinisci(
         )
         return lavoro
 
-    for indice, voce in enumerate(lavoro["notizie"], start=1):
+    notizie_revisionate = copy.deepcopy(lavoro["notizie"])
+    for indice, voce in enumerate(notizie_revisionate, start=1):
         posizione = _posizione(voce, indice)
         if posizione in mappa:
             voce["paragrafi"] = list(mappa[posizione])
@@ -691,12 +692,39 @@ def _rifinisci(
     )
     blocchi = [
         paragrafo
-        for voce in lavoro["notizie"]
+        for voce in notizie_revisionate
         for paragrafo in (voce.get("paragrafi") or [])
     ]
     blocchi.append(chiusura_finale)
-    lavoro["testo"] = "\n\n".join(blocchi)
-    parole_dopo = conta_parole(lavoro["testo"])
+    testo_revisionato = "\n\n".join(blocchi)
+    parole_dopo = conta_parole(testo_revisionato)
+
+    # Se l'originale era già sotto target, la revisione non deve accorciarlo
+    # sotto il 95%: meglio tenere il copione pulito più lungo.
+    try:
+        target = int(copione.get("target_parole") or 0)
+    except (TypeError, ValueError):
+        target = 0
+    if target and parole_pulite < target and parole_dopo * 100 < parole_pulite * 95:
+        logger.warning(
+            "Revisione copione rifiutata: %d -> %d parole, sotto il 95%% "
+            "dell'originale già sotto target (%d).",
+            parole_pulite,
+            parole_dopo,
+            target,
+        )
+        lavoro["revisione"] = _esito(
+            False,
+            modello,
+            "revisione rifiutata: riduce il copione sotto il 95% "
+            "dell'originale già sotto target",
+            parole_prima,
+            parole_pulite,
+        )
+        return lavoro
+
+    lavoro["notizie"] = notizie_revisionate
+    lavoro["testo"] = testo_revisionato
     _aggiorna_contatori(lavoro, parole_dopo)
 
     # Il totale è solo diagnostica: con una revisione parziale può essere
