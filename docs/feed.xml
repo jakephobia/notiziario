@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Wed, 02 Dec 2026 06:34:20 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 06:47:15 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -24,10 +24,10 @@
     <item>
       <title>Notiziario del 2 dicembre 2026</title>
       <description>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, L'era dell'instabilità, Mercato auto, Droni a lungo raggio.</description>
-      <pubDate>Wed, 02 Dec 2026 06:34:20 +0000</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:47:15 +0000</pubDate>
       <guid isPermaLink="false">notiziario-2026-12-02</guid>
-      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-02/notiziario-2026-12-02.mp3" length="13467105" type="audio/mpeg" />
-      <itunes:duration>00:14:02</itunes:duration>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-02/notiziario-2026-12-02.mp3" length="20836562" type="audio/mpeg" />
+      <itunes:duration>00:21:42</itunes:duration>
       <itunes:summary>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, L'era dell'instabilità, Mercato auto, Droni a lungo raggio.</itunes:summary>
       <itunes:explicit>false</itunes:explicit>
       <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />

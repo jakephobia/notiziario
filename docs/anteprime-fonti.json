@@ -1,11 +1,17 @@
 {
-  "generato": "2026-12-02T06:34:20+00:00",
+  "generato": "2026-12-02T06:47:15+00:00",
   "fonti": {
     "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml": {
       "nome": "ANSA",
       "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Idf lancia operazione contro coloni violenti in Cisgiordania, 12 arresti",
+          "sommario": "I fermati non sono sospettati di essere coinvolti negli attacchi alle chiese avvenuti ieri",
+          "link": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/idf-lancia-operazione-contro-coloni-violenti-in-cisgiordania-12-arresti_d437db3c-fbf8-45ca-9872-6036eecf9d17.html",
+          "pubblicato": "2026-12-02T06:33:33+00:00"
+        },
         {
           "titolo": "Xi, 'raggiunti accordi importanti durante la visita storica di Kim'",
           "sommario": "Nel corso di quella che ha definito una visita di Stato 'storica'",
@@ -29,12 +35,6 @@
           "sommario": "Dichiarazione rivelata dal deputato dem Ro Khanna al termine dell'audizione del Ceo",
           "link": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/huang-e-stato-vance-a-chiamare-il-board-di-nvidia-per-farmi-tornare_4185fafc-9159-4ea3-9908-4be7cb9537a4.html",
           "pubblicato": "2026-12-02T02:05:41+00:00"
-        },
-        {
-          "titolo": "Baricco in Messico lancia 'Waterloo' su Substack",
-          "sommario": "Progetto saggistico in italiano e spagnolo, 'un laboratorio aperto ai lettori'",
-          "link": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/baricco-in-messico-lancia-waterloo-su-substack_5e0f00b1-8d60-425d-ac5b-ee28ec621271.html",
-          "pubblicato": "2026-12-02T01:37:04+00:00"
         }
       ]
     },
@@ -81,10 +81,16 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "E' morto Warren Buffett, il guru degli investimenti",
+          "titolo": "È morto Warren Buffett, il guru degli investimenti",
           "sommario": "Ha accumulato una fortuna personale di 160 miliardi di dollari",
           "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/e-morto-warren-buffett-aveva-96-anni_7458ae8d-11b2-415d-a92a-fccb6fd17b0b.html",
-          "pubblicato": "2026-12-02T06:18:08+00:00"
+          "pubblicato": "2026-12-02T06:37:56+00:00"
+        },
+        {
+          "titolo": "Idf lancia operazione contro coloni violenti in Cisgiordania, 12 arresti",
+          "sommario": "I fermati non sono sospettati di essere coinvolti negli attacchi alle chiese avvenuti ieri",
+          "link": "https://www.ansa.it/sito/notizie/mondo/mediooriente/2026/12/02/idf-lancia-operazione-contro-coloni-violenti-in-cisgiordania-12-arresti_1e51c883-e66e-4c2c-a897-de70437c8de6.html",
+          "pubblicato": "2026-12-02T06:33:33+00:00"
         },
         {
           "titolo": "Xi, 'raggiunti accordi importanti durante la visita storica di Kim'",
@@ -103,12 +109,6 @@
           "sommario": "Terminata dopo 11 ore l'audizione fiume al Ceo Jensen Huang",
           "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/nvidia-continueremo-a-collaborare-con-il-nuovo-congresso_389ab01d-599f-4bf9-9752-dab365dfe867.html",
           "pubblicato": "2026-12-02T02:51:35+00:00"
-        },
-        {
-          "titolo": "Messico, Italia settima tra gli importatori di tequila nel mondo",
-          "sommario": "Nei primi 11 mesi del 2026 acquisti a +20,4%",
-          "link": "https://www.ansa.it/sito/notizie/mondo/americalatina/2026/12/02/messico-italia-settima-tra-gli-importatori-di-tequila-nel-mondo_de835d7c-ed1a-4017-88d6-7040acd24102.html",
-          "pubblicato": "2026-12-02T02:11:19+00:00"
         }
       ]
     },
@@ -136,18 +136,6 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Nausėda: “Roma deve capirlo, Kiev ha il sacrosanto diritto di attaccare nel Mediterraneo”",
-          "sommario": "Il presidente lituano: “Capisco il timore per la Libia ma che dovremmo dire del Mar Baltico? E non credo che Putin voglia un’intesa prima del voto francese e italiano”",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/gitanas_nauseda_ucraina_russia_navi_mediterraneo_intervista-425764735/",
-          "pubblicato": "2026-12-02T00:00:00+00:00"
-        },
-        {
-          "titolo": "Dopo la sconfitta di Sánchez, nel mirino dei socialisti il bilancio europeo: “Salta il patto Ursula”",
-          "sommario": "Dopo che il Psoe ha perso le elezioni in Spagna, il redde rationem a Bruxelles con i popolari. Se voteranno il budget con l’ultradestra, salterà la coalizione europeista che governa l’aula",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/sconfitta_sanchez_spagna_europa_socialisti_popolari_bilancio_europeo__patto_ursula-425764436/",
-          "pubblicato": "2026-12-02T00:00:00+00:00"
-        },
-        {
           "titolo": "“Ecco perché Alberto Stasi è innocente”: nelle carte la richiesta di revisione su Garlasco",
           "sommario": "La prima udienza in primavera a Brescia. Il perito Roberto Testi, dopo dodici anni smentisce se stesso sui tappetini della Golf",
           "link": "https://milano.repubblica.it/cronaca/2026/12/02/news/carte_nanni_omicidio_garlasco_istanza_revisione_processo-425764586/",
@@ -163,6 +151,18 @@
           "titolo": "Lotito: “Sono come Iron Man. Lo stadio renderà la Lazio immortale”",
           "sommario": "Intervista al presidente della squadra biancoceleste, capolista a sorpresa della serie A: “I tifosi devono sostenere la squadra, contestare me è un’altra partita”",
           "link": "https://www.repubblica.it/sport/calcio/serie-a/2026/12/02/news/intervista_lotito_lazio_capolista-425764627/",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Piano B, Francesco: “Ho lasciato Roma e lo stress: oggi vivo su un’isola, il mio paradiso”",
+          "sommario": "La nuova puntata della rubrica che racconta le storie delle persone che mollano tutto e cambiano vita",
+          "link": "https://www.repubblica.it/dossier/cronaca/piano-b-cambiare-vita/2026/12/02/news/cambiare_vita_piano_b_storia_francesco_mattei-425764860/",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Genoa’s historic Palazzo Raggio opens its doors to the public",
+          "sommario": "The Renaissance palace will become the new home of the National Gallery of Liguria. Visitors can explore its interiors for the first time until 6 December, during an exhibition by photographer Anna Positano focusing on the Begato district",
+          "link": "https://www.repubblica.it/en/europe/culture/2026/12/02/news/genoa_palazzo_raggio_national_gallery_liguria_opening_exhibition-425764025/",
           "pubblicato": "2026-12-02T00:00:00+00:00"
         }
       ]
@@ -253,6 +253,18 @@
           "pubblicato": "2026-12-02T03:26:55+00:00"
         },
         {
+          "titolo": "Nausėda: “Roma deve capirlo, Kiev ha il sacrosanto diritto di attaccare nel Mediterraneo”",
+          "sommario": "Il presidente lituano: “Capisco il timore per la Libia ma che dovremmo dire del Mar Baltico? E non credo che Putin voglia un’intesa prima del voto francese e italiano”",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/gitanas_nauseda_ucraina_russia_navi_mediterraneo_intervista-425764735/?rss",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Dopo la sconfitta di Sánchez, nel mirino dei socialisti il bilancio europeo: “Salta il patto Ursula”",
+          "sommario": "Dopo che il Psoe ha perso le elezioni in Spagna, il redde rationem a Bruxelles con i popolari. Se voteranno il budget con l’ultradestra, salterà la coalizione europeista che governa l’aula",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/sconfitta_sanchez_spagna_europa_socialisti_popolari_bilancio_europeo__patto_ursula-425764436/?rss",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
           "titolo": "Gerusalemme, la destra in piazza contro il nuovo governo: “Niente patti con i nostri nemici”",
           "sommario": "In migliaia alla manifestazione convocata dal premier uscente Netanyahu contro l’accordo con gli arabi",
           "link": "https://www.repubblica.it/esteri/2026/12/01/news/gerusalemme_destra_piazza_nuovo_governo-425764542/?rss",
@@ -263,18 +275,6 @@
           "sommario": "L’incaricato ha annunciato l’intesa con le quattro componenti del Blocco del cambiamento. Il 6 dicembre scade il mandato, prorogabile di due settimane",
           "link": "https://www.repubblica.it/esteri/2026/12/01/news/eisenkot_governo_accordo-425764199/?rss",
           "pubblicato": "2026-12-01T19:34:23+00:00"
-        },
-        {
-          "titolo": "Attacco coloni Cisgiordania, Meloni apre a sanzioni individuali. Tajani: valutare misure in sede Ue",
-          "sommario": "La reazione dopo gli assalti a tre luoghi di culto cristiani a Taybeh. Durissimo l’ambasciatore Usa Huckabee. Da Roma apertura sulla penalizzazione dei prodotti degli insediamenti",
-          "link": "https://www.repubblica.it/esteri/2026/12/01/news/attacco_coloni_cisgiordania_taybeh_meloni_apre_sanzioni_individuali_tajani_valutare_misure_in_sede_ue-425764333/?rss",
-          "pubblicato": "2026-12-01T18:36:05+00:00"
-        },
-        {
-          "titolo": "La Cina testa un'arma spaziale. Trump: “Anche gli Usa lo fanno”",
-          "sommario": "Pechino ha testato fuori dall’atmosfera un “killer di satelliti”. La Casa Bianca: “Noi siamo avanti e stiamo sperimentando molte cose.”",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/la_cina_testa_un_arma_spaziale_trump_anche_gli_usa_lo_fanno-425764241/?rss",
-          "pubblicato": "2026-12-01T18:29:01+00:00"
         }
       ]
     },
@@ -637,6 +637,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Google rilascia nuovo Android Drop, novità per Android Auto e Tap to Share",
+          "sommario": "Ieri sera Google ha annunciato un nuovo Android Drop, quello di dicembre, con diverse funzionalità precedentemente esclusive degli smartphone Pixel che arrivano su altri dispositivi e diverse nuove funzionalità per Google Foto, Android Auto e Gboard.",
+          "link": "https://www.hdblog.it/smartphone/articoli/n678987/google-android-drop-dicembre-novita-auto/",
+          "pubblicato": "2026-12-02T05:35:00+00:00"
+        },
+        {
           "titolo": "Windows 11 27H2 (o Windows 12?), previsto un restyling grafico profondo",
           "sommario": "Il prossimo major update di Windows potrebbe rappresentare la più importante evoluzione del sistema operativo dal debutto di Windows 11 24H2, arrivata a giugno 2024 insieme ai Copilot Plus PC.",
           "link": "https://www.hdblog.it/microsoft/articoli/n678985/windows-11-27h2-12-novita-grafica-restyling/",
@@ -659,12 +665,6 @@
           "sommario": "Anche sui Googlebook è arrivato Chrome 158, a distanza di circa una settimana dal suo rilascio per gli altri sistemi operativi desktop. Ci sono tre novità e 12 miglioramenti / bug fix per i nuovi computer del colosso di Mountain View.",
           "link": "https://www.hdblog.it/portatili/articoli/n678979/google-chrome-158-googlebook-novita-changelog/",
           "pubblicato": "2026-12-01T17:35:00+00:00"
-        },
-        {
-          "titolo": "Guida in stato d'ebbrezza: in arrivo la tolleranza del 2%, cosa cambia per chi guida",
-          "sommario": "Sta facendo discutere una novità contenuta nella riforma del Codice della Strada che introduce una tolleranza del 2% sul tasso alcolemico rilevato.",
-          "link": "https://www.hdmotori.it/guida-stato-ebbrezza-tolleranza/",
-          "pubblicato": "2026-12-01T17:30:39+00:00"
         }
       ]
     },
@@ -785,6 +785,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Gli orrori dell’Accademia di Frascati: «Tutti dovevano concedersi al Maestro, ci baciava ovunque»",
+          "sommario": "Le carte dell'inchiesta sull'Accademia di Villa Falconieri e sul presidente Luigi Miraglia L'articolo Gli orrori dell’Accademia di Frascati: «Tutti dovevano concedersi al Maestro, ci baciava ovunque» proviene da Open.",
+          "link": "https://www.open.online/2026/12/02/accademia-vivarium-frascati-avellino-racconti-vittime/",
+          "pubblicato": "2026-12-02T06:32:51+00:00"
+        },
+        {
           "titolo": "Garlasco, il risarcimento per Alberto Stasi potrebbe arrivare a 3-6,5 milioni di euro",
           "sommario": "In caso di ok alla revisione del processo e di innocenza proclamata dalla Cassazione l'uomo accusato dell'omicidio di Chiara Poggi potrebbe adire a una cifra monstre.",
           "link": "https://www.open.online/2026/12/02/garlasco-alberto-stasi-revisione-risarcimento/",
@@ -807,12 +813,6 @@
           "sommario": "La giudice racconta nel suo libro i verbali di Cancemi e spiega con precisione quale fu il danno alle indagini dell'epoca. Ma il comportamento dello Squalo con D'Avanzo forse tradisce un travaglio interiore.",
           "link": "https://www.open.online/2026/12/02/gianni-de-gennaro-berlusconi-cosa-nostra-boccassini/",
           "pubblicato": "2026-12-02T04:00:11+00:00"
-        },
-        {
-          "titolo": "Papa Leone ospite al Forum di Davos? Il summit sull’AI e la possibile prima volta di un Pontefice",
-          "sommario": "Secondo il New York Post il Papa starebbe seriamente valutando l'invito dell'organizzazione L'articolo Papa Leone ospite al Forum di Davos? Il summit sull’AI e la possibile prima volta di un Pontefice proviene da Open.",
-          "link": "https://www.open.online/2026/12/01/papa-leone-world-economic-forum-davos/",
-          "pubblicato": "2026-12-01T22:48:03+00:00"
         }
       ]
     },
@@ -1363,6 +1363,24 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "India’s delimitation bill is a blueprint for permanent BJP rule",
+          "sommario": "After purging millions from electoral rolls, the Indian state is now set to redraw the map of political representation.",
+          "link": "https://www.aljazeera.com/opinions/2026/12/2/indias-delimitation-bill-is-a-blueprint-for-permanent-bjp-rule?traffic_source=rss",
+          "pubblicato": "2026-12-02T06:27:30+00:00"
+        },
+        {
+          "titolo": "N Korea’s Kim pledges ‘most special’ ties with China in talks with Xi",
+          "sommario": "Kim Jong Un, who is on his first state visit to Beijing, says his primary strategic task is developing ties with China.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/n-koreas-kim-pledges-most-special-ties-with-china-in-talks-with-xi?traffic_source=rss",
+          "pubblicato": "2026-12-02T06:22:45+00:00"
+        },
+        {
+          "titolo": "Trump’s Operation Economic Outcast at 100 days: How much has Iran suffered?",
+          "sommario": "Iran's currency has hit an all-time low while people struggle to cope with the rising cost of basic goods.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/trumps-operation-economic-outcast-at-100-days-how-much-has-iran-suffered?traffic_source=rss",
+          "pubblicato": "2026-12-02T06:02:06+00:00"
+        },
+        {
           "titolo": "Israeli landfill closure fuels environmental crisis in occupied West Bank",
           "sommario": "Waste piled up for three weeks across Palestinian towns near Jerusalem, forcing residents to burn or bury rubbish.",
           "link": "https://www.aljazeera.com/news/2026/12/2/israeli-landfill-closure-fuels-environmental-crisis-in-occupied-west-bank?traffic_source=rss",
@@ -1373,24 +1391,6 @@
           "sommario": "Excavation near Sheshnag Lake sparks fears of ecological destruction as India pushes through infrastructure projects.",
           "link": "https://www.aljazeera.com/news/2026/12/2/bulldozer-at-glacial-lake-kashmiris-protest-india-building-himalayan-road?traffic_source=rss",
           "pubblicato": "2026-12-02T05:37:40+00:00"
-        },
-        {
-          "titolo": "OpenAI models beat UK’s toughest-ever cybersecurity test",
-          "sommario": "AI Security Institute says GPT-6.2 Astra and GPT-6 Astra can defeat best-practice cybersecurity measures.",
-          "link": "https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test?traffic_source=rss",
-          "pubblicato": "2026-12-02T05:03:15+00:00"
-        },
-        {
-          "titolo": "Papua New Guinea rejects Bougainville’s bid for independence",
-          "sommario": "Lawmakers vote against ratifying a referendum in which residents of Bougainville overwhelmingly chose independence.",
-          "link": "https://www.aljazeera.com/news/2026/12/2/papua-new-guinea-rejects-bougainvilles-bid-for-independence?traffic_source=rss",
-          "pubblicato": "2026-12-02T04:50:35+00:00"
-        },
-        {
-          "titolo": "Iran threatens Gulf oil exports as Trump says he’s not looking for a deal",
-          "sommario": "Iran's parliament speaker warns of retaliation unless the US lifts its blockade of Iranian ports.",
-          "link": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal?traffic_source=rss",
-          "pubblicato": "2026-12-02T04:44:15+00:00"
         }
       ]
     },
@@ -1844,6 +1844,12 @@
       "url": "https://www.italiachecambia.org/feed/",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Storgé: l’amore che si prende cura – Buongiorno Gaia 9",
+          "sommario": "Che cosa lega la cura della prole alle emozioni, alla sessualità e alla scelta del partner? In questa puntata di Buongiorno Gaia, Daniel Tarozzi e Giuseppe Barbiero tornano alle forme dell’amore per parlare di storgé, l’amore legato alla cura della prole.",
+          "link": "https://www.italiachecambia.org/podcast/storge-amore-che-si-prende-cura/",
+          "pubblicato": "2026-12-02T06:28:00+00:00"
+        },
         {
           "titolo": "Riforma della caccia, tutto rinviato al 2027. Le associazioni: la partita è ancora aperta",
           "sommario": "Il voto sulla riforma della caccia non arriverà prima di gennaio 2027. La conferenza dei capigruppo della Camera ha fissato al nuovo anno l’esame degli articoli e il voto finale del provvedimento.",
