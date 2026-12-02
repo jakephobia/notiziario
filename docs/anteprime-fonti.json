@@ -1,11 +1,17 @@
 {
-  "generato": "2026-12-02T06:10:25+00:00",
+  "generato": "2026-12-02T06:34:20+00:00",
   "fonti": {
     "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml": {
       "nome": "ANSA",
       "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Xi, 'raggiunti accordi importanti durante la visita storica di Kim'",
+          "sommario": "Nel corso di quella che ha definito una visita di Stato 'storica'",
+          "link": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/xi-raggiunti-accordi-importanti-durante-la-visita-storica-di-kim_ef8fd00b-20d0-455b-8faa-aa3df7f71a9e.html",
+          "pubblicato": "2026-12-02T06:14:33+00:00"
+        },
         {
           "titolo": "Dem, 'Trump chiese una donazione a Nvidia per la ballroom'",
           "sommario": "'Dopo l'elargizione di 25 milioni, via libera alla vendita di chip alla Cina'",
@@ -29,12 +35,6 @@
           "sommario": "Progetto saggistico in italiano e spagnolo, 'un laboratorio aperto ai lettori'",
           "link": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/baricco-in-messico-lancia-waterloo-su-substack_5e0f00b1-8d60-425d-ac5b-ee28ec621271.html",
           "pubblicato": "2026-12-02T01:37:04+00:00"
-        },
-        {
-          "titolo": "Video shock di un arresto in Colorado, una bambina cerca di difendere la madre",
-          "sommario": "La donna tenuta a terra da un agente: 'Non riesco a respirare'. Disputa per un parcheggio",
-          "link": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/video-shock-di-un-arresto-in-colorado-una-bambina-cerca-di-difendere-la-madre_30d0426d-7cf1-405b-a056-b2b6221ed8c0.html",
-          "pubblicato": "2026-12-02T00:24:38+00:00"
         }
       ]
     },
@@ -84,7 +84,13 @@
           "titolo": "E' morto Warren Buffett, il guru degli investimenti",
           "sommario": "Ha accumulato una fortuna personale di 160 miliardi di dollari",
           "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/e-morto-warren-buffett-aveva-96-anni_7458ae8d-11b2-415d-a92a-fccb6fd17b0b.html",
-          "pubblicato": "2026-12-02T05:15:05+00:00"
+          "pubblicato": "2026-12-02T06:18:08+00:00"
+        },
+        {
+          "titolo": "Xi, 'raggiunti accordi importanti durante la visita storica di Kim'",
+          "sommario": "Nel corso di quella che ha definito una visita di Stato 'storica'",
+          "link": "https://www.ansa.it/sito/notizie/mondo/asia/2026/12/02/xi-raggiunti-accordi-importanti-durante-la-visita-storica-di-kim_bbbf9108-5f63-4b1a-ad4c-39dd001b14ac.html",
+          "pubblicato": "2026-12-02T06:14:18+00:00"
         },
         {
           "titolo": "Dem, 'Trump chiese una donazione a Nvidia per la ballroom'",
@@ -103,12 +109,6 @@
           "sommario": "Nei primi 11 mesi del 2026 acquisti a +20,4%",
           "link": "https://www.ansa.it/sito/notizie/mondo/americalatina/2026/12/02/messico-italia-settima-tra-gli-importatori-di-tequila-nel-mondo_de835d7c-ed1a-4017-88d6-7040acd24102.html",
           "pubblicato": "2026-12-02T02:11:19+00:00"
-        },
-        {
-          "titolo": "Huang, 'è stato Vance a chiamare il board di Nvidia per farmi tornare'",
-          "sommario": "Dichiarazione rivelata dal deputato dem Ro Khanna al termine dell'audizione del Ceo",
-          "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/huang-e-stato-vance-a-chiamare-il-board-di-nvidia-per-farmi-tornare_f2d0fc49-8e12-429c-a65c-72d3968f2fce.html",
-          "pubblicato": "2026-12-02T02:05:57+00:00"
         }
       ]
     },
@@ -136,6 +136,18 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Nausėda: “Roma deve capirlo, Kiev ha il sacrosanto diritto di attaccare nel Mediterraneo”",
+          "sommario": "Il presidente lituano: “Capisco il timore per la Libia ma che dovremmo dire del Mar Baltico? E non credo che Putin voglia un’intesa prima del voto francese e italiano”",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/gitanas_nauseda_ucraina_russia_navi_mediterraneo_intervista-425764735/",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Dopo la sconfitta di Sánchez, nel mirino dei socialisti il bilancio europeo: “Salta il patto Ursula”",
+          "sommario": "Dopo che il Psoe ha perso le elezioni in Spagna, il redde rationem a Bruxelles con i popolari. Se voteranno il budget con l’ultradestra, salterà la coalizione europeista che governa l’aula",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/sconfitta_sanchez_spagna_europa_socialisti_popolari_bilancio_europeo__patto_ursula-425764436/",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
           "titolo": "“Ecco perché Alberto Stasi è innocente”: nelle carte la richiesta di revisione su Garlasco",
           "sommario": "La prima udienza in primavera a Brescia. Il perito Roberto Testi, dopo dodici anni smentisce se stesso sui tappetini della Golf",
           "link": "https://milano.repubblica.it/cronaca/2026/12/02/news/carte_nanni_omicidio_garlasco_istanza_revisione_processo-425764586/",
@@ -151,18 +163,6 @@
           "titolo": "Lotito: “Sono come Iron Man. Lo stadio renderà la Lazio immortale”",
           "sommario": "Intervista al presidente della squadra biancoceleste, capolista a sorpresa della serie A: “I tifosi devono sostenere la squadra, contestare me è un’altra partita”",
           "link": "https://www.repubblica.it/sport/calcio/serie-a/2026/12/02/news/intervista_lotito_lazio_capolista-425764627/",
-          "pubblicato": "2026-12-02T00:00:00+00:00"
-        },
-        {
-          "titolo": "Piano B, Francesco: “Ho lasciato Roma e lo stress: oggi vivo su un’isola, il mio paradiso”",
-          "sommario": "La nuova puntata della rubrica che racconta le storie delle persone che mollano tutto e cambiano vita",
-          "link": "https://www.repubblica.it/dossier/cronaca/piano-b-cambiare-vita/2026/12/02/news/cambiare_vita_piano_b_storia_francesco_mattei-425764860/",
-          "pubblicato": "2026-12-02T00:00:00+00:00"
-        },
-        {
-          "titolo": "Genoa’s historic Palazzo Raggio opens its doors to the public",
-          "sommario": "The Renaissance palace will become the new home of the National Gallery of Liguria. Visitors can explore its interiors for the first time until 6 December, during an exhibition by photographer Anna Positano focusing on the Begato district",
-          "link": "https://www.repubblica.it/en/europe/culture/2026/12/02/news/genoa_palazzo_raggio_national_gallery_liguria_opening_exhibition-425764025/",
           "pubblicato": "2026-12-02T00:00:00+00:00"
         }
       ]
@@ -253,18 +253,6 @@
           "pubblicato": "2026-12-02T03:26:55+00:00"
         },
         {
-          "titolo": "Nausėda: “Roma deve capirlo, Kiev ha il sacrosanto diritto di attaccare nel Mediterraneo”",
-          "sommario": "Il presidente lituano: “Capisco il timore per la Libia ma che dovremmo dire del Mar Baltico? E non credo che Putin voglia un’intesa prima del voto francese e italiano”",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/gitanas_nauseda_ucraina_russia_navi_mediterraneo_intervista-425764735/?rss",
-          "pubblicato": "2026-12-02T00:00:00+00:00"
-        },
-        {
-          "titolo": "Dopo la sconfitta di Sánchez, nel mirino dei socialisti il bilancio europeo: “Salta il patto Ursula”",
-          "sommario": "Dopo che il Psoe ha perso le elezioni in Spagna, il redde rationem a Bruxelles con i popolari. Se voteranno il budget con l’ultradestra, salterà la coalizione europeista che governa l’aula",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/sconfitta_sanchez_spagna_europa_socialisti_popolari_bilancio_europeo__patto_ursula-425764436/?rss",
-          "pubblicato": "2026-12-02T00:00:00+00:00"
-        },
-        {
           "titolo": "Gerusalemme, la destra in piazza contro il nuovo governo: “Niente patti con i nostri nemici”",
           "sommario": "In migliaia alla manifestazione convocata dal premier uscente Netanyahu contro l’accordo con gli arabi",
           "link": "https://www.repubblica.it/esteri/2026/12/01/news/gerusalemme_destra_piazza_nuovo_governo-425764542/?rss",
@@ -275,6 +263,18 @@
           "sommario": "L’incaricato ha annunciato l’intesa con le quattro componenti del Blocco del cambiamento. Il 6 dicembre scade il mandato, prorogabile di due settimane",
           "link": "https://www.repubblica.it/esteri/2026/12/01/news/eisenkot_governo_accordo-425764199/?rss",
           "pubblicato": "2026-12-01T19:34:23+00:00"
+        },
+        {
+          "titolo": "Attacco coloni Cisgiordania, Meloni apre a sanzioni individuali. Tajani: valutare misure in sede Ue",
+          "sommario": "La reazione dopo gli assalti a tre luoghi di culto cristiani a Taybeh. Durissimo l’ambasciatore Usa Huckabee. Da Roma apertura sulla penalizzazione dei prodotti degli insediamenti",
+          "link": "https://www.repubblica.it/esteri/2026/12/01/news/attacco_coloni_cisgiordania_taybeh_meloni_apre_sanzioni_individuali_tajani_valutare_misure_in_sede_ue-425764333/?rss",
+          "pubblicato": "2026-12-01T18:36:05+00:00"
+        },
+        {
+          "titolo": "La Cina testa un'arma spaziale. Trump: “Anche gli Usa lo fanno”",
+          "sommario": "Pechino ha testato fuori dall’atmosfera un “killer di satelliti”. La Casa Bianca: “Noi siamo avanti e stiamo sperimentando molte cose.”",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/la_cina_testa_un_arma_spaziale_trump_anche_gli_usa_lo_fanno-425764241/?rss",
+          "pubblicato": "2026-12-01T18:29:01+00:00"
         }
       ]
     },
@@ -538,12 +538,6 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Addio a Warren Buffett, gigante degli investimenti e della filantropia",
-          "sommario": "L’«Oracolo di Omaha» è morto a 96 anni dopo aver dato vita a una delle più grandi storie di successo del capitalismo mondiale",
-          "link": "https://www.ilsole24ore.com/art/addio-warren-buffett-gigante-investimenti-e-filantropia-AJC3QFZC",
-          "pubblicato": "2026-12-02T05:22:00+00:00"
-        },
-        {
           "titolo": "No Ue ai controlli sull’export in Cina imposti dagli Stati Uniti",
           "sommario": "BRUXELLES – L’Unione europea continua a camminare sulle uova nei rapporti commerciali ed economici con gli Stati Uniti. Una riunione dei ministri del Commercio dei Ventisette ieri qui a Bruxelles.",
           "link": "https://www.ilsole24ore.com/art/no-ue-controlli-sull-export-cina-imposti-stati-uniti-AJYxzUXC",
@@ -563,9 +557,15 @@
         },
         {
           "titolo": "Nvidia, Trump valuta acquisto quota da parte del governo. Huang al Congresso sui chip alla Cina: «Rispettate tutte le leggi»",
-          "sommario": "Jensen Huang torna a Capitol Hill per difendere Nvidia e il proprio operato dalle accuse che nelle ultime settimane hanno investito il colosso americano dei semiconduttori. L’amministratore delegato del gruppo.",
+          "sommario": "L’amministratore delegato difende il gruppo dalle accuse di aver favorito l’accesso di Pechino ai semiconduttori americani. Dopo lo scandalo che ha portato alle sue dimissioni e al successivo reintegro, Nvidia rafforza i controlli sulle esportazioni",
           "link": "https://www.ilsole24ore.com/art/nvidia-huang-congresso-caso-chip-cina-abbiamo-rispettato-tutte-leggi-AJy03XYC",
           "pubblicato": "2026-12-01T15:03:00+00:00"
+        },
+        {
+          "titolo": "Israele, Eisenkot chiude l’accordo con Bennett: si avvicina la fine dell’era Netanyahu",
+          "sommario": "Il leader di Yashar ha firmato l’intesa con B’Yachad, ma i quattro partiti del «blocco del cambiamento» si fermano a 48 seggi su 120. Per ottenere la fiducia serve il.",
+          "link": "https://www.ilsole24ore.com/art/israele-eisenkot-chiude-l-accordo-bennett-si-avvicina-fine-dell-era-netanyahu-AJ1xCVYC",
+          "pubblicato": "2026-12-01T14:39:00+00:00"
         }
       ]
     },
@@ -674,6 +674,24 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Pochi bambini, la società invecchia: serve una cultura dell’età anziana attiva",
+          "sommario": "Occorre imparare a dare spazio, forma e significato alla nuova durata dell’esistenza. Ciò significa riconoscere il diritto al riposo e alla lentezza, ma anche rendere possibile continuare a scegliere e sentirsi parte di una rete di relazioni.",
+          "link": "https://www.editorialedomani.it/idee/cultura/demografia-anziani-popolazione-invecchia-serve-cultura-eta-anziana-attiva-r7lcwfg8",
+          "pubblicato": "2026-12-02T06:00:00+00:00"
+        },
+        {
+          "titolo": "Bisignani è di casa alla Difesa. Gli incontri segreti con Crosetto",
+          "sommario": "Il cofondatore di Fratelli d’Italia ha più volte incontrato al dicastero di via XX settembre il lobbista e pregiudicato. Rapporto che irrita Meloni. I contatti con il cugino della moglie del ministro, assunto nello staff del dicastero",
+          "link": "https://www.editorialedomani.it/fatti/bisignani-e-di-casa-alla-difesa-gli-incontri-segreti-con-crosetto-mlxp7lj2",
+          "pubblicato": "2026-12-02T06:00:00+00:00"
+        },
+        {
+          "titolo": "Banche, pensionati ed editori: chi paga le manovre di Meloni",
+          "sommario": "In 4 anni oltre 10 miliardi dagli istituti di credito, niente invece da difesa e sanità privata. Mano leggera anche per le aziende fossili. I vigili del fuoco sono pronti alla mobilitazione",
+          "link": "https://www.editorialedomani.it/politica/italia/banche-pensionati-editori-chi-paga-anovra-legge-bilancio-governo-meloni-uy14smfk",
+          "pubblicato": "2026-12-02T06:00:00+00:00"
+        },
+        {
           "titolo": "Dopo gli articoli di Domani, il presidente Covip Pepe indagato per falso",
           "sommario": "L’inchiesta della procura di Roma, secondo quanto rivela Repubblica, sarebbe sulla certificazione dei requisiti. Sulla nomina c’era stata la spinta politica della Lega: Pepe è molto vicino al deputato e imprenditore Angelucci.",
           "link": "https://www.editorialedomani.it/politica/italia/mario-pepe-covip-curriculum-falso-indagato-swmexb14",
@@ -684,24 +702,6 @@
           "sommario": "",
           "link": "https://www.editorialedomani.it/idee/commenti/ebrei-cristiani-attacchi-coloni-chiese-cisgiordania-jlmnpkzb",
           "pubblicato": "2026-12-01T20:04:52+00:00"
-        },
-        {
-          "titolo": "Destre col turbo. Il voto in Spagna rafforza Meloni e soci in Ue",
-          "sommario": "La saldatura tra Popolari e ultradestre era stata avviata proprio dalla leader di FdI già anni fa e sarà ancor più spudorata dopo queste elezioni spagnole. Intanto la premier ravviva i rapporti già in corso con Abascal e Le Pen",
-          "link": "https://www.editorialedomani.it/politica/europa/spagna-effetti-meloni-ue-abascal-le-pen-atreju-grq0mbi6",
-          "pubblicato": "2026-12-01T20:02:26+00:00"
-        },
-        {
-          "titolo": "Eisenkot pronto a seppellire l’èra Netanyahu. «C’è l’accordo per il nuovo esecutivo»",
-          "sommario": "Il premier incaricato annuncia di aver trovato l’intesa con tutti gli alleati del Blocco del cambiamento. E c’è la benedizione del tycoon: «Io e Gadi abbiamo le stesse idee sull’Iran».",
-          "link": "https://www.editorialedomani.it/politica/mondo/israele-eisenkot-governo-accordo-blocco-cambiamento-netanyahu-b64zlgta",
-          "pubblicato": "2026-12-01T19:59:49+00:00"
-        },
-        {
-          "titolo": "La scalata di Rossi: l’homo novus delle due Meloni",
-          "sommario": "Dopo il Melonellum il deputato (vicino anche a Lollobrigida) seguirà la manovra come relatore. Intanto sta per portare un “suo” dirigente, Cipolla, nella galassia di Ferrovie",
-          "link": "https://www.editorialedomani.it/politica/italia/rossi-fdi-chi-e-deputato-lollobrigida-partito-homo-novus-delle-due-meloni-sjqns3b2",
-          "pubblicato": "2026-12-01T19:56:21+00:00"
         }
       ]
     },
@@ -909,7 +909,26 @@
       "nome": "Pagella Politica",
       "url": "https://pagellapolitica.it/feed.xml",
       "attivo": true,
-      "articoli": []
+      "articoli": [
+        {
+          "titolo": "Italia Viva ha preso di mira Tajani",
+          "sommario": "Il ministro degli Esteri è diventato uno dei bersagli ricorrenti della comunicazione del partito di Renzi, che ha fatto delle prese in giro uno strumento di scontro politico",
+          "link": "https://pagellapolitica.it/articoli/italia-viva-contro-tajani",
+          "pubblicato": "2026-12-01T14:18:20+00:00"
+        },
+        {
+          "titolo": "Come cambiano gli equilibri in Europa dopo le elezioni spagnole",
+          "sommario": "La vittoria del Partito Popolare e l’avanzata di Vox potrebbero mettere in discussione la storica alleanza tra centrodestra e centrosinistra al Parlamento europeo",
+          "link": "https://pagellapolitica.it/articoli/equilibri-europa-elezioni-spagnole",
+          "pubblicato": "2026-12-01T13:46:53+00:00"
+        },
+        {
+          "titolo": "Salvini esulta per aver vinto elezioni in cui i cittadini non votano",
+          "sommario": "Da Lecce a Bergamo, il leader della Lega sta celebrando i risultati del suo partito alle elezioni provinciali, nelle quali però votano solo i sindaci e i consiglieri comunali",
+          "link": "https://pagellapolitica.it/articoli/salvini-elezioni-provinciali",
+          "pubblicato": "2026-12-01T10:14:55+00:00"
+        }
+      ]
     },
     "https://www.radiopopolare.it/feed/": {
       "nome": "Radio Popolare",
@@ -1195,6 +1214,18 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "L’era dell’instabilità: e se fosse foriera di valore?",
+          "sommario": "Ordine globale o disordine globalizzato? Una delle maggiori difficoltà odierne — e che richiede il maggiore impegno analitico — consiste nel definire in quale tipo di “ordine globale ” o “disordine globalizzato ” l’umanità si trovi ad abitare.",
+          "link": "https://geopolitica.info/era-instabilita-nuovo-ordine-globale-crisi-geopolitiche/",
+          "pubblicato": "2026-12-02T06:00:00+00:00"
+        },
+        {
+          "titolo": "Il Mediterraneo orientale verso un nuovo punto di frizione: il voto libico sul memorandum con la Turchia riapre la disputa marittima",
+          "sommario": "Il 20 ottobre 2026 la Camera dei rappresentanti libica, riunita a Bengasi, ha approvato all’unanimità il memorandum d’intesa del 27 novembre 2019 tra la Turchia e l’allora Governo di accordo nazionale libico (GNA), relativo alla delimitazione delle rispettive.",
+          "link": "https://geopolitica.info/libia-turchia-memorandum-marittimo-mediterraneo-orientale/",
+          "pubblicato": "2026-12-02T06:00:00+00:00"
+        },
+        {
           "titolo": "Colmare il divario? L’Italia definisce nuove regole per la sua prima strategia di sicurezza nazionale tra vecchi ostacoli",
           "sommario": "L’Italia potrebbe finalmente essere sul punto di pubblicare la sua prima strategia di sicurezza nazionale, uno sviluppo notevole per l’unico Paese del G7 che non ne ha mai avuta una. Leggi l’articolo integrale pubblicato su War on the Rocks qui.",
           "link": "https://geopolitica.info/colmare-il-divario-litalia-definisce-nuove-regole-per-la-sua-prima-strategia-di-sicurezza-nazionale-tra-vecchi-ostacoli/",
@@ -1295,34 +1326,34 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "NHS patients in England to be offered AI test that can predict heart attacks a decade in advance",
+          "sommario": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart attacks a decade in.",
+          "link": "https://www.theguardian.com/society/2026/dec/02/nhs-patients-england-ai-test-predict-heart-attack-risk",
+          "pubblicato": "2026-12-02T06:00:25+00:00"
+        },
+        {
+          "titolo": "Judge orders CPS to review case of disabled wife’s alleged rape it refused to prosecute",
+          "sommario": "Ruling finds CPS failed to apply law correctly, was ‘guided by myths’ and misjudged incriminating messages The Crown Prosecution Service failed to apply the law correctly in a rape case, put “grossly inadequate” weight on self-incriminating messages, and was.",
+          "link": "https://www.theguardian.com/law/2026/dec/02/judge-orders-review-alleged-rape-disabled-wife-cps-refused-to-prosecute",
+          "pubblicato": "2026-12-02T06:00:24+00:00"
+        },
+        {
+          "titolo": "Fewer than half of women would be confident reporting sexual assault to police – UK poll",
+          "sommario": "Poll show society needs ‘cultural reset to stamp out epidemic of violence against women and girls’, say Lib Dems Fewer than half of women would feel confident reporting a sexual assault to the police, polling for the Liberal Democrats has found.",
+          "link": "https://www.theguardian.com/society/2026/dec/02/fewer-than-half-women-confident-reporting-sexual-assault-uk-poll",
+          "pubblicato": "2026-12-02T06:00:23+00:00"
+        },
+        {
+          "titolo": "Cold case police appeal over unsolved 1978 killing of Bath woman",
+          "sommario": "Detectives in Beryl Culverwell murder inquiry want to trace cheating salesperson who said he saw car leaving her home Detectives have made a fresh appeal for information about the brutal and apparently motiveless killing of a child psychologist in Bath 50.",
+          "link": "https://www.theguardian.com/uk-news/2026/dec/02/beryl-culverwell-1978-murder-inquiry-cold-case-police-appeal-bath",
+          "pubblicato": "2026-12-02T06:00:22+00:00"
+        },
+        {
           "titolo": "Club revolt sparked by $5 gate fees ends as Football Queensland agrees to review",
           "sommario": "Rebel clubs say governing body’s changes are ‘positive’ after months of complaints about transparency, fees and centralised control Get our breaking news email, free app or daily news podcast Football Queensland has agreed to commission an independent review.",
           "link": "https://www.theguardian.com/australia-news/2026/dec/02/football-queensland-kids-soccer-gate-fee-review-grassroots-clubs",
           "pubblicato": "2026-12-02T05:04:30+00:00"
-        },
-        {
-          "titolo": "Judges in UK would need to warn juries against misleading rape myths under new bill",
-          "sommario": "Proposed changes come after the judiciary strengthened its guidance in the wake of high-profile Russell Brand trial Judges in the UK will be legally required to warn juries not to be misled by rape myths during sex offence trials under changes planned by the.",
-          "link": "https://www.theguardian.com/uk-news/2026/dec/02/rape-myths-new-bill-uk-judges-warn-juries",
-          "pubblicato": "2026-12-02T05:00:23+00:00"
-        },
-        {
-          "titolo": "Ed Balls, broadcaster and former politician – podcast",
-          "sommario": "Ed Balls on losing his parliamentary seat, falling in love with Yvette Cooper and being an embarrassing dad This week on Comfort Eating, Siobhán McSweeney is joined by the broadcaster and former politician Ed Balls.",
-          "link": "https://www.theguardian.com/lifeandstyle/audio/2026/dec/02/ed-balls-broadcaster-and-former-politician-podcast",
-          "pubblicato": "2026-12-02T05:00:22+00:00"
-        },
-        {
-          "titolo": "Top Republican accuses Jensen Huang of ‘wilful blindness’ after Nvidia CEO appears before House members",
-          "sommario": "Revelations of romantic affair with Alice Huang raise concerns that China may have intercepted Nvidia chips A top Republican lawmaker accused Nvidia chief Jensen Huang of “wilful blindness” to national security concerns, after the CEO of Nvidia appeared.",
-          "link": "https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair",
-          "pubblicato": "2026-12-02T04:13:24+00:00"
-        },
-        {
-          "titolo": "Papua New Guinea rejects Bougainville’s bid for independence in ‘defining moment’ for Pacific nation",
-          "sommario": "Motion to ratify a 2019 referendum defeated by 81 votes to 25, after a decades-long pursuit by Bougainville to secede Papua New Guinea’s parliament has knocked back Bougainville’s bid for independence, refusing to ratify a referendum in which residents of the.",
-          "link": "https://www.theguardian.com/world/2026/dec/02/png-rejects-bougainville-independence-bid-referendum-vote",
-          "pubblicato": "2026-12-02T04:11:43+00:00"
         }
       ]
     },
@@ -1331,6 +1362,18 @@
       "url": "https://www.aljazeera.com/xml/rss/all.xml",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Israeli landfill closure fuels environmental crisis in occupied West Bank",
+          "sommario": "Waste piled up for three weeks across Palestinian towns near Jerusalem, forcing residents to burn or bury rubbish.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/israeli-landfill-closure-fuels-environmental-crisis-in-occupied-west-bank?traffic_source=rss",
+          "pubblicato": "2026-12-02T05:52:42+00:00"
+        },
+        {
+          "titolo": "Bulldozer at glacial lake: Kashmiris protest India building Himalayan road",
+          "sommario": "Excavation near Sheshnag Lake sparks fears of ecological destruction as India pushes through infrastructure projects.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/bulldozer-at-glacial-lake-kashmiris-protest-india-building-himalayan-road?traffic_source=rss",
+          "pubblicato": "2026-12-02T05:37:40+00:00"
+        },
         {
           "titolo": "OpenAI models beat UK’s toughest-ever cybersecurity test",
           "sommario": "AI Security Institute says GPT-6.2 Astra and GPT-6 Astra can defeat best-practice cybersecurity measures.",
@@ -1348,18 +1391,6 @@
           "sommario": "Iran's parliament speaker warns of retaliation unless the US lifts its blockade of Iranian ports.",
           "link": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal?traffic_source=rss",
           "pubblicato": "2026-12-02T04:44:15+00:00"
-        },
-        {
-          "titolo": "US House passes bill to force further Epstein file releases",
-          "sommario": "The bill would allow state attorneys general and victims to sue the federal government for the release of more records.",
-          "link": "https://www.aljazeera.com/news/2026/12/2/us-house-passes-bill-to-force-further-epstein-file-releases?traffic_source=rss",
-          "pubblicato": "2026-12-02T04:41:23+00:00"
-        },
-        {
-          "titolo": "US lawmakers react to Jensen Huang closed-door testimony",
-          "sommario": "Nvidia CEO Jensen Huang has been grilled by US lawmakers in an 11-hour long closed-door session on Capitol Hill.",
-          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/us-lawmakers-react-to-jensen-huang-closed-door-testimony?traffic_source=rss",
-          "pubblicato": "2026-12-02T04:36:14+00:00"
         }
       ]
     },
@@ -1368,6 +1399,12 @@
       "url": "https://foreignpolicy.com/feed/",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Duterte in the Dock",
+          "sommario": "On trial at the ICC, the former Philippine president remains a popular figure at home.",
+          "link": "https://foreignpolicy.com/2026/12/02/duterte-icc-trial-philippines-war-on-drugs/",
+          "pubblicato": "2026-12-02T06:00:16+00:00"
+        },
         {
           "titolo": "Xi Is Caught in a Cycle of Paranoia",
           "sommario": "The Chinese leader’s purges reflect a common trend among autocrats.",
@@ -1391,12 +1428,6 @@
           "sommario": "The deadly Nepal-Tibet floods are a grim warning.",
           "link": "https://foreignpolicy.com/2026/12/01/pakistan-glacier-flood-disaster-risk-climate-change-himalayas/",
           "pubblicato": "2026-12-01T19:38:17+00:00"
-        },
-        {
-          "titolo": "Giving Birth in Ukraine Has Become a Disaster",
-          "sommario": "With winter’s arrival and Russian attacks unabating, Ukraine’s maternity wards are in an unprecedented crisis.",
-          "link": "https://foreignpolicy.com/2026/12/01/ukraine-women-birth-winter-war/",
-          "pubblicato": "2026-12-01T15:11:36+00:00"
         }
       ]
     },
@@ -1536,6 +1567,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "New Survey: Democratic Socialists’ Base Is Growing but Has Gaps",
+          "sommario": "In this year’s midterms, the socialist left went from a novelty in Congress to a real bloc. Eight Democratic Socialists of America (DSA) –endorsed candidates won House races, which will quadruple the number of DSA-backed members of Congress from two to eight.",
+          "link": "https://jacobin.com/2026/12/poll-voters-midterms-democratic-socialists",
+          "pubblicato": "2026-12-02T06:26:18+00:00"
+        },
+        {
           "titolo": "Politicize the Interest Rate",
           "sommario": "In a turbulent economy where war, climate change, and technological uncertainty intersect, a new source of instability has emerged: higher interest rates.",
           "link": "https://jacobin.com/2026/12/interest-rates-credit-banks-economy",
@@ -1558,12 +1595,6 @@
           "sommario": "The United States health care system is a mess. This is the opinion not only of health care experts but also of prominent politicians and the broader public.",
           "link": "https://jacobin.com/2026/12/m4a-policy-health-care-savings",
           "pubblicato": "2026-12-01T15:27:25+00:00"
-        },
-        {
-          "titolo": "What Difference Will Vox Make in Spain’s New Government?",
-          "sommario": "On election night this past Sunday, Spain’s incoming prime minister, Alberto Núñez Feijóo, stood on the balcony outside the Partido Popular (PP) headquarters as the jubilant crowd below roared “Pedro Sánchez to prison!” The chant well captured the tone of the.",
-          "link": "https://jacobin.com/2026/12/vox-spain-elections-right-coalition",
-          "pubblicato": "2026-12-01T14:12:41+00:00"
         }
       ]
     },
