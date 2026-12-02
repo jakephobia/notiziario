@@ -609,6 +609,12 @@ TITOLI_SECONDARIE = [
     "Nuovo parco giochi inaugurato",
     "Mercato ortofrutticolo rinnovato",
     "Rinnovato il pronto soccorso",
+    "Nuovo ponte ciclabile",
+    "Biblioteca digitale ampliata",
+    "Raccolta differenziata in crescita",
+    "Nuove luci a led in centro",
+    "Mense scolastiche biologiche",
+    "Tram notturno sperimentale",
 ]
 
 TITOLI_COPERTINE = [
