@@ -8,6 +8,9 @@ from notiziario.testi import (
     data_in_italiano,
     e_promozionale,
     elenco_naturale,
+    estrai_entita_forti,
+    firma_numerica,
+    firme_numeriche_compatibili,
     formatta_durata,
     normalizza_mesi,
     normalizza_per_tts,
@@ -17,6 +20,7 @@ from notiziario.testi import (
     pulisci_titolo,
     rimuovi_pubblicita,
     similarita_titoli,
+    similarita_token,
     spezza_frasi_lunghe,
     tronca_a_frase,
 )
@@ -99,6 +103,42 @@ def test_similarita_titoli():
         similarita_titoli("Juve batte il Venezia", "Nuova bozza sul clima")
         < 0.3
     )
+
+
+def test_firma_numerica_conserva_valori_e_unita():
+    firma = firma_numerica("Manovra da 30 miliardi, spesa di 1.400 euro e 30%")
+    assert ("30", "miliardi") in firma
+    assert ("1400", "euro") in firma
+    assert ("30", "percento") in firma
+
+
+def test_firme_numeriche_distinguono_importi_e_unita():
+    trenta = firma_numerica("Manovra da 30 miliardi per le imprese")
+    trentacinque = firma_numerica("Manovra da 35 miliardi per le imprese")
+    trenta_senza_unita = firma_numerica("Manovra da 30")
+    trenta_milioni = firma_numerica("Manovra da 30 milioni")
+    assert not firme_numeriche_compatibili(trenta, trentacinque)
+    assert firme_numeriche_compatibili(trenta, trenta_senza_unita)
+    assert not firme_numeriche_compatibili(trenta, trenta_milioni)
+    assert firme_numeriche_compatibili(firma_numerica("Nessun numero"), trenta)
+
+
+def test_estrai_entita_forti_ignora_parole_comuni_iniziali():
+    assert estrai_entita_forti("Manovra, Meloni annuncia 30 miliardi") == frozenset(
+        {"meloni"}
+    )
+    assert estrai_entita_forti("Nuova bozza sul clima") == frozenset()
+    assert estrai_entita_forti("Cop31, nuova bozza sul clima") == frozenset(
+        {"cop31"}
+    )
+    entita = estrai_entita_forti("Vertice Meloni-Trump alla Casa Bianca")
+    assert {"meloni", "trump", "casa bianca"} <= entita
+    assert "vertice meloni" not in entita
+
+
+def test_similarita_token_conta_i_token_significativi():
+    assert similarita_token("La Bce alza i tassi", "Bce alza i tassi di interesse") > 0.5
+    assert similarita_token("Juve batte il Venezia", "Bce alza i tassi") == 0.0
 
 
 def test_normalizza_per_tts_date_percentuali_migliaia_parentesi():

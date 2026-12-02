@@ -14,7 +14,12 @@ from typing import Any
 import requests
 
 from .categorie import CATEGORIE_IDS, label_categoria
-from .qualita import frase_per_esigenza, verifica_completezza
+from .qualita import (
+    EsitoCompletezza,
+    frase_per_esigenza,
+    istruzioni_retry,
+    verifica_completezza,
+)
 from .revisione import rifinisci_copione
 from .selezione import NotiziaSelezionata
 from .stile import semplifica_slop
@@ -988,6 +993,110 @@ def _finalizza_llm(
         "modello_usato": modello_usato,
         "motivo_modello": motivo_modello,
     }
+
+
+def _verifica_copione_completezza(
+    copione: dict[str, Any],
+    selezioni: list[NotiziaSelezionata],
+    materiale: list[dict[str, Any]],
+) -> tuple[list[int], list[EsitoCompletezza]]:
+    """Voci mancanti e domande scoperte rispetto alle selezioni."""
+    ordini = {selezione.ordine for selezione in selezioni}
+    notizie = copione.get("notizie")
+    if not isinstance(notizie, list):
+        return sorted(ordini), []
+
+    presenti: set[int] = set()
+    for voce in notizie:
+        if not isinstance(voce, dict):
+            continue
+        try:
+            posizione = int(voce.get("posizione"))  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            continue
+        if posizione in ordini:
+            presenti.add(posizione)
+    voci_mancanti = sorted(ordini - presenti)
+    if not materiale:
+        return voci_mancanti, []
+
+    esiti: list[EsitoCompletezza] = []
+    for indice, voce in enumerate(notizie, start=1):
+        if not isinstance(voce, dict):
+            continue
+        try:
+            posizione = int(voce.get("posizione"))  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            continue
+        if posizione not in ordini:
+            continue
+        indice_materiale, voce_materiale = _indice_materiale(
+            voce, indice, materiale, selezioni
+        )
+        testo_materiale = _testo_materiale(voce_materiale)
+        if not testo_materiale:
+            continue
+        titolo = str(voce.get("titolo", "") or "").strip()
+        if not titolo:
+            titolo = _titolo_materiale(
+                voce_materiale, indice_materiale, selezioni
+            )
+        testo_notizia = "\n\n".join(_paragrafi_della_notizia(voce))
+        esito = verifica_completezza(
+            testo_notizia,
+            testo_materiale,
+            titolo,
+            posizione=posizione,
+        )
+        if esito.mancanti:
+            esiti.append(esito)
+    return voci_mancanti, esiti
+
+
+def _istruzioni_completezza_copione(
+    voci_mancanti: list[int],
+    esiti: list[EsitoCompletezza],
+    selezioni: list[NotiziaSelezionata],
+) -> str:
+    """Istruzioni mirate per il retry: posizioni omesse e domande scoperte."""
+    parti: list[str] = []
+    if voci_mancanti:
+        titoli = {selezione.ordine: selezione.titolo for selezione in selezioni}
+        righe: list[str] = []
+        for posizione in voci_mancanti:
+            titolo = titoli.get(posizione, "")
+            dettaglio = f"- posizione {posizione}"
+            if titolo:
+                dettaglio += f' "{titolo}"'
+            dettaglio += (
+                ": la voce manca in 'notizie'; aggiungila con paragrafi "
+                "completi e inserisci il testo anche nel copione."
+            )
+            righe.append(dettaglio)
+        parti.append(
+            "VOCI MANCANTI: serve una voce per ogni posizione del "
+            "materiale.\n" + "\n".join(righe)
+        )
+    messaggio = istruzioni_retry(esiti)
+    if messaggio:
+        parti.append(messaggio)
+    if not parti:
+        return ""
+    return (
+        "\n\n".join(parti)
+        + "\nRestituisci l'intero JSON aggiornato, mantenendo tutte le voci "
+        "già presenti e senza testo fuori dal JSON."
+    )
+
+
+def _punteggio_completezza(
+    voci_mancanti: list[int],
+    esiti: list[EsitoCompletezza],
+) -> tuple[int, int]:
+    """Priorità alle voci omesse, poi alle domande scoperte."""
+    return len(voci_mancanti), sum(
+        len(esito.mancanti) for esito in esiti
+    )
 
 
 def _come_frase(testo: str) -> str:
@@ -2182,6 +2291,74 @@ def _genera_con_modello(
         motivo_modello=motivo_modello,
         impostazioni=impostazioni,
     )
+    voci_mancanti, esiti = _verifica_copione_completezza(
+        copione, selezioni, materiale
+    )
+    if voci_mancanti or esiti:
+        istruzioni = _istruzioni_completezza_copione(
+            voci_mancanti, esiti, selezioni
+        )
+        logger.warning(
+            "Copione: completezza da correggere (%d voci mancanti, "
+            "%d notizie con domande scoperte); retry mirato.",
+            len(voci_mancanti),
+            len(esiti),
+        )
+        try:
+            risposta_completezza = _chiama_gemini(
+                prompt + "\n\n" + istruzioni,
+                _system_prompt(),
+                impostazioni,
+                chiave,
+                logger,
+                modello=modello,
+            )
+            dati_completezza = _estrai_json(risposta_completezza)
+            _valida_risposta_llm(dati_completezza, budget)
+            copione_completezza = _finalizza_llm(
+                dati_completezza,
+                selezioni,
+                data_riferimento,
+                target_parole=target,
+                modello_usato=modello,
+                motivo_modello=motivo_modello,
+                impostazioni=impostazioni,
+            )
+            voci_retry, esiti_retry = _verifica_copione_completezza(
+                copione_completezza, selezioni, materiale
+            )
+            punteggio_retry = _punteggio_completezza(voci_retry, esiti_retry)
+            if (
+                not _frasi_con_inglese(copione_completezza["testo"])
+                and punteggio_retry
+                <= _punteggio_completezza(voci_mancanti, esiti)
+            ):
+                copione = copione_completezza
+                voci_mancanti, esiti = voci_retry, esiti_retry
+                logger.info(
+                    "Copione: retry completezza applicato (%d voci mancanti, "
+                    "%d notizie con domande scoperte).",
+                    len(voci_mancanti),
+                    len(esiti),
+                )
+            else:
+                logger.warning(
+                    "Copione: retry completezza scartato perché non migliora "
+                    "il risultato."
+                )
+        except Exception as exc:  # pragma: no cover - difesa finale
+            logger.warning(
+                "Copione: retry completezza non riuscito (%s); mantengo il "
+                "primo copione.",
+                type(exc).__name__,
+            )
+        if voci_mancanti or esiti:
+            logger.warning(
+                "Copione: restano %d voci mancanti e %d notizie con domande "
+                "scoperte dopo il retry.",
+                len(voci_mancanti),
+                len(esiti),
+            )
     copione = _arricchisci_senza_fallire(
         copione, selezioni, materiale, logger
     )

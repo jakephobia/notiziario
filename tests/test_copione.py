@@ -315,7 +315,7 @@ def test_llm_testo_corto_accettato_e_divario_riportato(monkeypatch):
     )
     assert copione["modalita"] == "llm"
     assert copione["divario_parole"] > 0
-    assert "non solo" not in copione["testo"].casefold()
+    assert "non solo" in copione["testo"].casefold()
 
 
 def test_modello_riserva_usato_solo_dopo_errore(monkeypatch):
@@ -391,12 +391,13 @@ def test_genera_copione_passa_alla_seconda_riserva(monkeypatch):
         logger=LOGGER,
     )
 
-    assert chiamate == [
+    assert chiamate[:4] == [
         "modello-primario",
         "modello-primario",
         "riserva-1",
         "riserva-2",
     ]
+    assert all(modello == "riserva-2" for modello in chiamate[4:])
     assert copione["modalita"] == "llm"
     assert copione["modello_usato"] == "riserva-2"
 
@@ -1420,4 +1421,155 @@ def test_copione_llm_corto_conservato_invece_del_fallback(monkeypatch):
         copione["target_parole"] - conta_parole(testo_corto)
     )
     assert copione["espansione"]["aggiunte"] > 0
+
+
+MATERIALE_RETRY_PRIMA = (
+    "Il 20 novembre 2026 il governo ha approvato a Roma la riforma della "
+    "scuola. Il testo prevede nuovi fondi per i laboratori e per la "
+    "formazione degli insegnanti. La riforma potrebbe aumentare i costi per "
+    "le famiglie, secondo le associazioni dei consumatori."
+)
+MATERIALE_RETRY_SECONDA = (
+    "Il 21 novembre 2026 la polizia ha fermato a Milano un uomo sospettato "
+    "di una rapina. Il fermo è scattato dopo le segnalazioni dei residenti "
+    "del quartiere. Gli investigatori hanno ritrovato parte della refurtiva "
+    "durante la perquisizione."
+)
+
+
+def _selezioni_retry_completezza():
+    prima = crea_cluster(
+        [
+            crea_articolo(
+                "Riforma scuola approvata",
+                fonte="ANSA",
+                categoria="italia",
+                sommario=MATERIALE_RETRY_PRIMA,
+            )
+        ]
+    )
+    seconda = crea_cluster(
+        [
+            crea_articolo(
+                "Rapina fermata a Milano",
+                fonte="ANSA",
+                categoria="italia",
+                sommario=MATERIALE_RETRY_SECONDA,
+            )
+        ]
+    )
+    return [
+        NotiziaSelezionata(prima, True, 1, 35),
+        NotiziaSelezionata(seconda, False, 2, 35),
+    ]
+
+
+def _risposta_retry_completezza(selezioni, posizioni):
+    notizie = []
+    for selezione in selezioni:
+        if selezione.ordine not in posizioni:
+            continue
+        sommario = selezione.cluster.ordina_articoli()[0].sommario
+        notizie.append(
+            {
+                "posizione": selezione.ordine,
+                "titolo": selezione.titolo,
+                "categoria": "Italia",
+                "fonti": selezione.fonti,
+                "testo": sommario,
+                "paragrafi": [sommario],
+            }
+        )
+    testo = "\n\n".join(
+        selezione.cluster.ordina_articoli()[0].sommario
+        for selezione in selezioni
+    ) + "\n\nPer oggi è tutto. A domani."
+    return __import__("json").dumps(
+        {
+            "titolo_episodio": "Notiziario di prova",
+            "descrizione": "Le notizie di prova.",
+            "descrizione_breve": (
+                "22 novembre 2026 - Riforma scuola, rapina a Milano"
+            ),
+            "testo": testo,
+            "notizie": notizie,
+        }
+    )
+
+
+def test_retry_completezza_aggiunge_notizia_omessa(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    selezioni = _selezioni_retry_completezza()
+    prima = _risposta_retry_completezza(selezioni, {1})
+    dopo = _risposta_retry_completezza(selezioni, {1, 2})
+    prompts: list[str] = []
+
+    def finto(prompt, system, impostazioni, api_key, logger, modello=None, **kwargs):
+        if "Copione da rivedere:" in prompt:
+            raise RuntimeError("revisione fuori dal test")
+        prompts.append(prompt)
+        return dopo if len(prompts) > 1 else prima
+
+    monkeypatch.setattr(modulo_copione, "_chiama_gemini", finto)
+    copione = genera_copione(
+        selezioni,
+        carica_impostazioni(),
+        datetime(2026, 11, 22, 7, 0, tzinfo=ROMA),
+        logger=LOGGER,
+    )
+
+    assert len(prompts) == 2
+    assert "VOCI MANCANTI" in prompts[1]
+    assert "posizione 2" in prompts[1]
+    assert {voce["posizione"] for voce in copione["notizie"]} == {1, 2}
+    assert copione["modalita"] == "llm"
+
+
+def test_mancanza_non_applicabile_non_fa_retry(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    sommario = "Il consiglio dei ministri ha esaminato il testo della riforma."
+    articolo = crea_articolo(
+        "Consiglio dei ministri",
+        fonte="ANSA",
+        categoria="italia",
+        sommario=sommario,
+    )
+    selezione = NotiziaSelezionata(crea_cluster([articolo]), True, 1, 30)
+    risposta = __import__("json").dumps(
+        {
+            "titolo_episodio": "Notiziario di prova",
+            "descrizione": "Le notizie di prova.",
+            "descrizione_breve": "22 novembre 2026 - Riforma esaminata",
+            "testo": "\n\n".join([sommario] * 8)
+            + "\n\nPer oggi è tutto. A domani.",
+            "notizie": [
+                {
+                    "posizione": 1,
+                    "titolo": "Consiglio dei ministri",
+                    "categoria": "Italia",
+                    "fonti": ["ANSA"],
+                    "testo": sommario,
+                    "paragrafi": [sommario],
+                }
+            ],
+        }
+    )
+    prompts: list[str] = []
+
+    def finto(prompt, system, impostazioni, api_key, logger, modello=None, **kwargs):
+        if "Copione da rivedere:" in prompt:
+            raise RuntimeError("revisione fuori dal test")
+        prompts.append(prompt)
+        return risposta
+
+    monkeypatch.setattr(modulo_copione, "_chiama_gemini", finto)
+    copione = genera_copione(
+        [selezione],
+        carica_impostazioni(),
+        datetime(2026, 11, 22, 7, 0, tzinfo=ROMA),
+        logger=LOGGER,
+    )
+
+    assert len(prompts) == 1
+    assert copione["modalita"] == "llm"
 

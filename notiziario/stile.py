@@ -33,8 +33,7 @@ MAX_PAROLE_FRASE = 35
 
 _SOSTITUZIONI_SLOP: tuple[tuple[str, str], ...] = (
     (r"\bin un mondo in cui\b", "mentre"),
-    (r"\bnon solo\b", ""),
-    (r"\bma anche\b", "e"),
+    (r"\bma anche\b", "e anche"),
     (r"\bè importante sottolineare che\b", "va detto che"),
     (r"\bè importante sottolineare\b", "va detto"),
     (r"\bin conclusione\b", "per chiudere"),
@@ -49,9 +48,20 @@ _SOSTITUZIONI_SLOP: tuple[tuple[str, str], ...] = (
 )
 
 
+# Riscrive la correlativa senza perdere il valore aggiunto di "anche".
+_CORRELATIVA_NON_SOLO_MA_ANCHE = re.compile(
+    r"\bnon solo\s+([^.;!?\n]+?)\s*,?\s*\bma anche\b\s*([^.;!?\n]+)",
+    flags=re.IGNORECASE,
+)
+
+
 def semplifica_slop(testo: str) -> str:
     """Sostituisce le formule più vietate senza cambiare i fatti."""
     risultato = testo or ""
+    risultato = _CORRELATIVA_NON_SOLO_MA_ANCHE.sub(
+        lambda m: f"{m.group(1).strip()} e anche {m.group(2).strip()}",
+        risultato,
+    )
     for schema, sostituto in _SOSTITUZIONI_SLOP:
         risultato = re.sub(schema, sostituto, risultato, flags=re.IGNORECASE)
     risultato = re.sub(r"[ \t]+", " ", risultato)
@@ -127,10 +137,19 @@ def analizza(testo: str) -> list[str]:
 
 
 def registra_avvisi(
-    testo: str, logger: logging.Logger | None = None
+    testo: str,
+    logger: logging.Logger | None = None,
+    testo_grezzo: str | None = None,
 ) -> list[str]:
+    """Analizza il testo finale e, se fornito, anche quello grezzo."""
     logger = logger or logging.getLogger("notiziario")
-    avvisi = analizza(testo)
+    avvisi: list[str] = []
+    for candidato in (testo, testo_grezzo):
+        if not candidato:
+            continue
+        for avviso in analizza(candidato):
+            if avviso not in avvisi:
+                avvisi.append(avviso)
     if not avvisi:
         logger.info("Stile: nessun avviso.")
         return []

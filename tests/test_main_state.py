@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import pytest
+
 from main import (
+    _aggiorna_docs_con_avvisi,
     _deve_salvare_visti,
     _indici_transizioni,
     _prepara_blocchi_tts,
     _solo_senza_novita,
 )
+from notiziario.feed import StoricoCorrottoError
 
 
 def test_state_salvato_con_audio_e_senza_audio():
@@ -72,3 +76,22 @@ def test_prepara_blocchi_tts_non_indovina_confini_incompleti():
     sezioni, indici = _prepara_blocchi_tts(copione, carica_impostazioni())
     assert indici == []
     assert len(sezioni) >= 2
+
+
+def test_storico_corrotto_blocca_aggiornamento_feed(monkeypatch):
+    def esplode(*args, **kwargs):
+        raise StoricoCorrottoError("storico troncato")
+
+    monkeypatch.setattr("main.aggiorna_docs", esplode)
+    with pytest.raises(StoricoCorrottoError):
+        _aggiorna_docs_con_avvisi()
+
+
+def test_errore_feed_generico_resta_avviso_non_bloccante(monkeypatch):
+    def esplode(*args, **kwargs):
+        raise OSError("disco pieno")
+
+    monkeypatch.setattr("main.aggiorna_docs", esplode)
+    docs, avviso = _aggiorna_docs_con_avvisi()
+    assert docs is None
+    assert avviso == "Feed/sito non aggiornati: OSError: disco pieno"

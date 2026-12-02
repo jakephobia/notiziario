@@ -50,6 +50,7 @@ from notiziario.controllo_feed import (
 )
 from notiziario.feed import (
     Episodio,
+    StoricoCorrottoError,
     aggiorna_docs,
     fonti_pubbliche,
     normalizza_sito_url,
@@ -600,6 +601,18 @@ def _stato(
     }
 
 
+def _aggiorna_docs_con_avvisi(
+    *args: Any, **kwargs: Any
+) -> tuple[dict[str, str] | None, str | None]:
+    """Aggiorna i docs: un feed rotto resta avviso, lo storico corrotto ferma."""
+    try:
+        return aggiorna_docs(*args, **kwargs), None
+    except StoricoCorrottoError:
+        raise
+    except Exception as exc:
+        return None, f"Feed/sito non aggiornati: {type(exc).__name__}: {exc}"
+
+
 def esegui(
     args: argparse.Namespace,
     impostazioni: dict[str, Any],
@@ -1008,21 +1021,19 @@ def esegui(
             tts_motore=str(info_audio.get("motore", voce_scelta.motore)),
             pubblicato=datetime.now(timezone.utc).isoformat(),
         )
-        try:
-            docs_info = aggiorna_docs(
-                episodio,
-                impostazioni,
-                args.docs,
-                base_url=args.feed_base_url,
-                sito_url=_sito_url(args, impostazioni),
-                impostazioni_pubbliche=impostazioni_pubbliche,
-                logger=logger,
-                anteprime_fonti=anteprime_fonti,
-            )
-        except Exception as exc:
-            messaggio = f"Feed/sito non aggiornati: {type(exc).__name__}: {exc}"
-            logger.warning(messaggio)
-            errori_non_bloccanti.append(messaggio)
+        docs_info, errore_docs = _aggiorna_docs_con_avvisi(
+            episodio,
+            impostazioni,
+            args.docs,
+            base_url=args.feed_base_url,
+            sito_url=_sito_url(args, impostazioni),
+            impostazioni_pubbliche=impostazioni_pubbliche,
+            logger=logger,
+            anteprime_fonti=anteprime_fonti,
+        )
+        if errore_docs:
+            logger.warning(errore_docs)
+            errori_non_bloccanti.append(errore_docs)
 
     stato = _stato(
         data_iso=data_iso,
@@ -1392,7 +1403,7 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         logger.warning("Interrotto dall'utente.")
         return 130
-    except (ErroreBloccante, ConfigError) as exc:
+    except (ErroreBloccante, ConfigError, StoricoCorrottoError) as exc:
         logger.error("Errore bloccante: %s", exc)
         print(f"\nErrore: {exc}", file=sys.stderr)
         return 1

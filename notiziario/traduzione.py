@@ -44,26 +44,29 @@ def _non_italiana(selezione: NotiziaSelezionata) -> bool:
 
 def _payload_traduzione(
     selezioni: list[NotiziaSelezionata],
-) -> tuple[list[dict[str, Any]], list[int]]:
-    elementi: list[dict[str, Any]] = []
-    ids: list[int] = []
+) -> list[list[dict[str, Any]]]:
+    """Raggruppa le notizie non italiane in batch entro LIMITE_BATCH."""
+    lotti: list[list[dict[str, Any]]] = []
+    corrente: list[dict[str, Any]] = []
     totale = 0
     for selezione in selezioni:
         if not _non_italiana(selezione):
             continue
-        testo = _testo_notizia(selezione)
         elemento = {
             "id": selezione.ordine,
             "titolo": selezione.cluster.titolo,
-            "testo": testo,
+            "testo": _testo_notizia(selezione),
         }
         lunghezza = len(json.dumps(elemento, ensure_ascii=False))
-        if elementi and totale + lunghezza > LIMITE_BATCH:
-            break
-        elementi.append(elemento)
-        ids.append(selezione.ordine)
+        if corrente and totale + lunghezza > LIMITE_BATCH:
+            lotti.append(corrente)
+            corrente = []
+            totale = 0
+        corrente.append(elemento)
         totale += lunghezza
-    return elementi, ids
+    if corrente:
+        lotti.append(corrente)
+    return lotti
 
 
 def _traduzioni_da_risposta(risposta: str) -> dict[int, tuple[str, str]]:
@@ -101,24 +104,16 @@ def traduci_selezioni(
     impostazioni: dict[str, Any],
     logger: logging.Logger | None = None,
 ) -> tuple[list[NotiziaSelezionata], bool, list[str]]:
-    """Traduce in blocco le notizie non italiane; non solleva se Gemini fallisce."""
+    """Traduce a batch le notizie non italiane; non solleva se Gemini fallisce."""
     logger = logger or logging.getLogger("notiziario")
     avvisi: list[str] = []
-    elementi, _ = _payload_traduzione(selezioni)
-    if not elementi:
+    lotti = _payload_traduzione(selezioni)
+    if not lotti:
         return selezioni, True, avvisi
     chiave = os.environ.get("GEMINI_API_KEY", "").strip()
     if not chiave:
         return selezioni, False, ["GEMINI_API_KEY assente: filtro le notizie non italiane."]
 
-    prompt = (
-        "Traduci in italiano titolo e testo delle notizie seguenti. "
-        "Rispondi SOLO con un oggetto JSON con la chiave 'traduzioni', "
-        "una lista di oggetti {id, titolo_it, testo_it}. "
-        "Mantieni lo stesso id, non inventare fatti, non copiare testo inglese. "
-        "Titoli e testi devono essere interamente in italiano.\n"
-        + json.dumps(elementi, ensure_ascii=False, indent=2)
-    )
     sistema = (
         "Sei un traduttore editoriale italiano. Rispondi solo con JSON valido, "
         "senza markdown e senza testo fuori dal JSON."
@@ -134,34 +129,69 @@ def traduci_selezioni(
             modelli.append(nome)
 
     mappa: dict[int, tuple[str, str]] = {}
-    for indice, modello in enumerate(modelli, start=1):
-        try:
-            risposta = _chiama_gemini(
-                prompt,
-                sistema,
-                impostazioni,
-                chiave,
-                logger,
-                modello=modello,
-            )
-            mappa = _traduzioni_da_risposta(risposta)
-            if mappa:
-                logger.info("Pre-traduzione completata con %s.", modello)
-                break
-        except Exception as exc:
-            logger.warning(
-                "Pre-traduzione con %s non riuscita (%s).",
-                modello,
-                type(exc).__name__,
-            )
-            if indice < len(modelli):
-                logger.info(
-                    "Provo la pre-traduzione con il modello successivo %s.",
-                    modelli[indice],
+    lotti_falliti = 0
+    for numero, elementi in enumerate(lotti, start=1):
+        prompt = (
+            "Traduci in italiano titolo e testo delle notizie seguenti. "
+            "Rispondi SOLO con un oggetto JSON con la chiave 'traduzioni', "
+            "una lista di oggetti {id, titolo_it, testo_it}. "
+            "Mantieni lo stesso id, non inventare fatti, non copiare testo inglese. "
+            "Titoli e testi devono essere interamente in italiano.\n"
+            + json.dumps(elementi, ensure_ascii=False, indent=2)
+        )
+        tradotto = False
+        for indice, modello in enumerate(modelli, start=1):
+            try:
+                risposta = _chiama_gemini(
+                    prompt,
+                    sistema,
+                    impostazioni,
+                    chiave,
+                    logger,
+                    modello=modello,
                 )
+                parziale = _traduzioni_da_risposta(risposta)
+                if parziale:
+                    mappa.update(parziale)
+                    logger.info(
+                        "Pre-traduzione batch %d/%d completata con %s.",
+                        numero,
+                        len(lotti),
+                        modello,
+                    )
+                    tradotto = True
+                    break
+            except Exception as exc:
+                logger.warning(
+                    "Pre-traduzione batch %d/%d con %s non riuscita (%s).",
+                    numero,
+                    len(lotti),
+                    modello,
+                    type(exc).__name__,
+                )
+                if indice < len(modelli):
+                    logger.info(
+                        "Provo la pre-traduzione del batch %d/%d con il modello "
+                        "successivo %s.",
+                        numero,
+                        len(lotti),
+                        modelli[indice],
+                    )
+        if not tradotto:
+            lotti_falliti += 1
+            logger.warning(
+                "Pre-traduzione batch %d/%d non disponibile: proseguo con gli altri.",
+                numero,
+                len(lotti),
+            )
     if not mappa:
         avvisi.append("Pre-traduzione non disponibile: filtro le notizie non italiane.")
         return selezioni, False, avvisi
+    if lotti_falliti:
+        avvisi.append(
+            f"Pre-traduzione parziale: {lotti_falliti} batch su {len(lotti)} "
+            "non disponibili; filtro le notizie non tradotte."
+        )
 
     tradotte: list[NotiziaSelezionata] = []
     for selezione in selezioni:

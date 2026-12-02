@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from notiziario.stile import analizza
+from notiziario.stile import analizza, registra_avvisi, semplifica_slop
 
 
 def test_testo_pulito_nessun_avviso():
@@ -46,3 +46,27 @@ def test_frase_ripetuta():
     )
     avvisi = analizza(testo)
     assert any("Frase ripetuta" in a for a in avvisi)
+
+
+def test_semplifica_correlativa_non_solo_ma_anche():
+    assert (
+        semplifica_slop("Non solo in Italia, ma anche in Europa.")
+        == "In Italia e anche in Europa."
+    )
+
+
+def test_semplifica_non_elimina_negazione_isolata():
+    testo = "Il governo ha approvato il piano e non solo la scuola."
+    assert "non solo" in semplifica_slop(testo).casefold()
+
+
+def test_ma_anche_isolato_conserva_anche():
+    assert semplifica_slop("Ma anche questo è vero.") == "E anche questo è vero."
+
+
+def test_registra_avvisi_vede_anche_il_testo_grezzo():
+    avvisi = registra_avvisi(
+        "Testo finale pulito.",
+        testo_grezzo="In un mondo in cui tutto cambia, la notizia è questa.",
+    )
+    assert any("in un mondo in cui" in avviso for avviso in avvisi)

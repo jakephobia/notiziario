@@ -81,7 +81,7 @@ dell'mp3, percorso del copione e avvisi di stile.
 |---|---|
 | `.\scripts\esegui.ps1 --durata svelto` | Episodio breve, circa 5 minuti. |
 | `.\scripts\esegui.ps1 --durata standard` | Formato predefinito, circa 10 minuti. |
-| `.\scripts\esegui.ps1 --durata completo` | Episodio lungo, circa 15 minuti. |
+| `.\scripts\esegui.ps1 --durata completo` | Episodio lungo, circa 20 minuti. |
 | `.\scripts\esegui.ps1 --notizie 5` | Massimo 5 notizie, qualunque sia il preset. |
 | `.\scripts\esegui.ps1 --ore 12` | Guarda solo le ultime 12 ore (default 24). |
 | `.\scripts\esegui.ps1 --senza-audio` | Crea copione e stato, senza TTS. |
@@ -106,17 +106,19 @@ I preset sono in `config/impostazioni.json`:
 
 | Preset | Minuti indicativi | Copertine | Secondarie | Max notizie |
 |---|---:|---:|---:|---:|
-| `svelto` | 5 | 1 | 3 | 6 |
-| `standard` | 10 | 2 | 6 | 12 |
-| `completo` | 15 | 3 | 8 | 16 |
+| `svelto` | 5 | 3 | 3 | 12 |
+| `standard` | 10 | 2 | 8 | 18 |
+| `completo` | 20 | 3 | 12 | 24 |
 
-Le copertine restano 1/2/3. Il valore `secondarie` del preset è un limite
-effettivo, non decorativo; il massimo notizie comprende anche il blocco
-Buone notizie (2/2/3 voci), che riduce le secondarie quando serve spazio.
+Il valore `secondarie` del preset è un limite effettivo, non decorativo; il
+massimo notizie comprende anche il blocco Buone notizie (1/2/3 voci), che
+riduce le secondarie quando serve spazio. La somma dei target resta sempre
+dentro il tetto `minuti × parole_per_minuto` (145), senza buffer che allunghino
+la puntata oltre la durata scelta.
 
-Il budget è di circa 145 parole al minuto. Le copertine hanno un budget più
-alto (circa 220-300 parole), le secondarie circa 90-130. I valori esatti sono
-nel file di configurazione e si possono cambiare senza toccare il codice.
+I target per notizia sono indicativi: copertine 140-270 parole, secondarie
+70-120, buone notizie 90-190. I valori esatti sono nel file di configurazione
+e si possono cambiare senza toccare il codice.
 
 ## Incipit configurabile
 

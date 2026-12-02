@@ -2,9 +2,12 @@
 
 import copy
 import json
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 
 import pytest
+import requests
 
 from helpers import crea_articolo, crea_cluster
 from notiziario import arricchisci
@@ -156,7 +159,7 @@ def test_arricchisci_paywall_usa_sommario_e_cache(
     assert cache["motivo"] == "paywall"
     assert cache["testo"] is None
     assert cache["parziale"] is True
-    assert cache["versione"] == 3
+    assert cache["versione"] == 4
 
 
 def test_abbonamento_in_frase_normale_non_e_paywall():
@@ -185,6 +188,36 @@ def test_marcatore_subscription_nel_markup():
         "</body></html>"
     )
     assert _rileva_paywall(html, "Testo qualsiasi.") is True
+
+
+def test_newsletter_senza_paywall_non_e_paywall():
+    html = (
+        "<html><head>"
+        '<script type="application/ld+json">'
+        '{"@type": "NewsArticle", "isAccessibleForFree": true}'
+        "</script>"
+        '<script>var config = {"subscription": true, "paywall": false};</script>'
+        "</head><body><article><p>"
+        "Il consiglio dei ministri ha approvato nuove misure per la scuola "
+        "e per la sanità, con risorse aggiuntive per i comuni."
+        "</p></article>"
+        '<aside class="newsletter"><form class="subscription-form" '
+        'action="/subscription"><p>Iscriviti alla newsletter</p>'
+        "<p>Abbonati per continuare a leggere le nostre notizie.</p>"
+        '<input name="subscription"><button>Abbonati</button></form></aside>'
+        "</body></html>"
+    )
+    testo = "Il consiglio dei ministri ha approvato nuove misure per la scuola."
+    assert _rileva_paywall(html, testo) is False
+
+
+def test_frase_paywall_solo_in_script_non_conta():
+    html = (
+        "<html><body><script>var messaggio = 'abbonati per continuare';</script>"
+        "<p>Il testo dell'articolo è liberamente accessibile a tutti.</p>"
+        "</body></html>"
+    )
+    assert _rileva_paywall(html, "Il testo dell'articolo è liberamente accessibile.") is False
 
 
 def test_cache_paywall_non_ripresenta_il_testo(tmp_path, monkeypatch):
@@ -274,6 +307,43 @@ def test_403_fallback_summary(tmp_path, monkeypatch):
     assert articolo.contenuto_parziale is True
 
 
+def test_errore_rete_non_scrive_cache(tmp_path, monkeypatch):
+    impostazioni = impostazioni_tmp(tmp_path)
+    link = "https://rete.test/articolo"
+    articolo = crea_articolo("Titolo rete", link=link, sommario="Summary.")
+
+    def timeout(*args, **kwargs):
+        raise requests.Timeout("timeout simulato")
+
+    monkeypatch.setattr(arricchisci, "robots_consenti", lambda *a, **k: True)
+    monkeypatch.setattr(arricchisci, "valida_url_pubblica", lambda *a, **k: None)
+    monkeypatch.setattr(arricchisci, "fetch_con_limite", timeout)
+    assert arricchisci_articolo(articolo, impostazioni) is False
+    assert articolo.contenuto_parziale is True
+    assert arricchisci._cache_path(link, impostazioni).exists() is False
+
+
+def test_errore_http_usa_cache_negativa_breve(tmp_path, monkeypatch):
+    impostazioni = impostazioni_tmp(tmp_path)
+    impostazioni["arricchimento"]["ttl_negativo_minuti"] = 10
+    now = datetime(2026, 11, 22, 12, 0, tzinfo=timezone.utc)
+    link = "https://http.test/articolo"
+    articolo = crea_articolo("Titolo http", link=link, sommario="Summary.")
+
+    def errore(*args, **kwargs):
+        raise FetchHttpError(503, link)
+
+    monkeypatch.setattr(arricchisci, "robots_consenti", lambda *a, **k: True)
+    monkeypatch.setattr(arricchisci, "valida_url_pubblica", lambda *a, **k: None)
+    monkeypatch.setattr(arricchisci, "fetch_con_limite", errore)
+    assert arricchisci_articolo(articolo, impostazioni, adesso=now) is False
+    cache = leggi_cache(link, impostazioni, now)
+    assert cache is not None
+    assert cache["negativo"] is True
+    assert cache["parziale"] is True
+    assert leggi_cache(link, impostazioni, now + timedelta(minutes=11)) is None
+
+
 def test_ssrf_blocca_loopback_e_file():
     with pytest.raises(UrlRifiutato):
         valida_url_pubblica("http://127.0.0.1/", risolvi=False)
@@ -351,6 +421,141 @@ def test_limiti_arricchimento_per_cluster_e_totale(tmp_path, monkeypatch):
     assert riepilogo["articoli"] == 20
     assert riepilogo["arricchiti"] == 20
     assert riepilogo["caratteri"] > 0
+
+
+def test_arricchimento_parallelo_rispetta_deadline(tmp_path, monkeypatch):
+    impostazioni = impostazioni_tmp(tmp_path)
+    impostazioni["arricchimento"].update(
+        {
+            "max_articoli": 8,
+            "max_per_cluster": 8,
+            "max_workers": 4,
+            "max_per_host": 4,
+            "deadline_secondi": 0.5,
+        }
+    )
+    articoli = [
+        crea_articolo(f"Titolo {i}", link=f"https://lento.test/{i}")
+        for i in range(8)
+    ]
+    selezione = NotiziaSelezionata(crea_cluster(articoli), True, 1, 100)
+
+    def finto(articolo, *args, **kwargs):
+        if not articolo.link.endswith(("/0", "/1")):
+            time.sleep(1.2)
+        articolo.contenuto = "Testo completo " * 30
+        articolo.arricchito = True
+        return True
+
+    monkeypatch.setattr(arricchisci, "arricchisci_articolo", finto)
+    inizio = time.monotonic()
+    riepilogo = arricchisci_selezioni(
+        [selezione],
+        impostazioni,
+        adesso=datetime(2026, 11, 22, tzinfo=timezone.utc),
+    )
+    durata = time.monotonic() - inizio
+    assert durata < 1.5
+    assert riepilogo["articoli"] == 8
+    assert riepilogo["arricchiti"] == 2
+    assert riepilogo["non_completati"] == 6
+    assert riepilogo["parziali"] == 6
+    for articolo in articoli[2:]:
+        assert articolo.contenuto is None
+        assert articolo.contenuto_parziale is True
+
+
+def test_arricchimento_parallelo_risultati_stabili(tmp_path, monkeypatch):
+    impostazioni = impostazioni_tmp(tmp_path)
+    impostazioni["arricchimento"].update(
+        {
+            "max_articoli": 6,
+            "max_per_cluster": 6,
+            "max_workers": 4,
+            "max_per_host": 4,
+            "deadline_secondi": 5,
+        }
+    )
+    articoli = [
+        crea_articolo(f"Titolo {i}", link=f"https://stabile.test/{i}")
+        for i in range(6)
+    ]
+    selezione = NotiziaSelezionata(crea_cluster(articoli), True, 1, 100)
+
+    def finto(articolo, *args, **kwargs):
+        time.sleep(0.01)
+        articolo.contenuto = f"Contenuto di {articolo.titolo}"
+        articolo.arricchito = True
+        return True
+
+    monkeypatch.setattr(arricchisci, "arricchisci_articolo", finto)
+    esiti = []
+    for _ in range(2):
+        riepilogo = arricchisci_selezioni(
+            [selezione],
+            impostazioni,
+            adesso=datetime(2026, 11, 22, tzinfo=timezone.utc),
+        )
+        esiti.append(
+            (
+                dict(riepilogo),
+                [
+                    (
+                        articolo.contenuto,
+                        articolo.contenuto_parziale,
+                        articolo.arricchito,
+                        articolo.paywall,
+                    )
+                    for articolo in articoli
+                ],
+            )
+        )
+    assert esiti[0] == esiti[1]
+    assert esiti[0][0]["non_completati"] == 0
+
+
+def test_arricchimento_limite_per_host(tmp_path, monkeypatch):
+    impostazioni = impostazioni_tmp(tmp_path)
+    impostazioni["arricchimento"].update(
+        {
+            "max_articoli": 4,
+            "max_per_cluster": 4,
+            "max_workers": 4,
+            "max_per_host": 1,
+            "deadline_secondi": 5,
+        }
+    )
+    articoli = [
+        crea_articolo(f"Titolo {i}", link=f"https://host-lento.test/{i}")
+        for i in range(4)
+    ]
+    selezione = NotiziaSelezionata(crea_cluster(articoli), True, 1, 100)
+    lock = threading.Lock()
+    attivi = 0
+    picco = 0
+
+    def finto(articolo, *args, **kwargs):
+        nonlocal attivi, picco
+        with lock:
+            attivi += 1
+            picco = max(picco, attivi)
+        time.sleep(0.05)
+        with lock:
+            attivi -= 1
+        articolo.contenuto = "Testo completo"
+        articolo.arricchito = True
+        return True
+
+    monkeypatch.setattr(arricchisci, "arricchisci_articolo", finto)
+    riepilogo = arricchisci_selezioni(
+        [selezione],
+        impostazioni,
+        adesso=datetime(2026, 11, 22, tzinfo=timezone.utc),
+    )
+    assert picco == 1
+    assert riepilogo["arricchiti"] == 4
+    assert riepilogo["non_completati"] == 0
+
 
 def test_robots_non_raggiungibile_consente_con_avviso(caplog):
     from notiziario import arricchisci as modulo

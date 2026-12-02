@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 
 import pytest
@@ -177,3 +178,121 @@ def test_fallback_usa_testi_tradotti_e_resta_italiano(monkeypatch):
     assert copione["modalita"] == "fallback"
     assert not _contiene_stopword_inglese(copione["testo"])
     assert not _contiene_stopword_inglese(copione["descrizione_breve"])
+
+
+def inglesi_lunghe(quante=15):
+    riempimento = " ".join(f"parola{indice}" for indice in range(400))
+    return [
+        selezione(
+            indice,
+            f"Australian politics live number {indice}",
+            f"The government said the election was close. {riempimento}.",
+        )
+        for indice in range(1, quante + 1)
+    ]
+
+
+def _finta_traduzione(prompt, *args, **kwargs):
+    ids = [int(valore) for valore in re.findall(r'"id": (\d+)', prompt)]
+    return json.dumps(
+        {
+            "traduzioni": [
+                {
+                    "id": identificativo,
+                    "titolo_it": f"Titolo {identificativo}",
+                    "testo_it": "Il governo ha parlato delle elezioni.",
+                }
+                for identificativo in ids
+            ]
+        }
+    )
+
+
+def test_payload_traduzione_crea_batch_senza_perdere_notizie():
+    lotti = modulo_traduzione._payload_traduzione(inglesi_lunghe(15))
+    assert len(lotti) > 1
+    assert [e["id"] for lotto in lotti for e in lotto] == list(range(1, 16))
+    for lotto in lotti:
+        totale = sum(len(json.dumps(e, ensure_ascii=False)) for e in lotto)
+        assert totale <= modulo_traduzione.LIMITE_BATCH
+
+
+def test_traduzione_unisce_i_batch_per_id(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    selezioni = inglesi_lunghe(15)
+    lotti = modulo_traduzione._payload_traduzione(selezioni)
+    chiamate = []
+
+    def finta(prompt, *args, **kwargs):
+        chiamate.append(prompt)
+        return _finta_traduzione(prompt)
+
+    monkeypatch.setattr(modulo_traduzione, "_chiama_gemini", finta)
+    tradotte, disponibile, avvisi = modulo_traduzione.traduci_selezioni(
+        selezioni, carica_impostazioni()
+    )
+    assert disponibile is True
+    assert avvisi == []
+    assert len(chiamate) == len(lotti)
+    assert all(s.titolo_tradotto and s.testo_tradotto for s in tradotte)
+
+
+def test_un_batch_fallito_non_blocca_gli_altri(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    impostazioni = carica_impostazioni()
+    selezioni = inglesi_lunghe(15)
+    lotti = modulo_traduzione._payload_traduzione(selezioni)
+    assert len(lotti) > 1
+    ids_falliti = {e["id"] for e in lotti[0]}
+    modello_traduzione = (
+        str(impostazioni.get("llm_modello_traduzione", "")).strip()
+        or "gemini-3.1-flash-lite"
+    )
+    modelli = list(
+        dict.fromkeys(
+            [modello_traduzione, *modulo_traduzione.modelli_llm(impostazioni)]
+        )
+    )
+    chiamate = []
+
+    def finta(prompt, *args, **kwargs):
+        chiamate.append(prompt)
+        ids = [int(valore) for valore in re.findall(r'"id": (\d+)', prompt)]
+        if ids and ids[0] in ids_falliti:
+            raise RuntimeError("quota")
+        return _finta_traduzione(prompt)
+
+    monkeypatch.setattr(modulo_traduzione, "_chiama_gemini", finta)
+    tradotte, disponibile, avvisi = modulo_traduzione.traduci_selezioni(
+        selezioni, impostazioni
+    )
+    assert disponibile is True
+    assert any("parziale" in avviso for avviso in avvisi)
+    assert len(chiamate) == len(modelli) + len(lotti) - 1
+    per_id = {selezione.ordine: selezione for selezione in tradotte}
+    for lotto in lotti[1:]:
+        assert all(per_id[e["id"]].titolo_tradotto for e in lotto)
+    assert all(not per_id[identificativo].titolo_tradotto for identificativo in ids_falliti)
+
+
+def test_minimo_tre_italiane_dopo_tutti_i_batch(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chiave-di-prova")
+    italiane_extra = [
+        selezione(100, "Nave russa colpita a Bengasi", "La nave è stata colpita nel porto."),
+        selezione(101, "Grillo se il giudice dice", "Il tribunale ha ascoltato le parti."),
+    ]
+    selezioni = inglesi_lunghe(15) + italiane_extra
+    lotti = modulo_traduzione._payload_traduzione(selezioni)
+    ids_falliti = {e["id"] for e in lotti[0]}
+
+    def finta(prompt, *args, **kwargs):
+        ids = [int(valore) for valore in re.findall(r'"id": (\d+)', prompt)]
+        if ids and ids[0] in ids_falliti:
+            raise RuntimeError("quota")
+        return _finta_traduzione(prompt)
+
+    monkeypatch.setattr(modulo_traduzione, "_chiama_gemini", finta)
+    risultato, avvisi = prepara_selezioni_italiane(selezioni, carica_impostazioni())
+    attese = len(italiane_extra) + sum(len(lotto) for lotto in lotti[1:])
+    assert len(risultato) == attese
+    assert any("parziale" in avviso for avviso in avvisi)

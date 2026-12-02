@@ -450,7 +450,11 @@ def _senza_accenti(testo: str) -> str:
 
 
 def normalizza_titolo(titolo: str) -> str:
-    """Minuscole, senza accenti, numeri, punteggiatura e stopword minime."""
+    """Minuscole, senza accenti, numeri, punteggiatura e stopword minime.
+
+    I numeri non entrano nella similarità testuale: restano disponibili,
+    con la loro unità, nella firma separata di :func:`firma_numerica`.
+    """
     testo = _senza_accenti(titolo).casefold()
     testo = re.sub(r"[’']", " ", testo)
     testo = re.sub(r"\b\d+\b", " ", testo)
@@ -463,9 +467,140 @@ def normalizza_titolo(titolo: str) -> str:
     return " ".join(parole)
 
 
+_NUMERO_RE = re.compile(
+    r"(?<!\d)(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)(?!\d)"
+)
+
+_UNITA_NUMERO_RE = re.compile(
+    r"\s*(%|(?:per\s+cento|miliard[oi]|milion[ei]|mld|mln|mila|euro|"
+    r"dollar[oi]|sterlin[ae]|punt[oi]|ann[oi]|mes[ei]|giorn[oi]|or[ae]|"
+    r"minut[oi]|grad[oi]|chilometri|chilometro|km|tonnellat[ae]|"
+    r"person[ae]|vittim[ae]|ferit[oi])\b)",
+    re.IGNORECASE,
+)
+
+_UNITA_NUMERO_CANONICA = {
+    "miliardo": "miliardi",
+    "miliardi": "miliardi",
+    "milione": "milioni",
+    "milioni": "milioni",
+    "mld": "miliardi",
+    "mln": "milioni",
+    "mila": "mila",
+    "euro": "euro",
+    "dollaro": "dollari",
+    "dollari": "dollari",
+    "sterlina": "sterline",
+    "sterline": "sterline",
+    "punto": "punti",
+    "punti": "punti",
+    "anno": "anni",
+    "anni": "anni",
+    "mese": "mesi",
+    "mesi": "mesi",
+    "giorno": "giorni",
+    "giorni": "giorni",
+    "ora": "ore",
+    "ore": "ore",
+    "minuto": "minuti",
+    "minuti": "minuti",
+    "grado": "gradi",
+    "gradi": "gradi",
+    "chilometro": "chilometri",
+    "chilometri": "chilometri",
+    "km": "chilometri",
+    "tonnellata": "tonnellate",
+    "tonnellate": "tonnellate",
+    "persona": "persone",
+    "persone": "persone",
+    "vittima": "vittime",
+    "vittime": "vittime",
+    "ferito": "feriti",
+    "feriti": "feriti",
+    "%": "percento",
+    "per cento": "percento",
+}
+
+
+def _valore_numerico(grezzo: str) -> str:
+    valore = grezzo.strip()
+    if "," in valore:
+        valore = valore.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", valore):
+        valore = valore.replace(".", "")
+    if "." in valore:
+        intero, decimale = valore.split(".", 1)
+        intero = intero.lstrip("0") or "0"
+        decimale = decimale.rstrip("0")
+        return f"{intero}.{decimale}" if decimale else intero
+    return valore.lstrip("0") or "0"
+
+
+def firma_numerica(testo: str) -> frozenset[tuple[str, str]]:
+    """Numeri del testo con unità normalizzata, esclusi dalla similarità.
+
+    Esempi: ``30 miliardi`` -> ``("30", "miliardi")``; ``1.400 euro`` ->
+    ``("1400", "euro")``; ``30%`` -> ``("30", "percento")``. La firma serve a
+    non confondere titoli identici dopo la rimozione dei numeri, come
+    "manovra da 30 miliardi" e "manovra da 35 miliardi".
+    """
+    contenuto = str(testo or "")
+    firma: set[tuple[str, str]] = set()
+    for trovato in _NUMERO_RE.finditer(contenuto):
+        unita = ""
+        unita_trovata = _UNITA_NUMERO_RE.match(contenuto[trovato.end() :])
+        if unita_trovata:
+            chiave = re.sub(r"\s+", " ", unita_trovata.group(1).casefold())
+            unita = _UNITA_NUMERO_CANONICA.get(chiave, "")
+        firma.add((_valore_numerico(trovato.group(0)), unita))
+    return frozenset(firma)
+
+
+def firme_numeriche_compatibili(
+    prima: frozenset[tuple[str, str]],
+    seconda: frozenset[tuple[str, str]],
+) -> bool:
+    """Vero se due firme numeriche non si contraddicono.
+
+    Se entrambe hanno numeri, i valori devono coincidere: un titolo con "30
+    miliardi" e uno con "35 miliardi" non sono compatibili. Le unità vengono
+    confrontate solo quando presenti da entrambe le parti, così "30" e "30
+    miliardi" restano compatibili. Una firma vuota non blocca il confronto:
+    molti titoli non contengono numeri.
+    """
+    if not prima or not seconda:
+        return True
+    valori_prima = {valore for valore, _ in prima}
+    valori_seconda = {valore for valore, _ in seconda}
+    if valori_prima != valori_seconda:
+        return False
+    for valore in valori_prima:
+        unita_prima = {unita for numero, unita in prima if numero == valore and unita}
+        unita_seconda = {
+            unita for numero, unita in seconda if numero == valore and unita
+        }
+        if unita_prima and unita_seconda and unita_prima.isdisjoint(unita_seconda):
+            return False
+    return True
+
+
 def token_significativi(titolo: str) -> set[str]:
     normalizzato = normalizza_titolo(titolo)
     return set(normalizzato.split()) if normalizzato else set()
+
+
+def similarita_token(primo: str, secondo: str) -> float:
+    """Jaccard sui token significativi, senza numeri.
+
+    È usata per il confronto prudente di sommari e contenuti; i numeri vanno
+    confrontati a parte con :func:`firma_numerica`.
+    """
+    insieme_primo = token_significativi(primo)
+    insieme_secondo = token_significativi(secondo)
+    unione = insieme_primo | insieme_secondo
+    if not unione:
+        return 0.0
+    return len(insieme_primo & insieme_secondo) / len(unione)
 
 
 _PAROLA_NOME_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*", re.UNICODE)
@@ -564,6 +699,186 @@ def stesso_nome(primo: tuple[str, ...], secondo: tuple[str, ...]) -> bool:
     else:
         corta, lunga = sequenza_secondo, sequenza_primo
     return len(corta) < len(lunga) and lunga[-len(corta) :] == corta
+
+
+_TOKEN_ENTITA_RE = re.compile(r"[^\W\d_][\w'’]*", re.UNICODE)
+
+# Parole comuni che, a inizio titolo, sembrano nomi propri solo perché la
+# prima lettera è maiuscola. Non sono entità forti.
+_NON_ENTITA_INIZIALI = frozenset(
+    {
+        "aggiornamento",
+        "allarme",
+        "alluvione",
+        "analisi",
+        "approfondimento",
+        "arresto",
+        "auto",
+        "azienda",
+        "aziende",
+        "banca",
+        "banche",
+        "bilancio",
+        "bollette",
+        "breaking",
+        "calcio",
+        "campionato",
+        "carcere",
+        "cronaca",
+        "decreto",
+        "difesa",
+        "diretta",
+        "droga",
+        "economia",
+        "elezioni",
+        "emergenza",
+        "energia",
+        "esclusiva",
+        "festa",
+        "foto",
+        "gas",
+        "governo",
+        "guerra",
+        "imprese",
+        "incendio",
+        "incidente",
+        "inchiesta",
+        "incontro",
+        "indagine",
+        "inflazione",
+        "intervista",
+        "italia",
+        "lavoro",
+        "legge",
+        "live",
+        "manifestazione",
+        "manovra",
+        "mercati",
+        "mercato",
+        "meteo",
+        "migranti",
+        "ministro",
+        "ministra",
+        "notizia",
+        "notizie",
+        "nuova",
+        "nuove",
+        "nuovi",
+        "nuovo",
+        "omicidio",
+        "opposizione",
+        "pace",
+        "partito",
+        "pensioni",
+        "perquisizione",
+        "petrolio",
+        "premier",
+        "presidente",
+        "prezzi",
+        "prima",
+        "primo",
+        "processo",
+        "protesta",
+        "riforma",
+        "salute",
+        "sanita",
+        "sbarchi",
+        "sciopero",
+        "scuola",
+        "sentenza",
+        "sequestro",
+        "serie",
+        "sindacati",
+        "sindacato",
+        "societa",
+        "sport",
+        "stipendi",
+        "svolta",
+        "tasse",
+        "tennis",
+        "terremoto",
+        "titolo",
+        "tragedia",
+        "ultima",
+        "ultime",
+        "ultimo",
+        "vertice",
+        "video",
+        "visita",
+    }
+)
+
+
+def _normalizza_entita(testo: str) -> str:
+    testo = _senza_accenti(str(testo or "")).casefold()
+    testo = re.sub(r"['’]", " ", testo)
+    testo = re.sub(r"[^a-z0-9\s]", " ", testo)
+    return re.sub(r"\s+", " ", testo).strip()
+
+
+def estrai_entita_forti(testo: str) -> frozenset[str]:
+    """Entità condivisibili da un titolo, senza parole comuni iniziali.
+
+    Un'entità è una sequenza di parole con iniziale maiuscola (es. "Casa
+    Bianca") oppure un singolo nome proprio/acronimo (es. "Meloni", "Cop31").
+    La prima parola del titolo viene scartata se è una parola comune
+    ("Manovra", "Nuova", ...), così due titoli generici non risultano uniti
+    per caso. I titoli interamente in maiuscolo non permettono di distinguere
+    nomi propri e parole comuni: in quel caso non si estraggono entità.
+    """
+    contenuto = str(testo or "")
+    if not contenuto.strip():
+        return frozenset()
+    if contenuto == contenuto.upper() and any(ch.isalpha() for ch in contenuto):
+        return frozenset()
+
+    entita: set[str] = set()
+    corrente: list[re.Match[str]] = []
+
+    def aggiungi_singolo(
+        pezzo: re.Match[str], nome: str, *, da_sequenza: bool = False
+    ) -> None:
+        if not nome or nome in STOPWORD:
+            return
+        inizio_titolo = not contenuto[: pezzo.start()].strip()
+        if nome in _NON_ENTITA_INIZIALI and (inizio_titolo or da_sequenza):
+            return
+        entita.add(nome)
+
+    def chiudi() -> None:
+        nonlocal corrente
+        if not corrente:
+            return
+        pezzi = [(match, _normalizza_entita(match.group(0))) for match in corrente]
+        # "Vertice Meloni" non è un nome proprio: togli le parole comuni
+        # iniziali e conserva l'eventuale nome rimasto.
+        while len(pezzi) > 1:
+            primo, nome = pezzi[0]
+            inizio_titolo = not contenuto[: primo.start()].strip()
+            if nome and (
+                nome in STOPWORD
+                or (inizio_titolo and nome in _NON_ENTITA_INIZIALI)
+            ):
+                pezzi.pop(0)
+            else:
+                break
+        if len(pezzi) >= 2:
+            nomi = [nome for _, nome in pezzi if nome]
+            if len(nomi) >= 2:
+                entita.add(" ".join(nomi))
+        elif pezzi:
+            aggiungi_singolo(pezzi[0][0], pezzi[0][1], da_sequenza=True)
+        corrente = []
+
+    for trovato in _TOKEN_ENTITA_RE.finditer(contenuto):
+        if corrente and contenuto[corrente[-1].end() : trovato.start()].strip():
+            chiudi()
+        if trovato.group(0)[0].isupper():
+            corrente.append(trovato)
+        else:
+            chiudi()
+    chiudi()
+    return frozenset(entita)
 
 
 def normalizza_dedup(testo: str) -> str:

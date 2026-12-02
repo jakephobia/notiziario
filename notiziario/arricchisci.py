@@ -6,6 +6,9 @@ import hashlib
 import json
 import logging
 import re
+import threading
+from concurrent.futures import ThreadPoolExecutor, wait
+from copy import deepcopy
 from datetime import datetime, timedelta
 from html import unescape
 from pathlib import Path
@@ -45,16 +48,19 @@ except ImportError:  # pragma: no cover - fallback documentato
 
 USER_AGENT = "NotiziarioBot/0.3 (lettore RSS personale)"
 _ROBOTS_CACHE: dict[str, tuple[RobotFileParser | None, str]] = {}
+_ROBOTS_CACHE_LOCK = threading.Lock()
 # Cambiare versione invalida le cache create con estrazioni precedenti.
-# La versione 3 aggiunge il flag paywall: le cache v2 non vanno riusate,
-# perché potrebbero contenere il testo di un blocco riservato.
-_CACHE_VERSION = 3
+# La versione 4 esclude gli script dalla rilevazione paywall e distingue
+# gli errori di rete transitori (cache negativa breve) dai paywall reali.
+_CACHE_VERSION = 4
 _TITOLI_PARAGRAFO_XPATH = ["//h1", "//h2", "//h3", "//h4", "//h5", "//h6"]
 
-# Frasi di blocco: le singole parole "abbonamento" o "abbonati" non bastano,
-# perché compaiono normalmente in articoli che parlano di abbonamenti.
-_PAYWALL_FRASI = (
+# Frasi di blocco forti: le singole parole "abbonamento" o "abbonati" non
+# bastano, perché compaiono normalmente in articoli che parlano di abbonamenti
+# e nei moduli per la newsletter.
+PAYWALL_FRASI = (
     "abbonati per continuare",
+    "abbonati per leggere",
     "contenuto riservato agli abbonati",
     "riservato agli abbonati",
     "continua a leggere con",
@@ -62,14 +68,27 @@ _PAYWALL_FRASI = (
     "solo per abbonati",
     "hai raggiunto il limite di articoli",
     "per leggere l'articolo completo",
+    "sblocca l'articolo",
     "subscription required",
     "subscribe to continue",
 )
+# Alias mantenuto per compatibilità con eventuali import interni.
+_PAYWALL_FRASI = PAYWALL_FRASI
 
-# Marcatori di markup, meta tag o JSON-LD. "subscription" è incluso tra i
-# segnali HTML: un suo uso nel corpo della pagina può produrre un falso
-# positivo (accettato: in quel caso si usa il solo sommario RSS).
-_PAYWALL_HTML_MARKERS = re.compile(r"paywall|subscription", re.IGNORECASE)
+# Marcatori di markup specifici di un muro paywall. Sono deliberatamente più
+# stretti di "paywall|subscription": un widget newsletter con classi come
+# "subscription-form" o "newsletter" non deve far scartare un articolo.
+_PAYWALL_MARKER = re.compile(
+    r"paywall"
+    r"|subscriber[-_]only"
+    r"|subscription[-_]wall"
+    r"|premium[-_]wall"
+    r"|content[-_]gate"
+    r"|article[-_]gate"
+    r"|premium[-_]content",
+    re.IGNORECASE,
+)
+_PAYWALL_ATTRIBUTI = ("class", "id", "data-testid", "data-component", "data-module")
 _PAYWALL_ACCESSO_A_PAGAMENTO = re.compile(
     r'["\']?isaccessibleforfree["\']?\s*:\s*["\']?\s*(?:false|0)\b'
     r'|isaccessibleforfree[^>]{0,200}?content\s*=\s*["\']?\s*(?:false|0)\b'
@@ -98,24 +117,110 @@ def _normalizza_segnale(testo: str) -> str:
     )
 
 
+def _contiene_frase_paywall(testo: str) -> bool:
+    normalizzato = _normalizza_segnale(testo)
+    return any(frase in normalizzato for frase in PAYWALL_FRASI)
+
+
+def _valore_jsonld_false(valore: Any) -> bool:
+    if isinstance(valore, bool):
+        return valore is False
+    if isinstance(valore, (int, float)):
+        return valore == 0
+    if isinstance(valore, str):
+        return valore.strip().casefold() in {"false", "0", "no"}
+    return False
+
+
+def _jsonld_blocca_accesso(dati: Any) -> bool:
+    if isinstance(dati, dict):
+        for chiave, valore in dati.items():
+            if str(chiave).casefold() == "isaccessibleforfree":
+                if _valore_jsonld_false(valore):
+                    return True
+            if _jsonld_blocca_accesso(valore):
+                return True
+    elif isinstance(dati, list):
+        return any(_jsonld_blocca_accesso(voce) for voce in dati)
+    return False
+
+
+def _jsonld_segnala_paywall(soup: BeautifulSoup) -> bool:
+    for script in soup.find_all("script"):
+        tipo = str(script.get("type") or "").casefold()
+        if "ld+json" not in tipo:
+            continue
+        grezzo = script.string or script.get_text() or ""
+        if not grezzo.strip():
+            continue
+        if _PAYWALL_ACCESSO_A_PAGAMENTO.search(grezzo):
+            return True
+        try:
+            dati = json.loads(grezzo)
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if _jsonld_blocca_accesso(dati):
+            return True
+    return False
+
+
+def _meta_blocca_accesso(soup: BeautifulSoup) -> bool:
+    for meta in soup.find_all("meta"):
+        proprieta = " ".join(
+            str(meta.get(nome) or "") for nome in ("property", "name", "itemprop")
+        ).casefold()
+        if "isaccessibleforfree" not in proprieta:
+            continue
+        contenuto = str(meta.get("content") or "").strip().casefold()
+        if contenuto in {"false", "0", "no"}:
+            return True
+    return False
+
+
+def _marcatori_paywall(soup: BeautifulSoup) -> bool:
+    for tag in soup.find_all(True):
+        if tag.name in {"script", "style", "noscript", "template"}:
+            continue
+        for attributo in _PAYWALL_ATTRIBUTI:
+            valore = tag.get(attributo)
+            if not valore:
+                continue
+            pezzi = valore if isinstance(valore, (list, tuple)) else str(valore).split()
+            if any(_PAYWALL_MARKER.search(str(pezzo)) for pezzo in pezzi):
+                return True
+    return False
+
+
+def _testo_visibile(soup: BeautifulSoup) -> str:
+    # Script, widget di iscrizione e navigazione non sono testo dell'articolo:
+    # escluderli evita falsi positivi su newsletter e menu.
+    for tag in soup.find_all(
+        ["script", "style", "noscript", "template", "form", "nav", "footer", "aside"]
+    ):
+        tag.decompose()
+    return soup.get_text(" ")
+
+
 def _rileva_paywall(html: str, testo: str) -> bool:
     """True se la pagina presenta un blocco paywall o un muro di accesso.
 
-    I marcatori nel markup (classi, id, meta, JSON-LD) valgono da soli; nel
-    testo servono frasi di blocco, non le singole parole "abbonamento" o
-    "abbonati".
+    Guarda solo segnali affidabili: JSON-LD/meta isAccessibleForFree=false,
+    contenitori con marcatori paywall specifici e frasi di blocco forti nel
+    testo visibile. Script, moduli newsletter e parole come "abbonamento" non
+    bastano, per non scartare articoli normali.
     """
     html = html or ""
-    if _PAYWALL_ACCESSO_A_PAGAMENTO.search(html):
+    if not html:
+        return _contiene_frase_paywall(testo)
+    soup = BeautifulSoup(html, "html.parser")
+    if (
+        _jsonld_segnala_paywall(soup)
+        or _meta_blocca_accesso(soup)
+        or _marcatori_paywall(soup)
+    ):
         return True
-    html_norm = _normalizza_segnale(html)
-    if _PAYWALL_HTML_MARKERS.search(html_norm):
-        return True
-    testo_norm = _normalizza_segnale(testo)
-    for frase in _PAYWALL_FRASI:
-        if frase in testo_norm or frase in html_norm:
-            return True
-    return False
+    visibile = _testo_visibile(soup)
+    return _contiene_frase_paywall(f"{testo or ''}\n{visibile}")
 
 
 def leggi_cache(
@@ -132,11 +237,18 @@ def leggi_cache(
         return None
     if dati.get("versione") != _CACHE_VERSION:
         return None
-    ttl = int(impostazioni.get("arricchimento", {}).get("ttl_ore", 24))
     salvato = parse_iso(dati.get("salvato", ""))
     if not salvato:
         return None
-    if (adesso or adesso_roma()) - salvato > timedelta(hours=ttl):
+    conf = impostazioni.get("arricchimento", {})
+    if dati.get("negativo"):
+        # Errori HTTP transitori: non restano in cache quanto un articolo.
+        minuti = max(1, int(conf.get("ttl_negativo_minuti", 15)))
+        scadenza = timedelta(minutes=minuti)
+    else:
+        ttl = int(conf.get("ttl_ore", 24))
+        scadenza = timedelta(hours=ttl)
+    if (adesso or adesso_roma()) - salvato > scadenza:
         return None
     return dati
 
@@ -149,6 +261,7 @@ def scrivi_cache(
     motivo: str,
     adesso: datetime | None = None,
     paywall: bool = False,
+    negativo: bool = False,
 ) -> None:
     path = _cache_path(url, impostazioni)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,6 +274,7 @@ def scrivi_cache(
                 "parziale": bool(parziale),
                 "motivo": motivo,
                 "paywall": bool(paywall),
+                "negativo": bool(negativo),
                 "salvato": iso_roma(adesso or adesso_roma()),
             },
             ensure_ascii=False,
@@ -185,9 +299,12 @@ def robots_consenti(
     if not impostazioni.get("arricchimento", {}).get("rispetta_robots", True):
         return True
     chiave = urlsplit(url).netloc.casefold()
-    if chiave in _ROBOTS_CACHE:
-        parser, testo = _ROBOTS_CACHE[chiave]
-        return True if parser is None else parser.can_fetch(USER_AGENT, url)
+    # La cache è condivisa tra i worker del ThreadPoolExecutor: il lock
+    # protegge letture e scritture, il fetch resta fuori dal lock.
+    with _ROBOTS_CACHE_LOCK:
+        if chiave in _ROBOTS_CACHE:
+            parser, _ = _ROBOTS_CACHE[chiave]
+            return True if parser is None else parser.can_fetch(USER_AGENT, url)
     parser: RobotFileParser | None = None
     testo = ""
     try:
@@ -208,7 +325,8 @@ def robots_consenti(
             type(exc).__name__,
         )
         parser = None
-    _ROBOTS_CACHE[chiave] = (parser, testo)
+    with _ROBOTS_CACHE_LOCK:
+        _ROBOTS_CACHE[chiave] = (parser, testo)
     consentito = True if parser is None else parser.can_fetch(USER_AGENT, url)
     if not consentito:
         logger.info("Robots.txt vieta %s: uso il summary.", url)
@@ -325,11 +443,32 @@ def arricchisci_articolo(
             headers=headers_browser(USER_AGENT),
         )
         html = html_bytes.decode("utf-8", errors="replace")
-    except (requests.RequestException, UrlRifiutato, FetchHttpError) as exc:
+    except requests.RequestException as exc:
+        # Timeout e errori di rete sono transitori: nessuna cache, così il
+        # prossimo giro può ritentare subito.
         motivo = f"fetch: {type(exc).__name__}"
         articolo.contenuto_parziale = True
-        scrivi_cache(articolo.link, impostazioni, None, True, motivo, adesso)
-        logger.info("Arricchimento saltato per %s (%s).", articolo.link, motivo)
+        logger.info(
+            "Arricchimento saltato per %s (%s): nessuna cache.", articolo.link, motivo
+        )
+        return False
+    except (UrlRifiutato, FetchHttpError) as exc:
+        motivo = f"fetch: {type(exc).__name__}"
+        articolo.contenuto_parziale = True
+        scrivi_cache(
+            articolo.link,
+            impostazioni,
+            None,
+            True,
+            motivo,
+            adesso,
+            negativo=True,
+        )
+        logger.info(
+            "Arricchimento saltato per %s (%s): cache negativa breve.",
+            articolo.link,
+            motivo,
+        )
         return False
 
     testo, parziale, motivo = estrai_da_html(
@@ -366,6 +505,41 @@ def arricchisci_articolo(
     return bool(testo)
 
 
+def _articoli_da_arricchire(
+    selezioni: list[NotiziaSelezionata], massimo: int, per_cluster: int
+) -> list[Article]:
+    articoli: list[Article] = []
+    for selezione in selezioni:
+        for articolo in selezione.cluster.ordina_articoli()[:per_cluster]:
+            if len(articoli) >= massimo:
+                return articoli
+            articoli.append(articolo)
+    return articoli
+
+
+def _chiave_host(url: str) -> str:
+    return urlsplit(url or "").netloc.casefold()
+
+
+def _arricchisci_con_limite_host(
+    articolo: Article,
+    impostazioni: dict[str, Any],
+    logger: logging.Logger,
+    adesso: datetime | None,
+    semafori: dict[str, threading.BoundedSemaphore],
+    lock: threading.Lock,
+    limite_host: int,
+) -> bool:
+    chiave = _chiave_host(articolo.link)
+    with lock:
+        semaforo = semafori.get(chiave)
+        if semaforo is None:
+            semaforo = threading.BoundedSemaphore(limite_host)
+            semafori[chiave] = semaforo
+    with semaforo:
+        return arricchisci_articolo(articolo, impostazioni, logger, adesso)
+
+
 def arricchisci_selezioni(
     selezioni: list[NotiziaSelezionata],
     impostazioni: dict[str, Any],
@@ -381,39 +555,95 @@ def arricchisci_selezioni(
         "parziali": 0,
         "paywall": 0,
         "falliti": 0,
+        "non_completati": 0,
         "caratteri": 0,
     }
     if not riepilogo["attivo"]:
         return riepilogo
     massimo = int(conf.get("max_articoli", 20))
     per_cluster = int(conf.get("max_per_cluster", 3))
-    for selezione in selezioni:
-        if riepilogo["articoli"] >= massimo:
-            break
-        for articolo in selezione.cluster.ordina_articoli()[:per_cluster]:
-            if riepilogo["articoli"] >= massimo:
-                break
-            riepilogo["articoli"] += 1
-            arricchito = arricchisci_articolo(
-                articolo, impostazioni, logger, adesso
+    articoli = _articoli_da_arricchire(selezioni, massimo, per_cluster)
+    riepilogo["articoli"] = len(articoli)
+    if not articoli:
+        logger.info("Arricchimento: nessun articolo da arricchire.")
+        return riepilogo
+
+    worker = max(1, int(conf.get("max_workers", 4)))
+    limite_host = max(1, min(int(conf.get("max_per_host", 2)), worker))
+    deadline = max(0.0, float(conf.get("deadline_secondi", 120)))
+    # I worker lavorano su copie: chi non finisce entro la deadline non può
+    # modificare l'articolo dopo il conteggio (risultati stabili e sommario).
+    copie = [deepcopy(articolo) for articolo in articoli]
+    semafori: dict[str, threading.BoundedSemaphore] = {}
+    lock = threading.Lock()
+    pool = ThreadPoolExecutor(
+        max_workers=min(worker, len(copie)), thread_name_prefix="arricchisci"
+    )
+    futures = []
+    try:
+        for copia in copie:
+            futures.append(
+                pool.submit(
+                    _arricchisci_con_limite_host,
+                    copia,
+                    impostazioni,
+                    logger,
+                    adesso,
+                    semafori,
+                    lock,
+                    limite_host,
+                )
             )
-            if articolo.paywall:
-                riepilogo["paywall"] += 1
-            if arricchito:
-                riepilogo["arricchiti"] += 1
-                riepilogo["caratteri"] += len(articolo.contenuto or "")
-            elif articolo.contenuto_parziale:
-                riepilogo["parziali"] += 1
-            else:
-                riepilogo["falliti"] += 1
+        completati, _ = wait(futures, timeout=deadline)
+    finally:
+        # I futures non ancora partiti vengono annullati; quelli in corso
+        # restano isolati sulle copie e non alterano i risultati.
+        pool.shutdown(wait=False, cancel_futures=True)
+
+    for articolo, copia, future in zip(articoli, copie, futures):
+        if future not in completati:
+            riepilogo["non_completati"] += 1
+            riepilogo["parziali"] += 1
+            articolo.contenuto_parziale = True
+            logger.info(
+                "Deadline arricchimento: %s usa il sommario RSS.", articolo.link
+            )
+            continue
+        try:
+            arricchito = bool(future.result())
+        except Exception as exc:  # pragma: no cover - difesa
+            riepilogo["falliti"] += 1
+            articolo.contenuto_parziale = True
+            logger.warning(
+                "Arricchimento fallito per %s (%s).",
+                articolo.link,
+                type(exc).__name__,
+            )
+            continue
+        articolo.contenuto = copia.contenuto
+        articolo.contenuto_parziale = copia.contenuto_parziale
+        articolo.arricchito = copia.arricchito
+        articolo.paywall = copia.paywall
+        if articolo.paywall:
+            riepilogo["paywall"] += 1
+        if arricchito:
+            riepilogo["arricchiti"] += 1
+            riepilogo["caratteri"] += len(articolo.contenuto or "")
+        elif articolo.contenuto_parziale:
+            riepilogo["parziali"] += 1
+        else:
+            riepilogo["falliti"] += 1
+
     logger.info(
         "Arricchimento: %d articoli provati, %d arricchiti, %d parziali, "
-        "%d paywall (solo sommario RSS), %d falliti, %d caratteri.",
+        "%d paywall (solo sommario RSS), %d falliti, %d non completati "
+        "entro la deadline, %d caratteri.",
         riepilogo["articoli"],
         riepilogo["arricchiti"],
         riepilogo["parziali"],
         riepilogo["paywall"],
         riepilogo["falliti"],
+        riepilogo["non_completati"],
         riepilogo["caratteri"],
     )
     if riepilogo["paywall"]:

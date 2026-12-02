@@ -22,13 +22,13 @@
   "preset": {
     "svelto": {
       "minuti": 5,
-      "copertine": 2,
-      "secondarie": 4,
+      "copertine": 3,
+      "secondarie": 3,
       "max_notizie": 12,
-      "buone_notizie": 2,
-      "parole_copertina": 160,
-      "parole_secondaria": 80,
-      "parole_buona_notizia": 120
+      "buone_notizie": 1,
+      "parole_copertina": 140,
+      "parole_secondaria": 70,
+      "parole_buona_notizia": 90
     },
     "standard": {
       "minuti": 10,
@@ -36,24 +36,24 @@
       "secondarie": 8,
       "max_notizie": 18,
       "buone_notizie": 2,
-      "parole_copertina": 240,
+      "parole_copertina": 200,
       "parole_secondaria": 100,
-      "parole_buona_notizia": 170
+      "parole_buona_notizia": 125
     },
     "completo": {
-      "minuti": 15,
+      "minuti": 20,
       "copertine": 3,
       "secondarie": 12,
       "max_notizie": 24,
       "buone_notizie": 3,
-      "parole_copertina": 260,
-      "parole_secondaria": 110,
-      "parole_buona_notizia": 185
+      "parole_copertina": 270,
+      "parole_secondaria": 120,
+      "parole_buona_notizia": 190
     }
   },
   "parole_per_minuto": 145,
   "intervallo_copertina": [
-    150,
+    140,
     300
   ],
   "intervallo_secondaria": [

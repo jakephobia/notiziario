@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import sys
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
@@ -16,6 +20,7 @@ HEADERS_BASE = {
     "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "Notiziario/0.1",
 }
+MAX_TENTATIVI_UPLOAD = 3
 
 
 class PubblicazioneError(Exception):
@@ -41,6 +46,58 @@ def _messaggio_http(risposta: requests.Response) -> str:
             "issues read se usi la issue delle categorie)"
         )
     return base
+
+
+def _ritardo_retry(risposta: requests.Response, tentativo: int) -> float:
+    """Secondi di attesa prima del prossimo tentativo (Retry-After o backoff)."""
+    intestazione = getattr(risposta, "headers", None) or {}
+    valore = str(intestazione.get("Retry-After") or "").strip()
+    if valore:
+        try:
+            return max(0.0, min(float(valore), 120.0))
+        except ValueError:
+            pass
+        try:
+            quando = parsedate_to_datetime(valore)
+        except (TypeError, ValueError):
+            quando = None
+        if quando is not None:
+            if quando.tzinfo is None:
+                quando = quando.replace(tzinfo=timezone.utc)
+            secondi = (quando - datetime.now(timezone.utc)).total_seconds()
+            return max(0.0, min(secondi, 120.0))
+    return float(2 ** (tentativo - 1))
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for blocco in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(blocco)
+    return digest.hexdigest()
+
+
+def _verifica_allegato(asset: dict, dimensione: int, sha256_atteso: str) -> None:
+    """Confronta i metadati restituiti da GitHub con il file caricato."""
+    if not isinstance(asset, dict):
+        raise PubblicazioneError("Risposta upload non valida.")
+    dichiarata = asset.get("size")
+    if dichiarata is not None:
+        try:
+            dimensione_asset = int(dichiarata)
+        except (TypeError, ValueError) as exc:
+            raise PubblicazioneError(
+                f"Dimensione asset non valida: {dichiarata!r}"
+            ) from exc
+        if dimensione_asset != dimensione:
+            raise PubblicazioneError(
+                "Dimensione asset non corrispondente: "
+                f"{dimensione_asset} != {dimensione}"
+            )
+    digest = str(asset.get("digest") or "").strip().lower()
+    if digest.startswith("sha256:"):
+        if digest.split(":", 1)[1] != sha256_atteso:
+            raise PubblicazioneError("Hash SHA-256 dell'asset non corrispondente.")
 
 
 def trova_release(
@@ -119,6 +176,9 @@ def carica_allegato(
     if file_path.suffix.lower() != ".mp3":
         raise PubblicazioneError("La release deve contenere un file .mp3.")
 
+    dimensione = file_path.stat().st_size
+    sha256_atteso = _sha256_file(file_path)
+
     # Se esiste già un allegato con lo stesso nome (rerun), lo sostituisco.
     assets_url = release.get("assets_url") or release.get("url", "") + "/assets"
     risposta = sessione.get(assets_url, headers=_headers(token), timeout=30)
@@ -134,41 +194,66 @@ def carica_allegato(
     upload_url = str(release.get("upload_url", "")).split("{", 1)[0]
     if not upload_url:
         raise PubblicazioneError("La release non espone upload_url.")
-    with file_path.open("rb") as file_audio:
-        contenuto = file_audio.read()
-    risposta = sessione.post(
-        upload_url,
-        headers={
-            **_headers(token),
-            "Content-Type": "audio/mpeg",
-            "Content-Length": str(len(contenuto)),
-        },
-        params={"name": file_path.name},
-        data=contenuto,
-        timeout=180,
-    )
-    if risposta.status_code >= 400:
-        raise PubblicazioneError(_messaggio_http(risposta))
-    return risposta.json()
+    risposta: requests.Response | None = None
+    for tentativo in range(1, MAX_TENTATIVI_UPLOAD + 1):
+        with file_path.open("rb") as file_audio:
+            risposta = sessione.post(
+                upload_url,
+                headers={
+                    **_headers(token),
+                    "Content-Type": "audio/mpeg",
+                    "Content-Length": str(dimensione),
+                },
+                params={"name": file_path.name},
+                data=file_audio,
+                timeout=180,
+            )
+        if risposta.status_code < 400:
+            break
+        ritentabile = risposta.status_code == 429 or 500 <= risposta.status_code < 600
+        if not ritentabile or tentativo == MAX_TENTATIVI_UPLOAD:
+            raise PubblicazioneError(_messaggio_http(risposta))
+        time.sleep(_ritardo_retry(risposta, tentativo))
+    if risposta is None:
+        raise PubblicazioneError("Upload dell'allegato non eseguito.")
+    asset = risposta.json()
+    _verifica_allegato(asset, dimensione, sha256_atteso)
+    return asset
 
 
 def verifica_url_asset(url: str, timeout: int = 20) -> int:
-    """HEAD sull'URL pubblico dell'enclosure; deve rispondere 200."""
+    """HEAD sull'URL pubblico dell'enclosure; ripiega su GET con Range."""
     if not url.startswith(("http://", "https://")):
         raise PubblicazioneError(f"URL asset non valido: {url!r}")
     try:
-        risposta = requests.head(
-            url, allow_redirects=True, timeout=timeout
-        )
+        risposta = requests.head(url, allow_redirects=True, timeout=timeout)
     except requests.RequestException as exc:
         raise PubblicazioneError(
             f"HEAD non riuscita sull'asset: {type(exc).__name__}"
         ) from exc
+    if risposta.status_code in (403, 405, 501):
+        try:
+            risposta = requests.get(
+                url,
+                allow_redirects=True,
+                timeout=timeout,
+                headers={"Range": "bytes=0-0"},
+            )
+        except requests.RequestException as exc:
+            raise PubblicazioneError(
+                f"GET di verifica non riuscita sull'asset: {type(exc).__name__}"
+            ) from exc
+        if risposta.status_code not in (200, 206):
+            raise PubblicazioneError(
+                f"Asset non raggiungibile: HTTP {risposta.status_code} su {url}"
+            )
+        return risposta.status_code
     if risposta.status_code != 200:
         raise PubblicazioneError(
             f"Asset non raggiungibile: HTTP {risposta.status_code} su {url}"
         )
     return risposta.status_code
+
 
 def pubblica(
     tag: str,

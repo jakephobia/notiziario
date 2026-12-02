@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from helpers import crea_articolo, crea_cluster
 from notiziario.config import carica_impostazioni
 from notiziario.selezione import seleziona
@@ -115,7 +117,7 @@ def test_se_non_ci_sono_multi_completa_con_singoli_recenti():
     scelte = seleziona(clusters, preset, ["italia"])
     assert scelte[0].copertina is True
     assert scelte[0].titolo == "Recente"
-    assert len([s for s in scelte if s.copertina]) == 2
+    assert len([s for s in scelte if s.copertina]) == 3
     assert len(scelte) <= preset["max_notizie"]
 
 
@@ -588,5 +590,127 @@ def test_secondaria_con_sommario_corto_scelta_solo_senza_alternative():
     )
     assert len(scelte) == 1
     assert scelte[0].titolo == "La Borsa di Milano chiude in rialzo"
+
+
+TITOLI_SECONDARIE = [
+    "La Borsa di Milano chiude in rialzo",
+    "Nuova cura per l'emicrania",
+    "Mostra apre a Venezia",
+    "Stadio pieno per la finale",
+    "Sole e caldo in arrivo",
+    "Startup assume cento persone",
+    "Treno veloce verso Parigi",
+    "Biblioteca apre di sera",
+    "Museo gratis la domenica",
+    "Corso di cucina online",
+    "Sagra del paese rinviata",
+    "Ristorante apre in centro",
+    "Festa del libro in piazza",
+    "Nuovo parco giochi inaugurato",
+]
+
+TITOLI_COPERTINE = [
+    "Cop31, nuova bozza sul clima",
+    "Governo approva la manovra",
+    "Terremoto in Giappone, scossa di magnitudo 7.2",
+]
+
+TITOLI_BUONE = [
+    "Ragazzi ripuliscono il parco",
+    "Volontari salvano una biblioteca",
+    "Treno dei bambini parte da Roma",
+]
+
+
+def _scaletta_per_preset(preset):
+    categorie = [
+        "italia",
+        "mondo",
+        "economia",
+        "cultura",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+    ]
+    clusters = []
+    for indice in range(preset["copertine"]):
+        clusters.append(
+            multi(
+                TITOLI_COPERTINE[indice],
+                ["ANSA", "Repubblica"],
+                categorie[indice % len(categorie)],
+                indice + 1,
+            )
+        )
+    for indice in range(preset["secondarie"]):
+        clusters.append(
+            crea_cluster(
+                [
+                    crea_articolo(
+                        TITOLI_SECONDARIE[indice],
+                        categoria=categorie[indice % len(categorie)],
+                        ore_fa=2 + indice * 0.1,
+                    )
+                ]
+            )
+        )
+    positive = [
+        crea_cluster(
+            [
+                crea_articolo(
+                    TITOLI_BUONE[indice],
+                    fonte="Buone Notizie",
+                    categoria="buone-notizie",
+                    ore_fa=4 + indice * 0.1,
+                )
+            ]
+        )
+        for indice in range(preset["buone_notizie"])
+    ]
+    return clusters, positive
+
+
+@pytest.mark.parametrize(
+    ("nome", "minuti"), [("svelto", 5), ("standard", 10), ("completo", 20)]
+)
+def test_seleziona_usa_secondarie_del_preset_e_rispetta_il_budget(nome, minuti):
+    impostazioni = carica_impostazioni()
+    preset = impostazioni["preset"][nome]
+    assert preset["minuti"] == minuti
+    clusters, positive = _scaletta_per_preset(preset)
+    attive = [
+        "italia",
+        "mondo",
+        "economia",
+        "cultura",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "cronaca",
+        "approfondimento",
+        "buone-notizie",
+    ]
+    scelte = seleziona(clusters, preset, attive, buone_notizie=positive)
+    budget = minuti * impostazioni["parole_per_minuto"]
+    assert sum(s.parole_target for s in scelte) <= budget
+    per_blocco = {"copertina": [], "secondaria": [], "buone-notizie": []}
+    for scelta in scelte:
+        per_blocco[scelta.blocco].append(scelta)
+    assert len(per_blocco["copertina"]) == preset["copertine"]
+    assert len(per_blocco["secondaria"]) == preset["secondarie"]
+    assert len(per_blocco["buone-notizie"]) == preset["buone_notizie"]
+    assert all(
+        s.parole_target == preset["parole_copertina"]
+        for s in per_blocco["copertina"]
+    )
+    assert all(
+        s.parole_target == preset["parole_secondaria"]
+        for s in per_blocco["secondaria"]
+    )
+    assert all(
+        s.parole_target == preset["parole_buona_notizia"]
+        for s in per_blocco["buone-notizie"]
+    )
+    assert [s.ordine for s in scelte] == list(range(1, len(scelte) + 1))
 
 

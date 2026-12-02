@@ -136,7 +136,14 @@ def test_summary_molto_breve_non_e_solo_titoli(monkeypatch, adesso):
 
 def test_feed_paywall(monkeypatch, adesso):
     contenuto = rss(
-        [item(f"Titolo {i}", "Abbonati per leggere l'articolo", adesso) for i in range(6)]
+        [
+            item(
+                f"Titolo {i}",
+                "Abbonati per continuare a leggere l'articolo completo.",
+                adesso,
+            )
+            for i in range(6)
+        ]
     )
     monkeypatch.setattr(
         "notiziario.controllo_feed.fetch_con_limite",
@@ -148,6 +155,25 @@ def test_feed_paywall(monkeypatch, adesso):
         adesso=adesso,
     )
     assert esito.stato == "paywall"
+
+
+def test_newsletter_e_abbonamento_non_sono_paywall(monkeypatch, adesso):
+    sommario = (
+        "Gli abbonati alla newsletter ricevono ogni giorno le notizie più "
+        "importanti del giornale locale e degli aggiornamenti."
+    )
+    contenuto = rss([item(f"Titolo {i}", sommario, adesso) for i in range(6)])
+    monkeypatch.setattr(
+        "notiziario.controllo_feed.fetch_con_limite",
+        lambda *a, **k: (contenuto, "https://esempio.test/rss", 200),
+    )
+    esito = controlla_feed(
+        Fonte("Newsletter", "https://esempio.test/rss", "italia"),
+        carica_impostazioni(),
+        adesso=adesso,
+    )
+    assert esito.stato == "ok"
+    assert esito.percentuale_paywall == 0
 
 
 def test_paywall_falso_positivo_su_testo_lungo(monkeypatch, adesso):

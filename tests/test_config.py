@@ -145,6 +145,29 @@ def test_preset_e_intervalli_coerenti():
         assert preset["parole_secondaria"] >= impostazioni["intervallo_secondaria"][0]
 
 
+def test_preset_durate_e_budget_coerenti():
+    impostazioni = carica_impostazioni()
+    attese = {"svelto": 5, "standard": 10, "completo": 20}
+    for nome, minuti in attese.items():
+        preset = impostazioni["preset"][nome]
+        assert preset["minuti"] == minuti
+        target = (
+            preset["copertine"] * preset["parole_copertina"]
+            + preset["secondarie"] * preset["parole_secondaria"]
+            + preset["buone_notizie"] * preset["parole_buona_notizia"]
+        )
+        assert target <= minuti * impostazioni["parole_per_minuto"]
+    # Il formato svelto non deve dipendere da due sole copertine lunghissime.
+    assert impostazioni["preset"]["svelto"]["copertine"] > 2
+
+
+def test_preset_oltre_budget_viene_rifiutato():
+    rotto = copy.deepcopy(carica_impostazioni())
+    rotto["preset"]["svelto"]["secondarie"] = 99
+    with pytest.raises(ConfigError):
+        valida_impostazioni(rotto)
+
+
 def test_llm_revisione_valido_e_protetto():
     impostazioni = carica_impostazioni()
     revisione = impostazioni["llm_revisione"]

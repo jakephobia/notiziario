@@ -4,12 +4,16 @@ import json
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
+import pytest
+
 from notiziario.config import carica_impostazioni
 from notiziario.feed import (
     NS_ITUNES,
     NS_NOTIZIARIO,
     Episodio,
+    StoricoCorrottoError,
     aggiungi_episodio,
+    aggiorna_docs,
     carica_storico,
     costruisci_url_audio,
     salva_storico,
@@ -134,12 +138,51 @@ def test_storico_deduplica_e_limita(tmp_path):
     assert carica_storico(percorso)["episodi"][0]["data"] == "2026-11-22"
 
 
-def test_storico_corrotto_non_blocca(tmp_path):
+def test_storico_troncato_crea_backup_e_interrompe(tmp_path):
     percorso = tmp_path / "storico.json"
-    percorso.write_text("{non-json", encoding="utf-8")
-    assert carica_storico(percorso) == {"episodi": []}
+    troncato = '{"episodi": [{"data": "2026-11-22"'
+    percorso.write_text(troncato, encoding="utf-8")
+
+    with pytest.raises(StoricoCorrottoError):
+        carica_storico(percorso)
+
+    assert percorso.read_text(encoding="utf-8") == troncato
+    backup = list(tmp_path.glob("storico.corrupt-*.json"))
+    assert len(backup) == 1
+    assert backup[0].read_text(encoding="utf-8") == troncato
+
     percorso.write_text(json.dumps({"episodi": "no"}), encoding="utf-8")
-    assert carica_storico(percorso) == {"episodi": []}
+    with pytest.raises(StoricoCorrottoError):
+        carica_storico(percorso)
+    assert percorso.read_text(encoding="utf-8") == '{"episodi": "no"}'
+    backup = list(tmp_path.glob("storico.corrupt-*.json"))
+    assert len(backup) == 2
+
+
+def test_storico_integro_viene_caricato(tmp_path):
+    percorso = tmp_path / "storico.json"
+    salva_storico(
+        percorso,
+        {"episodi": [{"data": "2026-11-22", "filename": "episodio.mp3"}]},
+    )
+    assert carica_storico(percorso) == {
+        "episodi": [{"data": "2026-11-22", "filename": "episodio.mp3"}]
+    }
+
+
+def test_aggiorna_docs_si_ferma_su_storico_corrotto(tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    percorso = docs / "storico.json"
+    troncato = '{"episodi": ['
+    percorso.write_text(troncato, encoding="utf-8")
+
+    with pytest.raises(StoricoCorrottoError):
+        aggiorna_docs(episodio(), carica_impostazioni(), docs)
+
+    assert percorso.read_text(encoding="utf-8") == troncato
+    assert not (docs / "feed.xml").exists()
+    assert len(list(docs.glob("storico.corrupt-*.json"))) == 1
 
 
 def test_index_contiene_player_e_fetch_feed(tmp_path):

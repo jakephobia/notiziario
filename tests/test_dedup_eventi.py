@@ -254,7 +254,12 @@ def test_buone_notizie_inattive_duplicato_positivo_non_blocca_la_generale():
 
 
 def test_assorbimento_rispetta_limiti_e_ordine_dei_blocchi():
-    preset = carica_impostazioni()["preset"]["svelto"]
+    preset = {
+        **carica_impostazioni()["preset"]["svelto"],
+        "copertine": 2,
+        "secondarie": 2,
+        "buone_notizie": 2,
+    }
     clusters = _cluster_de_gennaro() + [
         _cluster(
             "Vertice sul clima a Parigi",

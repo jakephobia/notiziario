@@ -15,6 +15,7 @@ from typing import Any
 import feedparser
 import requests
 
+from .arricchisci import PAYWALL_FRASI
 from .config import Fonte, carica_fonti_tutte
 from .fetch import HEADERS, MAX_FEED_BYTES, normalizza_url
 from .sicurezza import FetchHttpError, UrlRifiutato, fetch_con_limite
@@ -23,18 +24,9 @@ from .tempo import adesso_roma, iso_roma
 from .testi import pulisci_testo, pulisci_titolo
 
 
-PAYWALL_MARKERS = (
-    "abbonati",
-    "abbonamento",
-    "riservato agli abbonati",
-    "continua a leggere",
-    "leggi l'articolo completo",
-    "leggi l’articolo completo",
-    "solo per abbonati",
-    "subscribe",
-    "sign in to continue",
-    "accedi per continuare",
-)
+# Stessa lista di frasi forti usata dall'arricchimento: "abbonati" o
+# "abbonamento" da soli non indicano un paywall (né una newsletter).
+PAYWALL_MARKERS = PAYWALL_FRASI
 
 _CTA = (
     "iscriviti alla newsletter",
@@ -107,7 +99,8 @@ def _testo_entry(entry) -> tuple[str, bool]:
         testo = testo.replace(cta, " ")
         testo = testo.replace(cta.capitalize(), " ")
     testo = " ".join(testo.split()).strip()
-    paywall = any(marker in testo.casefold() for marker in PAYWALL_MARKERS)
+    testo_norm = testo.replace("\u2019", "'").casefold()
+    paywall = any(marker in testo_norm for marker in PAYWALL_MARKERS)
     if paywall and len(testo) >= 160:
         # Un articolo lungo che parla di abbonamenti non è un paywall.
         paywall = False

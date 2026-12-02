@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 from notiziario.anteprime import costruisci_anteprime
 from notiziario.config import Fonte, carica_impostazioni
 from notiziario.feed import Episodio, aggiorna_docs, scrivi_anteprime_fonti
@@ -158,6 +160,21 @@ def test_scrivi_anteprime_fonti_json_leggibile(tmp_path):
     assert testo.endswith("\n")
     assert '\n  "fonti"' in testo
     assert json.loads(testo) == dati
+
+
+def test_scrivi_anteprime_fonti_non_lascia_file_a_meta(tmp_path, monkeypatch):
+    percorso = tmp_path / "anteprime-fonti.json"
+    percorso.write_text('{"vecchio": true}\n', encoding="utf-8")
+
+    def replace_interrotto(*args, **kwargs):
+        raise OSError("scrittura interrotta")
+
+    monkeypatch.setattr("notiziario.io_sicuro.os.replace", replace_interrotto)
+    with pytest.raises(OSError):
+        scrivi_anteprime_fonti(percorso, {"nuovo": True})
+
+    assert json.loads(percorso.read_text(encoding="utf-8")) == {"vecchio": True}
+    assert list(tmp_path.glob(".*.tmp")) == []
 
 
 def test_aggiorna_docs_restituisce_percorso_anteprime(tmp_path):

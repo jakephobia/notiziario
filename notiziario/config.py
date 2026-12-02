@@ -56,13 +56,13 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "preset": {
         "svelto": {
             "minuti": 5,
-            "copertine": 2,
-            "secondarie": 4,
+            "copertine": 3,
+            "secondarie": 3,
             "max_notizie": 12,
-            "buone_notizie": 2,
-            "parole_copertina": 160,
-            "parole_secondaria": 80,
-            "parole_buona_notizia": 120,
+            "buone_notizie": 1,
+            "parole_copertina": 140,
+            "parole_secondaria": 70,
+            "parole_buona_notizia": 90,
         },
         "standard": {
             "minuti": 10,
@@ -70,23 +70,23 @@ DEFAULT_SETTINGS: dict[str, Any] = {
             "secondarie": 8,
             "max_notizie": 18,
             "buone_notizie": 2,
-            "parole_copertina": 240,
+            "parole_copertina": 200,
             "parole_secondaria": 100,
-            "parole_buona_notizia": 170,
+            "parole_buona_notizia": 125,
         },
         "completo": {
-            "minuti": 15,
+            "minuti": 20,
             "copertine": 3,
             "secondarie": 12,
             "max_notizie": 24,
             "buone_notizie": 3,
-            "parole_copertina": 260,
-            "parole_secondaria": 110,
-            "parole_buona_notizia": 185,
+            "parole_copertina": 270,
+            "parole_secondaria": 120,
+            "parole_buona_notizia": 190,
         },
     },
     "parole_per_minuto": 145,
-    "intervallo_copertina": [150, 300],
+    "intervallo_copertina": [140, 300],
     "intervallo_secondaria": [70, 130],
     "intervallo_buona_notizia": [90, 190],
     "categorie_default": [
@@ -268,6 +268,13 @@ def valida_impostazioni(impostazioni: dict[str, Any]) -> None:
     orario = impostazioni.get("orario_generazione", "07:00")
     if not isinstance(orario, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):00", orario):
         raise ConfigError("orario_generazione deve essere un'ora intera HH:00 tra 00:00 e 23:00.")
+    parole_per_minuto = impostazioni.get("parole_per_minuto")
+    if (
+        not isinstance(parole_per_minuto, int)
+        or isinstance(parole_per_minuto, bool)
+        or parole_per_minuto < 1
+    ):
+        raise ConfigError("parole_per_minuto deve essere un intero positivo.")
 
     for nome, valori in preset.items():
         if not isinstance(valori, dict):
@@ -294,6 +301,17 @@ def valida_impostazioni(impostazioni: dict[str, Any]) -> None:
         if valori["buone_notizie"] > valori["max_notizie"]:
             raise ConfigError(
                 f"Nel preset '{nome}' buone_notizie non può superare max_notizie."
+            )
+        target = (
+            valori["copertine"] * valori["parole_copertina"]
+            + valori["secondarie"] * valori["parole_secondaria"]
+            + valori["buone_notizie"] * valori["parole_buona_notizia"]
+        )
+        budget = valori["minuti"] * parole_per_minuto
+        if target > budget:
+            raise ConfigError(
+                f"Nel preset '{nome}' i target ({target} parole) superano "
+                f"il budget di {budget} parole ({valori['minuti']} minuti)."
             )
 
     categorie = impostazioni.get("categorie_default")

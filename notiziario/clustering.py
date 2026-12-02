@@ -9,7 +9,14 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from .fetch import Article
-from .testi import normalizza_titolo, similarita_normalizzate
+from .testi import (
+    estrai_entita_forti,
+    firma_numerica,
+    firme_numeriche_compatibili,
+    normalizza_titolo,
+    similarita_normalizzate,
+    token_significativi,
+)
 
 
 @dataclass
@@ -108,14 +115,79 @@ class _UnionFind:
             self._rango[radice_a] += 1
 
 
+_MIN_SEGNALI_FORTI_CROSS_CATEGORIA = 2
+_SOGLIA_CONTENUTI = 0.75
+_MIN_TOKEN_CONTENUTI = 10
+_MIN_TOKEN_COMUNI_CONTENUTI = 8
+_MIN_TOKEN_RARI_CONTENUTI = 6
+
+
+def _testo_secondo_passaggio(articolo: Article) -> str:
+    """Sommario e contenuto, quando presenti, per il confronto prudente."""
+    parti = [articolo.sommario or "", articolo.contenuto or ""]
+    return " ".join(parte for parte in parti if parte.strip())
+
+
+def _firma_numerica_forte(
+    firma: frozenset[tuple[str, str]],
+) -> frozenset[tuple[str, str]]:
+    """Importi e misure; gli anni da soli sono segnali troppo deboli."""
+    return frozenset(
+        (valore, unita)
+        for valore, unita in firma
+        if unita or not (valore.isdigit() and 1900 <= int(valore) <= 2100)
+    )
+
+
+def _numeri_forti(firma: frozenset[tuple[str, str]]) -> set[str]:
+    return {valore for valore, _ in _firma_numerica_forte(firma)}
+
+
+def _firme_forti_compatibili(
+    prima: frozenset[tuple[str, str]],
+    seconda: frozenset[tuple[str, str]],
+) -> bool:
+    """Basta un numero forte in comune; nessun numero non blocca.
+
+    È più permissiva dell'uguaglianza usata sui titoli: nei sommari possono
+    comparire dettagli numerici in più, ma due importi chiave diversi (30 e 35
+    miliardi) non devono fondere la stessa notizia.
+    """
+    if not prima or not seconda:
+        return True
+    for valore_prima, unita_prima in prima:
+        for valore_seconda, unita_seconda in seconda:
+            if valore_prima != valore_seconda:
+                continue
+            if not unita_prima or not unita_seconda or unita_prima == unita_seconda:
+                return True
+    return False
+
+
+def _segnali_forti_condivisi(
+    entita_prima: frozenset[str],
+    entita_seconda: frozenset[str],
+    numeri_prima: set[str],
+    numeri_seconda: set[str],
+) -> int:
+    return len(entita_prima & entita_seconda) + len(numeri_prima & numeri_seconda)
+
+
 def clusterizza(
     articoli: list[Article],
     soglia: float = 0.58,
     logger: logging.Logger | None = None,
     max_per_feed: int = 30,
     max_totale: int = 3000,
+    soglia_contenuti: float = _SOGLIA_CONTENUTI,
 ) -> list[Cluster]:
-    """Raggruppa per similarità di titolo con union-find.
+    """Raggruppa per titoli compatibili e, in seconda battuta, per contenuti.
+
+    Il confronto sui titoli richiede la stessa categoria, salvo che due
+    articoli di categorie diverse condividano almeno due segnali forti
+    (entità o numeri). La firma numerica evita che titoli identici dopo la
+    rimozione dei numeri — per esempio "manovra da 30 miliardi" e "manovra da
+    35 miliardi" — finiscano nello stesso cluster.
 
     Il numero di "fonti distinte" è sempre calcolato sull'insieme dei nomi
     delle testate, quindi più articoli della stessa fonte contano una volta.
@@ -146,11 +218,15 @@ def clusterizza(
     articoli = limitati
 
     normalizzati = [normalizza_titolo(a.titolo) for a in articoli]
+    entita = [estrai_entita_forti(a.titolo) for a in articoli]
+    firme = [firma_numerica(a.titolo) for a in articoli]
+    firme_forti_sommario = [
+        _firma_numerica_forte(firma_numerica(a.sommario or "")) for a in articoli
+    ]
+    numeri_forti = [_numeri_forti(firma) for firma in firme]
     unione = _UnionFind(len(articoli))
 
-    # Blocking: confrontiamo solo coppie con almeno 2 token significativi
-    # condivisi. Evita l'O(n²) su centinaia di fonti mantenendo i risultati
-    # sui titoli che raccontano lo stesso evento.
+    # Blocking sui titoli: coppie con almeno 2 token rari condivisi.
     frequenza: Counter[str] = Counter()
     for titolo in normalizzati:
         frequenza.update(set(titolo.split()))
@@ -160,21 +236,115 @@ def clusterizza(
         for token in set(titolo.split()):
             if len(token) >= 4 and frequenza[token] <= soglia_raro:
                 indice_token[token].append(indice)
-    coppie: Counter[tuple[int, int]] = Counter()
+
+    coppie_titolo: Counter[tuple[int, int]] = Counter()
     for lista in indice_token.values():
         for posizione, primo in enumerate(lista):
             for secondo in lista[posizione + 1 :]:
-                coppie[(primo, secondo)] += 1
+                coppie_titolo[(primo, secondo)] += 1
+    candidati = {
+        coppia for coppia, token_comuni in coppie_titolo.items() if token_comuni >= 2
+    }
 
-    confronti = 0
-    for (i, j), token_comuni in coppie.items():
-        if token_comuni < 2:
+    # Le entità e i numeri forti aprono solo coppie cross-categoria: il
+    # confronto tra categorie diverse richiede almeno due segnali condivisi.
+    frequenza_entita: Counter[str] = Counter()
+    for insieme in entita:
+        frequenza_entita.update(insieme)
+    indice_entita: dict[str, list[int]] = defaultdict(list)
+    for indice, insieme in enumerate(entita):
+        for nome in insieme:
+            if frequenza_entita[nome] <= soglia_raro:
+                indice_entita[nome].append(indice)
+
+    frequenza_numeri: Counter[str] = Counter()
+    for valori in numeri_forti:
+        frequenza_numeri.update(valori)
+    indice_numeri: dict[str, list[int]] = defaultdict(list)
+    for indice, valori in enumerate(numeri_forti):
+        for valore in valori:
+            if frequenza_numeri[valore] <= soglia_raro:
+                indice_numeri[valore].append(indice)
+
+    for indice in (indice_entita, indice_numeri):
+        for lista in indice.values():
+            for posizione, primo in enumerate(lista):
+                for secondo in lista[posizione + 1 :]:
+                    if articoli[primo].categoria != articoli[secondo].categoria:
+                        candidati.add((primo, secondo))
+
+    confronti_titoli = 0
+    for i, j in candidati:
+        if not firme_numeriche_compatibili(firme[i], firme[j]):
+            continue
+        if not _firme_forti_compatibili(
+            firme_forti_sommario[i], firme_forti_sommario[j]
+        ):
             continue
         if articoli[i].categoria != articoli[j].categoria:
-            continue
-        confronti += 1
+            segnali = _segnali_forti_condivisi(
+                entita[i], entita[j], numeri_forti[i], numeri_forti[j]
+            )
+            if segnali < _MIN_SEGNALI_FORTI_CROSS_CATEGORIA:
+                continue
+        confronti_titoli += 1
         if similarita_normalizzate(normalizzati[i], normalizzati[j]) >= soglia:
             unione.unisci(i, j)
+
+    # Secondo passaggio prudente: solo coppie con molti token rari condivisi,
+    # titoli numericamente compatibili e alta similarità a token su
+    # sommario/contenuto. Non basta una somiglianza generica per unire.
+    testi_contenuto = [_testo_secondo_passaggio(a) for a in articoli]
+    token_contenuto = [token_significativi(testo) for testo in testi_contenuto]
+    frequenza_contenuto: Counter[str] = Counter()
+    for tokens in token_contenuto:
+        frequenza_contenuto.update(tokens)
+    indice_contenuto: dict[str, list[int]] = defaultdict(list)
+    for indice, tokens in enumerate(token_contenuto):
+        if len(tokens) < _MIN_TOKEN_CONTENUTI:
+            continue
+        for token in tokens:
+            if len(token) >= 4 and frequenza_contenuto[token] <= soglia_raro:
+                indice_contenuto[token].append(indice)
+
+    coppie_contenuto: Counter[tuple[int, int]] = Counter()
+    for lista in indice_contenuto.values():
+        for posizione, primo in enumerate(lista):
+            for secondo in lista[posizione + 1 :]:
+                coppie_contenuto[(primo, secondo)] += 1
+
+    confronti_contenuti = 0
+    unioni_contenuti = 0
+    for (i, j), token_rari_comuni in coppie_contenuto.items():
+        if token_rari_comuni < _MIN_TOKEN_RARI_CONTENUTI:
+            continue
+        if unione.trova(i) == unione.trova(j):
+            continue
+        if not firme_numeriche_compatibili(firme[i], firme[j]):
+            continue
+        if not _firme_forti_compatibili(
+            firme_forti_sommario[i], firme_forti_sommario[j]
+        ):
+            continue
+        if articoli[i].categoria != articoli[j].categoria:
+            segnali = _segnali_forti_condivisi(
+                entita[i], entita[j], numeri_forti[i], numeri_forti[j]
+            )
+            if segnali < _MIN_SEGNALI_FORTI_CROSS_CATEGORIA:
+                continue
+        primo = token_contenuto[i]
+        secondo = token_contenuto[j]
+        if len(primo) < _MIN_TOKEN_CONTENUTI or len(secondo) < _MIN_TOKEN_CONTENUTI:
+            continue
+        comuni = len(primo & secondo)
+        if comuni < _MIN_TOKEN_COMUNI_CONTENUTI:
+            continue
+        similarita = comuni / len(primo | secondo)
+        if similarita < soglia_contenuti:
+            continue
+        confronti_contenuti += 1
+        unione.unisci(i, j)
+        unioni_contenuti += 1
 
     gruppi: dict[int, list[Article]] = {}
     for indice, articolo in enumerate(articoli):
@@ -189,12 +359,15 @@ def clusterizza(
     clusters.sort(key=lambda c: (-c.numero_fonti, -c.freschezza.timestamp(), c.titolo))
     multi = sum(1 for c in clusters if c.multi_fonte)
     logger.info(
-        "Clustering: %d articoli, %d confronti, %d notizie, %d con più fonti "
-        "(soglia %.2f).",
+        "Clustering: %d articoli, %d confronti titoli, %d confronti contenuti "
+        "(%d unioni), %d notizie, %d con più fonti (soglia %.2f, contenuti %.2f).",
         len(articoli),
-        confronti,
+        confronti_titoli,
+        confronti_contenuti,
+        unioni_contenuti,
         len(clusters),
         multi,
         soglia,
+        soglia_contenuti,
     )
     return clusters

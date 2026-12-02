@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import shutil
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, time, timezone
@@ -14,6 +15,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from .categorie import label_categoria
 from .config import Fonte
+from .io_sicuro import scrivi_json_atomico
 from .testi import formatta_durata, normalizza_mesi
 
 
@@ -42,19 +44,42 @@ class Episodio:
     pubblicato: str | None = None
 
 
+class StoricoCorrottoError(Exception):
+    """Lo storico JSON è illeggibile: backup creato, aggiornamento interrotto."""
+
+
+def _backup_storico_corrotto(path: Path) -> Path:
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    backup = path.with_name(f"{path.stem}.corrupt-{timestamp}.json")
+    shutil.copy2(path, backup)
+    return backup
+
+
 def carica_storico(percorso: str | Path) -> dict[str, Any]:
     path = Path(percorso)
     if not path.exists():
         return {"episodi": []}
     try:
         dati = json.loads(path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {"episodi": []}
-    if not isinstance(dati, dict):
-        return {"episodi": []}
-    episodi = dati.get("episodi")
-    if not isinstance(episodi, list):
-        return {"episodi": []}
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as exc:
+        try:
+            backup = _backup_storico_corrotto(path)
+            dettaglio = f"backup: {backup}"
+        except OSError as exc_backup:
+            dettaglio = f"backup non riuscito ({type(exc_backup).__name__})"
+        raise StoricoCorrottoError(
+            f"Storico non leggibile ({type(exc).__name__}): {dettaglio}"
+        ) from exc
+    if not isinstance(dati, dict) or not isinstance(dati.get("episodi"), list):
+        try:
+            backup = _backup_storico_corrotto(path)
+            dettaglio = f"backup: {backup}"
+        except OSError as exc_backup:
+            dettaglio = f"backup non riuscito ({type(exc_backup).__name__})"
+        raise StoricoCorrottoError(
+            f"Storico con schema non valido ({dettaglio})"
+        )
+    episodi = dati["episodi"]
     validi = [
         e
         for e in episodi
@@ -64,13 +89,7 @@ def carica_storico(percorso: str | Path) -> dict[str, Any]:
 
 
 def salva_storico(percorso: str | Path, storico: dict[str, Any]) -> None:
-    path = Path(percorso)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(storico, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    scrivi_json_atomico(percorso, storico)
 
 
 def aggiungi_episodio(
@@ -321,12 +340,9 @@ def scrivi_impostazioni_pubbliche(
         "repo_url": repo_url,
         "fonti": list(fonti or []),
     }
-    path.write_text(
-        json.dumps(dati, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    scrivi_json_atomico(path, dati)
     return dati
+
 
 def scrivi_index(percorso: str | Path, impostazioni: dict[str, Any]) -> None:
     """Scrive una pagina statica che legge feed.xml e mostra il player."""
@@ -345,13 +361,7 @@ def scrivi_index(percorso: str | Path, impostazioni: dict[str, Any]) -> None:
 
 def scrivi_anteprime_fonti(percorso: str | Path, dati: dict[str, Any]) -> None:
     """Scrive il JSON delle anteprime fonti, leggibile e con newline finale."""
-    path = Path(percorso)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(dati, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    scrivi_json_atomico(percorso, dati)
 
 
 def _escape_html(testo: Any) -> str:
@@ -1291,7 +1301,11 @@ def aggiorna_docs(
     docs = Path(docs_dir)
     docs.mkdir(parents=True, exist_ok=True)
     storico_path = docs / "storico.json"
-    storico = carica_storico(storico_path)
+    try:
+        storico = carica_storico(storico_path)
+    except StoricoCorrottoError as exc:
+        logger.error("Aggiornamento feed interrotto: %s", exc)
+        raise
     massimo = int(impostazioni["feed"].get("max_episodi", 60))
     storico = aggiungi_episodio(storico, episodio, max_episodi=massimo)
     salva_storico(storico_path, storico)

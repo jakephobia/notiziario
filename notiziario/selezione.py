@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import math
 import re
 from collections import Counter
 from dataclasses import dataclass, field
@@ -375,14 +374,28 @@ def seleziona(
     limite = max(1, limite)
     parole_copertina = int(preset["parole_copertina"])
     parole_secondaria = int(preset["parole_secondaria"])
-    # Le buone notizie durano a metà tra una copertina e una secondaria.
-    parole_buona = max(1, (parole_copertina + parole_secondaria) // 2)
+    parole_buona = max(
+        1,
+        int(
+            preset.get(
+                "parole_buona_notizia",
+                (parole_copertina + parole_secondaria) // 2,
+            )
+        ),
+    )
+    minuti = max(1, int(preset.get("minuti", 0)))
+    # Tetto globale: nessun buffer deve portare la puntata oltre la durata.
+    target_parole = minuti * max(1, int(parole_per_minuto))
     attive = [c for c in CATEGORIE_IDS if c in set(categorie_attive)]
     attive_set = set(attive)
     generali = [c for c in attive if c != "buone-notizie"]
     generali_set = set(generali)
 
-    copertine_desiderate = min(int(preset["copertine"]), limite)
+    copertine_desiderate = min(
+        int(preset["copertine"]),
+        limite,
+        target_parole // max(1, parole_copertina),
+    )
     copertine = _seleziona_copertine(
         clusters,
         generali_set,
@@ -403,7 +416,14 @@ def seleziona(
     positive: list[Cluster] = []
     if "buone-notizie" in attive_set and buone_notizie:
         posti = max(0, limite - len(copertine))
-        quante = min(int(preset.get("buone_notizie", 2)), posti)
+        residuo_buone = max(
+            0, target_parole - len(copertine) * parole_copertina
+        )
+        quante = min(
+            int(preset.get("buone_notizie", 2)),
+            posti,
+            residuo_buone // max(1, parole_buona),
+        )
         for cluster in buone_notizie:
             if len(positive) >= quante:
                 break
@@ -479,35 +499,29 @@ def seleziona(
         per_categoria[base] = materiali
         per_categoria_corte[base] = corte
 
-    target_parole = int(preset.get("minuti", 0)) * max(1, parole_per_minuto)
-    parole_fisse = (
-        len(copertine) * parole_copertina
-        + len(positive) * parole_buona
-        + 60
+    restanti = max(
+        0,
+        target_parole
+        - len(copertine) * parole_copertina
+        - len(positive) * parole_buona,
     )
-    restanti = max(0, target_parole - parole_fisse)
-    calcolate = (
-        math.ceil(restanti / max(1, parole_secondaria))
-        if restanti
-        else 0
-    )
-    # Buffer per coprire notizie estere non traducibili e varianza del modello:
-    # meglio una notizia in più che una puntata troppo corta.
-    minuti = int(preset.get("minuti", 0))
-    buffer_secondarie = 8 if minuti >= 15 else 2
     posti = max(0, limite - len(copertine) - len(positive))
-    posti_secondarie = min(posti, calcolate + buffer_secondarie)
-    if posti_secondarie == 0 and posti > 0 and target_parole > parole_fisse:
-        posti_secondarie = 1
+    posti_secondarie = min(
+        posti,
+        int(preset["secondarie"]),
+        restanti // max(1, parole_secondaria),
+    )
     logger.info(
-        "Target %d parole (%d minuti): %d copertine, %d secondarie "
-        "(calcolate %d + buffer %d), %d buone notizie.",
+        "Target %d parole (%d minuti, %d parole/minuto): %d copertine, "
+        "%d secondarie (richieste %d, coperte dal budget %d), "
+        "%d buone notizie.",
         target_parole,
         minuti,
+        parole_per_minuto,
         len(copertine),
         posti_secondarie,
-        calcolate,
-        buffer_secondarie,
+        int(preset["secondarie"]),
+        restanti // max(1, parole_secondaria),
         len(positive),
     )
     secondarie: list[Cluster] = []

@@ -5,10 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import threading
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from .fetch import normalizza_url
+from .io_sicuro import scrivi_json_atomico
 from .tempo import ROMA, adesso_roma, parse_iso
 from .testi import normalizza_titolo
 
@@ -27,6 +29,7 @@ class Visti:
         self.giorni_pruning = giorni_pruning
         self.logger = logger or logging.getLogger("notiziario")
         self.adesso = (adesso or adesso_roma()).astimezone(ROMA)
+        self._lock = threading.RLock()
         self.visti: dict[str, dict] = {}
         self.feed_last_seen: dict[str, str] = {}
         self.modificato = False
@@ -88,26 +91,28 @@ class Visti:
 
     def _pruning(self) -> None:
         limite = self.adesso - timedelta(days=self.giorni_pruning)
-        da_rimuovere = []
-        for chiave, voce in self.visti.items():
-            data = parse_iso(voce.get("first_seen", ""))
-            if not data or data < limite:
-                da_rimuovere.append(chiave)
-        if da_rimuovere:
-            for chiave in da_rimuovere:
-                self.visti.pop(chiave, None)
-            self.modificato = True
-            self.logger.info(
-                "Rubrica: rimossi %d elementi più vecchi di %d giorni.",
-                len(da_rimuovere),
-                self.giorni_pruning,
-            )
+        with self._lock:
+            da_rimuovere = []
+            for chiave, voce in self.visti.items():
+                data = parse_iso(voce.get("first_seen", ""))
+                if not data or data < limite:
+                    da_rimuovere.append(chiave)
+            if da_rimuovere:
+                for chiave in da_rimuovere:
+                    self.visti.pop(chiave, None)
+                self.modificato = True
+                self.logger.info(
+                    "Rubrica: rimossi %d elementi più vecchi di %d giorni.",
+                    len(da_rimuovere),
+                    self.giorni_pruning,
+                )
 
     def first_seen(self, chiave: str) -> datetime | None:
-        voce = self.visti.get(chiave)
-        if not voce:
-            return None
-        return parse_iso(voce.get("first_seen", ""))
+        with self._lock:
+            voce = self.visti.get(chiave)
+            if not voce:
+                return None
+            return parse_iso(voce.get("first_seen", ""))
 
     def registra(
         self,
@@ -117,55 +122,53 @@ class Visti:
         adesso: datetime | None = None,
         feed_url: str | None = None,
     ) -> datetime:
-        esistente = self.first_seen(chiave)
-        if esistente:
-            return esistente
-        quando = (adesso or self.adesso).astimezone(ROMA)
-        identificatore = feed_url or fonte
-        self.visti[chiave] = {
-            "first_seen": quando.isoformat(),
-            "fonte": fonte,
-            "feed_url": identificatore,
-            "titolo": titolo[:300],
-        }
-        self.feed_last_seen[identificatore] = quando.isoformat()
-        self.modificato = True
-        return quando
+        with self._lock:
+            esistente = self.first_seen(chiave)
+            if esistente:
+                return esistente
+            quando = (adesso or self.adesso).astimezone(ROMA)
+            identificatore = feed_url or fonte
+            self.visti[chiave] = {
+                "first_seen": quando.isoformat(),
+                "fonte": fonte,
+                "feed_url": identificatore,
+                "titolo": titolo[:300],
+            }
+            self.feed_last_seen[identificatore] = quando.isoformat()
+            self.modificato = True
+            return quando
 
     def _corrisponde(self, voce: dict, chiave: str) -> bool:
         return voce.get("feed_url") == chiave or voce.get("fonte") == chiave
 
     def ha_visti_feed(self, fonte: str) -> bool:
-        return any(self._corrisponde(v, fonte) for v in self.visti.values())
+        with self._lock:
+            return any(self._corrisponde(v, fonte) for v in self.visti.values())
 
     def ultimo_first_seen_feed(self, fonte: str) -> datetime | None:
-        memorizzato = parse_iso(self.feed_last_seen.get(fonte, ""))
-        date = [
-            parse_iso(v.get("first_seen", ""))
-            for v in self.visti.values()
-            if self._corrisponde(v, fonte)
-        ]
-        date = [d for d in date if d]
-        if memorizzato:
-            date.append(memorizzato)
-        return max(date) if date else None
+        with self._lock:
+            memorizzato = parse_iso(self.feed_last_seen.get(fonte, ""))
+            date = [
+                parse_iso(v.get("first_seen", ""))
+                for v in self.visti.values()
+                if self._corrisponde(v, fonte)
+            ]
+            date = [d for d in date if d]
+            if memorizzato:
+                date.append(memorizzato)
+            return max(date) if date else None
 
     def feed_visto_di_recente(self, fonte: str, giorni: int = 180) -> bool:
-        ultimo = self.ultimo_first_seen_feed(fonte)
-        if not ultimo:
-            return False
-        return ultimo >= self.adesso - timedelta(days=giorni)
+        with self._lock:
+            ultimo = self.ultimo_first_seen_feed(fonte)
+            if not ultimo:
+                return False
+            return ultimo >= self.adesso - timedelta(days=giorni)
 
     def salva(self) -> None:
-        self.percorso.parent.mkdir(parents=True, exist_ok=True)
-        self.percorso.write_text(
-            json.dumps(
+        with self._lock:
+            scrivi_json_atomico(
+                self.percorso,
                 {"visti": self.visti, "feed_last_seen": self.feed_last_seen},
-                ensure_ascii=False,
-                indent=2,
             )
-            + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
-        self.modificato = False
+            self.modificato = False
