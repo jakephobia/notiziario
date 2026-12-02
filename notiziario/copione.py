@@ -2198,8 +2198,26 @@ def sistema_aperture(
         narrativa = bool(_APERTURA_NARRATIVA_RE.search(prima))
         if not narrativa and pulito == primo:
             continue
-        if narrativa and titolo and titolo.casefold() not in " ".join(frasi)[:400].casefold():
-            paragrafi[0] = f"{titolo} {pulito}"
+        if narrativa and titolo:
+            titolo_frase = titolo.rstrip(".!?") + ". "
+            if titolo.casefold() in pulito.casefold():
+                titolo_frase = ""
+            resto = list(frasi[1:])
+            indice_fatto = next(
+                (
+                    i
+                    for i, frase in enumerate(resto)
+                    if not _APERTURA_NARRATIVA_RE.search(frase)
+                ),
+                None,
+            )
+            if indice_fatto not in (None, 0):
+                resto = (
+                    [resto[indice_fatto]]
+                    + resto[:indice_fatto]
+                    + resto[indice_fatto + 1 :]
+                )
+            paragrafi[0] = (titolo_frase + " ".join(resto)).strip()
         else:
             paragrafi[0] = pulito
         modificato = True
@@ -2246,6 +2264,12 @@ def _espandi_e_logga(
             "Espansione del copione non applicata (%s).",
             type(exc).__name__,
         )
+    copione = riduci_copione(
+        copione,
+        selezioni,
+        int(copione.get("target_parole") or 0),
+        logger,
+    )
     logger.info(
         "Copione finale: %d parole (target %d, divario %d).",
         conta_parole(copione.get("testo") or ""),
