@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Wed, 02 Dec 2026 05:07:46 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 06:10:25 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -22,13 +22,13 @@
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
     <item>
-      <title>Notiziario radiofonico del 2 dicembre 2026</title>
-      <description>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, Droni a lungo raggio, Mercato auto, L'America è senza immigrati.</description>
-      <pubDate>Wed, 02 Dec 2026 05:07:46 +0000</pubDate>
+      <title>Notiziario del 2 dicembre 2026</title>
+      <description>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, La Terra ha appena battuto, Mercato auto, Patriot e THAAD.</description>
+      <pubDate>Wed, 02 Dec 2026 06:10:25 +0000</pubDate>
       <guid isPermaLink="false">notiziario-2026-12-02</guid>
-      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-02/notiziario-2026-12-02.mp3" length="14656199" type="audio/mpeg" />
-      <itunes:duration>00:15:16</itunes:duration>
-      <itunes:summary>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, Droni a lungo raggio, Mercato auto, L'America è senza immigrati.</itunes:summary>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-02/notiziario-2026-12-02.mp3" length="33846377" type="audio/mpeg" />
+      <itunes:duration>00:35:15</itunes:duration>
+      <itunes:summary>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, La Terra ha appena battuto, Mercato auto, Patriot e THAAD.</itunes:summary>
       <itunes:explicit>false</itunes:explicit>
       <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
       <notiziario:modalita>llm</notiziario:modalita>

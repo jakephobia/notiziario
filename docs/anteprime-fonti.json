@@ -1,5 +1,5 @@
 {
-  "generato": "2026-12-02T05:07:46+00:00",
+  "generato": "2026-12-02T06:10:25+00:00",
   "fonti": {
     "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml": {
       "nome": "ANSA",
@@ -81,6 +81,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "E' morto Warren Buffett, il guru degli investimenti",
+          "sommario": "Ha accumulato una fortuna personale di 160 miliardi di dollari",
+          "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/e-morto-warren-buffett-aveva-96-anni_7458ae8d-11b2-415d-a92a-fccb6fd17b0b.html",
+          "pubblicato": "2026-12-02T05:15:05+00:00"
+        },
+        {
           "titolo": "Dem, 'Trump chiese una donazione a Nvidia per la ballroom'",
           "sommario": "'Dopo l'elargizione di 25 milioni, via libera alla vendita di chip alla Cina'",
           "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/dem-trump-chiese-una-donazione-a-nvidia-per-la-ballroom_2862f993-6c77-467f-b373-5075d1f86d7d.html",
@@ -103,12 +109,6 @@
           "sommario": "Dichiarazione rivelata dal deputato dem Ro Khanna al termine dell'audizione del Ceo",
           "link": "https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/02/huang-e-stato-vance-a-chiamare-il-board-di-nvidia-per-farmi-tornare_f2d0fc49-8e12-429c-a65c-72d3968f2fce.html",
           "pubblicato": "2026-12-02T02:05:57+00:00"
-        },
-        {
-          "titolo": "Baricco in Messico lancia 'Waterloo' su Substack",
-          "sommario": "Progetto saggistico in italiano e spagnolo, 'un laboratorio aperto ai lettori'",
-          "link": "https://www.ansa.it/sito/notizie/mondo/americalatina/2026/12/02/baricco-in-messico-lancia-waterloo-su-substack_f4321f4b-1204-4c34-b08b-ca7ada91ed03.html",
-          "pubblicato": "2026-12-02T01:37:20+00:00"
         }
       ]
     },
@@ -136,33 +136,33 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Gualtieri: “Io federatore? Voglio fare ancora il sindaco. Roma si può governare”",
-          "sommario": "“Il centrosinistra deve proporre un’alternativa solida nei valori e pragmatica nelle risposte”",
-          "link": "https://www.repubblica.it/politica/2026/12/02/news/gualtieri_federatore_campo_largo_intervista-425764878/",
-          "pubblicato": "2026-12-02T00:49:18+00:00"
-        },
-        {
-          "titolo": "Meloni, patto con Marine Le Pen per una campagna parallela: gli sms segreti con l’ex nemica",
-          "sommario": "Dopo anni di gelo per la vicinanza della leader di Rn a Salvini, si salda l’intesa favorita dal riavvicinamento con la nipote Marion",
-          "link": "https://www.repubblica.it/politica/2026/12/02/news/sms_giorgia_meloni_marine_le_pen_patto-425764696/",
+          "titolo": "“Ecco perché Alberto Stasi è innocente”: nelle carte la richiesta di revisione su Garlasco",
+          "sommario": "La prima udienza in primavera a Brescia. Il perito Roberto Testi, dopo dodici anni smentisce se stesso sui tappetini della Golf",
+          "link": "https://milano.repubblica.it/cronaca/2026/12/02/news/carte_nanni_omicidio_garlasco_istanza_revisione_processo-425764586/",
           "pubblicato": "2026-12-02T00:00:00+00:00"
         },
         {
-          "titolo": "Mosca prova a dividere gli europei: “Positiva l’apertura dell’Italia”",
-          "sommario": "Peskov attribuisce a Meloni una disponibilità a trattare. L’Ue per la prima volta abborda una petroliera russa",
-          "link": "https://www.repubblica.it/politica/2026/12/02/news/mosca_peskov_putin_divide_europa-425764709/",
+          "titolo": "Il fantasma di Andrea Sempio che aleggia a Garlasco: “Sta più in tv che qui”",
+          "sommario": "La casa di famiglia è chiusa e la gente si interroga sulla giustizia: “Ma se Alberto è davvero innocente, c’è un killer in libertà”.",
+          "link": "https://milano.repubblica.it/cronaca/2026/12/02/news/andrea_sempio_fantasma_garlasco_giorno_revisione-425764576/",
           "pubblicato": "2026-12-02T00:00:00+00:00"
         },
         {
-          "titolo": "Nausėda: “Roma deve capirlo, Kiev ha il sacrosanto diritto di attaccare nel Mediterraneo”",
-          "sommario": "Il presidente lituano: “Capisco il timore per la Libia ma che dovremmo dire del Mar Baltico? E non credo che Putin voglia un’intesa prima del voto francese e italiano”",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/gitanas_nauseda_ucraina_russia_navi_mediterraneo_intervista-425764735/",
+          "titolo": "Lotito: “Sono come Iron Man. Lo stadio renderà la Lazio immortale”",
+          "sommario": "Intervista al presidente della squadra biancoceleste, capolista a sorpresa della serie A: “I tifosi devono sostenere la squadra, contestare me è un’altra partita”",
+          "link": "https://www.repubblica.it/sport/calcio/serie-a/2026/12/02/news/intervista_lotito_lazio_capolista-425764627/",
           "pubblicato": "2026-12-02T00:00:00+00:00"
         },
         {
-          "titolo": "Dopo la sconfitta di Sánchez, nel mirino dei socialisti il bilancio europeo: “Salta il patto Ursula”",
-          "sommario": "Dopo che il Psoe ha perso le elezioni in Spagna, il redde rationem a Bruxelles con i popolari. Se voteranno il budget con l’ultradestra, salterà la coalizione europeista che governa l’aula",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/sconfitta_sanchez_spagna_europa_socialisti_popolari_bilancio_europeo__patto_ursula-425764436/",
+          "titolo": "Piano B, Francesco: “Ho lasciato Roma e lo stress: oggi vivo su un’isola, il mio paradiso”",
+          "sommario": "La nuova puntata della rubrica che racconta le storie delle persone che mollano tutto e cambiano vita",
+          "link": "https://www.repubblica.it/dossier/cronaca/piano-b-cambiare-vita/2026/12/02/news/cambiare_vita_piano_b_storia_francesco_mattei-425764860/",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Genoa’s historic Palazzo Raggio opens its doors to the public",
+          "sommario": "The Renaissance palace will become the new home of the National Gallery of Liguria. Visitors can explore its interiors for the first time until 6 December, during an exhibition by photographer Anna Positano focusing on the Begato district",
+          "link": "https://www.repubblica.it/en/europe/culture/2026/12/02/news/genoa_palazzo_raggio_national_gallery_liguria_opening_exhibition-425764025/",
           "pubblicato": "2026-12-02T00:00:00+00:00"
         }
       ]
@@ -172,6 +172,24 @@
       "url": "https://www.repubblica.it/rss/politica/rss2.0.xml",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Gualtieri: “Io federatore? Voglio fare ancora il sindaco. Roma si può governare”",
+          "sommario": "“Il centrosinistra deve proporre un’alternativa solida nei valori e pragmatica nelle risposte”",
+          "link": "https://www.repubblica.it/politica/2026/12/02/news/gualtieri_federatore_campo_largo_intervista-425764878/?rss",
+          "pubblicato": "2026-12-02T00:49:18+00:00"
+        },
+        {
+          "titolo": "Mosca prova a dividere gli europei: “Positiva l’apertura dell’Italia”",
+          "sommario": "Peskov attribuisce a Meloni una disponibilità a trattare. L’Ue per la prima volta abborda una petroliera russa",
+          "link": "https://www.repubblica.it/politica/2026/12/02/news/mosca_peskov_putin_divide_europa-425764709/?rss",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Meloni, patto con Marine Le Pen per una campagna parallela: gli sms segreti con l’ex nemica",
+          "sommario": "Dopo anni di gelo per la vicinanza della leader di Rn a Salvini, si salda l’intesa favorita dal riavvicinamento con la nipote Marion",
+          "link": "https://www.repubblica.it/politica/2026/12/02/news/sms_giorgia_meloni_marine_le_pen_patto-425764696/?rss",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
         {
           "titolo": "La vignetta di Ellekappa: l’internazionale nera",
           "sommario": "",
@@ -183,24 +201,6 @@
           "sommario": "Il comico disdice la stanza prenotata all’hotel Forum. I dubbi dei Figli delle stelle sulle sue proposte futuristiche per la PA",
           "link": "https://www.repubblica.it/politica/2026/12/01/news/grillo_slitta_incontro_roma_fedelissimi_stanza_m5s-425763318/?rss",
           "pubblicato": "2026-12-01T21:19:57+00:00"
-        },
-        {
-          "titolo": "Spreco Pnrr, il governo spende 207 milioni per 10mila alloggi studenti in paesini senza università",
-          "sommario": "Finanziate case in Comuni distanti anche 20 chilometri dalla sede principale. I numeri in un dossier curato da Svimez. Conte e Schlein: “Uno scandalo”. Piccolotti di Avs: “Leso il diritto allo studio”.",
-          "link": "https://www.repubblica.it/politica/2026/12/01/news/pnrr_alloggi_studenti_paesi_senza_universita-425762662/?rss",
-          "pubblicato": "2026-12-01T19:05:55+00:00"
-        },
-        {
-          "titolo": "Atreju, Meloni chiama l’internazionale nera: sul palco Abascal, Le Pen, i Maga Usa. Vannacci escluso",
-          "sommario": "La manifestazione dal 4 al 13 dicembre al Circo Massimo: c’è anche la mostra su Rauti contestata alla Camera. La premier apre sabato. In programma Conte, Calenda, Renzi e Magi. Assente Schlein. Ospiti pop e show cooking",
-          "link": "https://www.repubblica.it/politica/2026/12/01/news/atreju_programma_circo_massimo_meloni_le_pen_abascal-425763676/?rss",
-          "pubblicato": "2026-12-01T17:14:39+00:00"
-        },
-        {
-          "titolo": "Pd, il Libro bianco dell’industria con Orlando e Schlein: “Un Paese senza manifattura è meno libero”",
-          "sommario": "Giovedì a Roma la presentazione del documento programmatico sulle politiche industriali del partito. L’annuncio in convegno a Genova, con l’ex ministro del Lavoro",
-          "link": "https://genova.repubblica.it/cronaca/2026/12/01/news/pd_libro_bianco_industria_orlando_schlein-425763967/?rss",
-          "pubblicato": "2026-12-01T16:40:35+00:00"
         }
       ]
     },
@@ -253,6 +253,18 @@
           "pubblicato": "2026-12-02T03:26:55+00:00"
         },
         {
+          "titolo": "Nausėda: “Roma deve capirlo, Kiev ha il sacrosanto diritto di attaccare nel Mediterraneo”",
+          "sommario": "Il presidente lituano: “Capisco il timore per la Libia ma che dovremmo dire del Mar Baltico? E non credo che Putin voglia un’intesa prima del voto francese e italiano”",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/gitanas_nauseda_ucraina_russia_navi_mediterraneo_intervista-425764735/?rss",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "titolo": "Dopo la sconfitta di Sánchez, nel mirino dei socialisti il bilancio europeo: “Salta il patto Ursula”",
+          "sommario": "Dopo che il Psoe ha perso le elezioni in Spagna, il redde rationem a Bruxelles con i popolari. Se voteranno il budget con l’ultradestra, salterà la coalizione europeista che governa l’aula",
+          "link": "https://www.repubblica.it/esteri/2026/12/02/news/sconfitta_sanchez_spagna_europa_socialisti_popolari_bilancio_europeo__patto_ursula-425764436/?rss",
+          "pubblicato": "2026-12-02T00:00:00+00:00"
+        },
+        {
           "titolo": "Gerusalemme, la destra in piazza contro il nuovo governo: “Niente patti con i nostri nemici”",
           "sommario": "In migliaia alla manifestazione convocata dal premier uscente Netanyahu contro l’accordo con gli arabi",
           "link": "https://www.repubblica.it/esteri/2026/12/01/news/gerusalemme_destra_piazza_nuovo_governo-425764542/?rss",
@@ -263,18 +275,6 @@
           "sommario": "L’incaricato ha annunciato l’intesa con le quattro componenti del Blocco del cambiamento. Il 6 dicembre scade il mandato, prorogabile di due settimane",
           "link": "https://www.repubblica.it/esteri/2026/12/01/news/eisenkot_governo_accordo-425764199/?rss",
           "pubblicato": "2026-12-01T19:34:23+00:00"
-        },
-        {
-          "titolo": "Attacco coloni Cisgiordania, Meloni apre a sanzioni individuali. Tajani: valutare misure in sede Ue",
-          "sommario": "La reazione dopo gli assalti a tre luoghi di culto cristiani a Taybeh. Durissimo l’ambasciatore Usa Huckabee. Da Roma apertura sulla penalizzazione dei prodotti degli insediamenti",
-          "link": "https://www.repubblica.it/esteri/2026/12/01/news/attacco_coloni_cisgiordania_taybeh_meloni_apre_sanzioni_individuali_tajani_valutare_misure_in_sede_ue-425764333/?rss",
-          "pubblicato": "2026-12-01T18:36:05+00:00"
-        },
-        {
-          "titolo": "La Cina testa un'arma spaziale. Trump: “Anche gli Usa lo fanno”",
-          "sommario": "Pechino ha testato fuori dall’atmosfera un “killer di satelliti”. La Casa Bianca: “Noi siamo avanti e stiamo sperimentando molte cose.”",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/la_cina_testa_un_arma_spaziale_trump_anche_gli_usa_lo_fanno-425764241/?rss",
-          "pubblicato": "2026-12-01T18:29:01+00:00"
         }
       ]
     },
@@ -383,6 +383,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Il nuovo farmaco per il tumore al pancreas che è diventato un caso",
+          "sommario": "Alcuni programmi televisivi hanno raccontato l’urgenza dei pazienti, ma le iniziative autonome complicano la trattativa sul prezzo per tutti",
+          "link": "https://www.ilpost.it/2026/12/01/pancreas-tumore-daraxonrasib-caso/",
+          "pubblicato": "2026-12-01T11:33:13+00:00"
+        },
+        {
           "titolo": "L’attivista palestinese Mohammad Hannoun è stato rinviato a giudizio nell’inchiesta sui presunti finanziamenti ad Hamas",
           "sommario": "",
           "link": "https://www.ilpost.it/2026/12/01/hannoun-rinvio-giudizio-finanziamenti-hamas/",
@@ -399,12 +405,6 @@
           "sommario": "Tra le altre cose il sindaco ha annunciato un nuovo regolamento sugli affitti brevi e meno tasse",
           "link": "https://www.ilpost.it/2026/12/01/rapporto-citta-roma-roberto-gualtieri/",
           "pubblicato": "2026-12-01T08:22:38+00:00"
-        },
-        {
-          "titolo": "Un uomo è morto e altre undici persone sono state intossicate dal monossido di carbonio in una pizzeria vicino a Bologna",
-          "sommario": "",
-          "link": "https://www.ilpost.it/2026/12/01/morto-intossicati-fuga-monossido-pizzeria-bologna/",
-          "pubblicato": "2026-12-01T05:58:48+00:00"
         }
       ]
     },
@@ -461,12 +461,6 @@
           "sommario": "Il cui scoppio nei primi anni Duemila è stato citato spesso nei giorni scorsi",
           "link": "https://www.ilpost.it/2026/12/01/bolla-dot-com/",
           "pubblicato": "2026-12-01T09:35:52+00:00"
-        },
-        {
-          "titolo": "Anthropic ha rinviato il suo prossimo modello di AI per ragioni di sicurezza",
-          "sommario": "Dopo una serie di episodi in cui i sistemi dell'azienda avevano mostrato comportamenti imprevisti e rischiosi",
-          "link": "https://www.ilpost.it/2026/12/01/anthropic-rinvio-sviluppo-modelli-ai-sicurezza/",
-          "pubblicato": "2026-12-01T05:46:54+00:00"
         }
       ]
     },
@@ -474,14 +468,7 @@
       "nome": "Il Post",
       "url": "https://www.ilpost.it/scienza/feed/",
       "attivo": true,
-      "articoli": [
-        {
-          "titolo": "Il nuovo farmaco per il tumore al pancreas che è diventato un caso",
-          "sommario": "Alcuni programmi televisivi hanno raccontato l’urgenza dei pazienti, ma le iniziative autonome complicano la trattativa sul prezzo per tutti",
-          "link": "https://www.ilpost.it/2026/12/01/pancreas-tumore-daraxonrasib-caso/",
-          "pubblicato": "2026-12-01T11:33:13+00:00"
-        }
-      ]
+      "articoli": []
     },
     "https://www.ilpost.it/cultura/feed/": {
       "nome": "Il Post",
@@ -551,6 +538,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Addio a Warren Buffett, gigante degli investimenti e della filantropia",
+          "sommario": "L’«Oracolo di Omaha» è morto a 96 anni dopo aver dato vita a una delle più grandi storie di successo del capitalismo mondiale",
+          "link": "https://www.ilsole24ore.com/art/addio-warren-buffett-gigante-investimenti-e-filantropia-AJC3QFZC",
+          "pubblicato": "2026-12-02T05:22:00+00:00"
+        },
+        {
           "titolo": "No Ue ai controlli sull’export in Cina imposti dagli Stati Uniti",
           "sommario": "BRUXELLES – L’Unione europea continua a camminare sulle uova nei rapporti commerciali ed economici con gli Stati Uniti. Una riunione dei ministri del Commercio dei Ventisette ieri qui a Bruxelles.",
           "link": "https://www.ilsole24ore.com/art/no-ue-controlli-sull-export-cina-imposti-stati-uniti-AJYxzUXC",
@@ -573,12 +566,6 @@
           "sommario": "Jensen Huang torna a Capitol Hill per difendere Nvidia e il proprio operato dalle accuse che nelle ultime settimane hanno investito il colosso americano dei semiconduttori. L’amministratore delegato del gruppo.",
           "link": "https://www.ilsole24ore.com/art/nvidia-huang-congresso-caso-chip-cina-abbiamo-rispettato-tutte-leggi-AJy03XYC",
           "pubblicato": "2026-12-01T15:03:00+00:00"
-        },
-        {
-          "titolo": "Israele, Eisenkot chiude l’accordo con Bennett: si avvicina la fine dell’era Netanyahu",
-          "sommario": "Il leader di Yashar ha firmato l’intesa con B’Yachad, ma i quattro partiti del «blocco del cambiamento» si fermano a 48 seggi su 120. Per ottenere la fiducia serve il.",
-          "link": "https://www.ilsole24ore.com/art/israele-eisenkot-chiude-l-accordo-bennett-si-avvicina-fine-dell-era-netanyahu-AJ1xCVYC",
-          "pubblicato": "2026-12-01T14:39:00+00:00"
         }
       ]
     },
@@ -711,10 +698,10 @@
           "pubblicato": "2026-12-01T19:59:49+00:00"
         },
         {
-          "titolo": "Il Pd zittisce le voci sullo stop: «Le primarie? Si faranno»",
-          "sommario": "Saranno a febbraio, a prescindere dalle scelte della Consulta sul Melonellum. D’accordo Iv. Ma Conte: «Se salta l’indicazione del candidato, valuteremo il fatto nuovo». Il caso Milano",
-          "link": "https://www.editorialedomani.it/politica/italia/primarie-pd-conte-m5s-voci-stop-primarie-sl47r8dn",
-          "pubblicato": "2026-12-01T19:50:55+00:00"
+          "titolo": "La scalata di Rossi: l’homo novus delle due Meloni",
+          "sommario": "Dopo il Melonellum il deputato (vicino anche a Lollobrigida) seguirà la manovra come relatore. Intanto sta per portare un “suo” dirigente, Cipolla, nella galassia di Ferrovie",
+          "link": "https://www.editorialedomani.it/politica/italia/rossi-fdi-chi-e-deputato-lollobrigida-partito-homo-novus-delle-due-meloni-sjqns3b2",
+          "pubblicato": "2026-12-01T19:56:21+00:00"
         }
       ]
     },
@@ -761,6 +748,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Compianto per la caduta di Pedro Sanchez. Via i visionari, avanti gli opportunisti",
+          "sommario": "Poco più che ragazzino divenni un fan sfegatato di John Fitzgerald Kennedy e del Kennedismo.",
+          "link": "https://www.ilfattoquotidiano.it/2026/12/02/pedro-sanchez-crisi-sinistra-europea-analisi-pellizzetti/8589709/",
+          "pubblicato": "2026-12-02T05:24:06+00:00"
+        },
+        {
           "titolo": "“I Knicks non andranno alla casa Bianca, non vogliono incontrare Trump”: l’indiscrezione di “The Athletic”",
           "sommario": "I New York Knicks potrebbero rinunciare alla visita alla Casa Bianca per celebrare il titolo NBA conquistato lo scorso giugno.",
           "link": "https://www.ilfattoquotidiano.it/2026/12/01/new-york-knicks-nba-casa-bianca-visita-trump-non-andranno/8590189/",
@@ -783,12 +776,6 @@
           "sommario": "Non si fermano le polemiche dopo la proiezione di lunedì sera in Regione del contro documentario “Naza – the real story” realizzato da riservisti dell’esercito israeliano.",
           "link": "https://www.ilfattoquotidiano.it/2026/12/01/il-consigliere-di-fdi-bolla-come-antisemite-le-proteste-verso-il-contro-documentario-naza-in-regione-lombardia/8589824/",
           "pubblicato": "2026-12-01T18:53:33+00:00"
-        },
-        {
-          "titolo": "Ad Atreju Fratelli d’Italia riunisce il blocco delle destre, da Le Pen ad Abascal. “Vannacci escluso? Chi cambia casacca non ci interessa”",
-          "sommario": "Nell’ultima edizione prima delle Politiche, Giorgia Meloni tira fuori gli assi della destra sovranista europea (e non solo).",
-          "link": "https://www.ilfattoquotidiano.it/2026/12/01/atreju-fratelli-italia-destra-mondiale-notizie/8590073/",
-          "pubblicato": "2026-12-01T18:49:32+00:00"
         }
       ]
     },
@@ -797,6 +784,18 @@
       "url": "https://www.open.online/feed/",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Garlasco, il risarcimento per Alberto Stasi potrebbe arrivare a 3-6,5 milioni di euro",
+          "sommario": "In caso di ok alla revisione del processo e di innocenza proclamata dalla Cassazione l'uomo accusato dell'omicidio di Chiara Poggi potrebbe adire a una cifra monstre.",
+          "link": "https://www.open.online/2026/12/02/garlasco-alberto-stasi-revisione-risarcimento/",
+          "pubblicato": "2026-12-02T05:54:07+00:00"
+        },
+        {
+          "titolo": "Così Vannacci rischia di dover ridare 2 milioni di euro all’Unione Europea",
+          "sommario": "L'Autorità per i partiti politici di Strasburgo mette sotto inchiesta il gruppo Esn. Che ora rischia il bando e il taglio dei fondi da parte di Bruxelles L'articolo Così Vannacci rischia di dover ridare 2 milioni di euro all’Unione Europea proviene da Open.",
+          "link": "https://www.open.online/2026/12/02/roberto-vannacci-milioni-unione-europea/",
+          "pubblicato": "2026-12-02T05:18:58+00:00"
+        },
         {
           "titolo": "Atreju, Vannacci, urne: cosa c’è dietro l’improvviso amore tra Giorgia Meloni e Marine Le Pen",
           "sommario": "Qualche tempo fa le due facevano sapere che non si sopportavano. Ora la francese sarà ad Atreju. E insieme correranno per le elezioni nel 2027 in una campagna parallela. Con buona pace di Salvini.",
@@ -814,18 +813,6 @@
           "sommario": "Secondo il New York Post il Papa starebbe seriamente valutando l'invito dell'organizzazione L'articolo Papa Leone ospite al Forum di Davos? Il summit sull’AI e la possibile prima volta di un Pontefice proviene da Open.",
           "link": "https://www.open.online/2026/12/01/papa-leone-world-economic-forum-davos/",
           "pubblicato": "2026-12-01T22:48:03+00:00"
-        },
-        {
-          "titolo": "Riccardo Branchini scomparso a 19 anni, due anni dopo sarà svuotata la diga del Furlo per cercarlo",
-          "sommario": "Il via libera della Protezione Civile delle Marche all'operazione: dovrebbe durare 15 giorni.",
-          "link": "https://www.open.online/2026/12/01/riccardo-branchini-scomparso-diga-furlo-svuotamento/",
-          "pubblicato": "2026-12-01T21:54:38+00:00"
-        },
-        {
-          "titolo": "Ue, la tentazione dei socialisti di far saltare la maggioranza. Nardella: «Abbiamo ingoiato troppi rospi»",
-          "sommario": "Gentiloni frena sull’ipotesi della rottura, mentre Fidanza esclude un ingresso stabile dei conservatori nella maggioranza ma punta a consolidare l’asse tra popolari e destre sui singoli provvedimenti.",
-          "link": "https://www.open.online/2026/12/01/ue-socialisti-strappo-commissione-ursula-nardella-gentiloni-fidanza-crisi/",
-          "pubblicato": "2026-12-01T21:06:48+00:00"
         }
       ]
     },
@@ -922,26 +909,7 @@
       "nome": "Pagella Politica",
       "url": "https://pagellapolitica.it/feed.xml",
       "attivo": true,
-      "articoli": [
-        {
-          "titolo": "Italia Viva ha preso di mira Tajani",
-          "sommario": "Il ministro degli Esteri è diventato uno dei bersagli ricorrenti della comunicazione del partito di Renzi, che ha fatto delle prese in giro uno strumento di scontro politico",
-          "link": "https://pagellapolitica.it/articoli/italia-viva-contro-tajani",
-          "pubblicato": "2026-12-01T14:18:20+00:00"
-        },
-        {
-          "titolo": "Come cambiano gli equilibri in Europa dopo le elezioni spagnole",
-          "sommario": "La vittoria del Partito Popolare e l’avanzata di Vox potrebbero mettere in discussione la storica alleanza tra centrodestra e centrosinistra al Parlamento europeo",
-          "link": "https://pagellapolitica.it/articoli/equilibri-europa-elezioni-spagnole",
-          "pubblicato": "2026-12-01T13:46:53+00:00"
-        },
-        {
-          "titolo": "Salvini esulta per aver vinto elezioni in cui i cittadini non votano",
-          "sommario": "Da Lecce a Bergamo, il leader della Lega sta celebrando i risultati del suo partito alle elezioni provinciali, nelle quali però votano solo i sindaci e i consiglieri comunali",
-          "link": "https://pagellapolitica.it/articoli/salvini-elezioni-provinciali",
-          "pubblicato": "2026-12-01T10:14:55+00:00"
-        }
-      ]
+      "articoli": []
     },
     "https://www.radiopopolare.it/feed/": {
       "nome": "Radio Popolare",
@@ -1162,12 +1130,6 @@
           "sommario": "Come si può trasformare una lezione di storia in un podcast da ascoltare mentre ci si lava i denti? Qual è il percorso più veloce per andare da Roma a Hanoi, in Vietnam, senza prendere l’aereo? Leggi",
           "link": "https://www.internazionale.it/notizie/martina-recchiuti/2026/12/01/domande-kids",
           "pubblicato": "2026-12-01T09:12:20+00:00"
-        },
-        {
-          "titolo": "La Russia vuole inviare armi nucleari nello spazio?",
-          "sommario": "Secondo alcuni servizi di sicurezza occidentali, Mosca potrebbe lanciare un satellite dotato di un’arma nucleare entro la fine dell’anno, ma gli esperti hanno forti dubbi Leggi",
-          "link": "https://www.internazionale.it/notizie/simon-dunaway/2026/12/01/russia-armi-nucleari-spazio",
-          "pubblicato": "2026-12-01T05:01:01+00:00"
         }
       ]
     },
@@ -1176,6 +1138,12 @@
       "url": "https://legrandcontinent.eu/it/feed/",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "La Terra ha appena battuto un record preoccupante di temperatura",
+          "sommario": "Secondo i dati provvisori del servizio europeo Copernicus aggiornati al 29 novembre, dal 19 al 29 novembre la temperatura media globale si è attestata a oltre 2 °C al di sopra dei livelli preindustriali, ovvero il limite massimo di riscaldamento fissato.",
+          "link": "https://legrandcontinent.eu/it/2026/12/02/la-terra-ha-appena-battuto-un-record-preoccupante-di-temperatura/",
+          "pubblicato": "2026-12-02T05:30:00+00:00"
+        },
         {
           "titolo": "Anthropic è riuscita a decifrare la crittografia post-quantistica?",
           "sommario": "Ieri, lunedì 30 novembre, il laboratorio di intelligenza artificiale Anthropic ha reso note nuove ricerche che potrebbero minare, nel lungo termine, la fiducia nella solidità degli standard di sicurezza volti a proteggere le infrastrutture web e i servizi di.",
@@ -1199,12 +1167,6 @@
           "sommario": "Scopri “Il Grand Continent ”. Idee e analisi che non si troverai altrove. Ma che presto vedrai ovunque. Nella tua casella di posta a partire da 8 euro al mese Per la prima volta nella storia recente, la narrazione globale è cinese.",
           "link": "https://legrandcontinent.eu/it/2026/12/01/la-fine-delloccidente-e-unopportunita-per-leuropa/",
           "pubblicato": "2026-12-01T09:40:10+00:00"
-        },
-        {
-          "titolo": "I 17 libri in uscita a dicembre per riflettere sul mondo che verrà",
-          "sommario": "Scopri “Il Grand Continent ”. Idee e analisi che non si troverai altrove. Ma che presto vedrai ovunque. Nella tua casella di posta a partire da 8 euro al mese «Sembra che stiamo vivendo una “policrisi” senza precedenti.",
-          "link": "https://legrandcontinent.eu/it/2026/12/01/i-17-libri-in-uscita-a-dicembre-per-riflettere-sul-mondo-che-verra/",
-          "pubblicato": "2026-12-01T09:02:52+00:00"
         }
       ]
     },
@@ -1237,18 +1199,6 @@
           "sommario": "L’Italia potrebbe finalmente essere sul punto di pubblicare la sua prima strategia di sicurezza nazionale, uno sviluppo notevole per l’unico Paese del G7 che non ne ha mai avuta una. Leggi l’articolo integrale pubblicato su War on the Rocks qui.",
           "link": "https://geopolitica.info/colmare-il-divario-litalia-definisce-nuove-regole-per-la-sua-prima-strategia-di-sicurezza-nazionale-tra-vecchi-ostacoli/",
           "pubblicato": "2026-12-01T15:33:06+00:00"
-        },
-        {
-          "titolo": "Quanto costa difendersi dalla guerra ibrida",
-          "sommario": "Dopo l’informativa del Ministro della Difesa alla Camera del 18 novembre 2026, il dibattito sulla guerra ibrida si è riempito di cifre.",
-          "link": "https://geopolitica.info/quanto-costa-difendersi-guerra-ibrida-spesa-difesa-cyber-droni/",
-          "pubblicato": "2026-12-01T06:00:00+00:00"
-        },
-        {
-          "titolo": "Dal Tigray al Mar Rosso: la crisi etiope e la competizione regionale",
-          "sommario": "Dopo mesi di tensioni, la guerra è tornata nel nord dell’ Etiopia.",
-          "link": "https://geopolitica.info/crisi-etiopia-tigray-eritrea-mar-rosso-competizione-regionale/",
-          "pubblicato": "2026-12-01T06:00:00+00:00"
         }
       ]
     },
@@ -1345,6 +1295,24 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Club revolt sparked by $5 gate fees ends as Football Queensland agrees to review",
+          "sommario": "Rebel clubs say governing body’s changes are ‘positive’ after months of complaints about transparency, fees and centralised control Get our breaking news email, free app or daily news podcast Football Queensland has agreed to commission an independent review.",
+          "link": "https://www.theguardian.com/australia-news/2026/dec/02/football-queensland-kids-soccer-gate-fee-review-grassroots-clubs",
+          "pubblicato": "2026-12-02T05:04:30+00:00"
+        },
+        {
+          "titolo": "Judges in UK would need to warn juries against misleading rape myths under new bill",
+          "sommario": "Proposed changes come after the judiciary strengthened its guidance in the wake of high-profile Russell Brand trial Judges in the UK will be legally required to warn juries not to be misled by rape myths during sex offence trials under changes planned by the.",
+          "link": "https://www.theguardian.com/uk-news/2026/dec/02/rape-myths-new-bill-uk-judges-warn-juries",
+          "pubblicato": "2026-12-02T05:00:23+00:00"
+        },
+        {
+          "titolo": "Ed Balls, broadcaster and former politician – podcast",
+          "sommario": "Ed Balls on losing his parliamentary seat, falling in love with Yvette Cooper and being an embarrassing dad This week on Comfort Eating, Siobhán McSweeney is joined by the broadcaster and former politician Ed Balls.",
+          "link": "https://www.theguardian.com/lifeandstyle/audio/2026/dec/02/ed-balls-broadcaster-and-former-politician-podcast",
+          "pubblicato": "2026-12-02T05:00:22+00:00"
+        },
+        {
           "titolo": "Top Republican accuses Jensen Huang of ‘wilful blindness’ after Nvidia CEO appears before House members",
           "sommario": "Revelations of romantic affair with Alice Huang raise concerns that China may have intercepted Nvidia chips A top Republican lawmaker accused Nvidia chief Jensen Huang of “wilful blindness” to national security concerns, after the CEO of Nvidia appeared.",
           "link": "https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair",
@@ -1352,27 +1320,9 @@
         },
         {
           "titolo": "Papua New Guinea rejects Bougainville’s bid for independence in ‘defining moment’ for Pacific nation",
-          "sommario": "Motion to ratify a 2019 referendum defeated by 81 votes to 25, ending a decades-long pursuit by Bougainville to secede Papua New Guinea’s parliament has knocked back Bougainville’s bid for independence, refusing to ratify a referendum in which residents of.",
+          "sommario": "Motion to ratify a 2019 referendum defeated by 81 votes to 25, after a decades-long pursuit by Bougainville to secede Papua New Guinea’s parliament has knocked back Bougainville’s bid for independence, refusing to ratify a referendum in which residents of the.",
           "link": "https://www.theguardian.com/world/2026/dec/02/png-rejects-bougainville-independence-bid-referendum-vote",
           "pubblicato": "2026-12-02T04:11:43+00:00"
-        },
-        {
-          "titolo": "Jim Chalmers concedes federal Labor is on notice, but rejects calls for policy reset and gas tax",
-          "sommario": "Treasurer defends government reforms as national accounts figures show a slowing economy through the three months to September Get our daily political email, free app or daily news podcast The federal treasurer, Jim Chalmers, says the government has heard the.",
-          "link": "https://www.theguardian.com/business/2026/dec/02/australia-economy-gdp-slows-interest-rates-oil-prices-consumer-spending",
-          "pubblicato": "2026-12-02T03:42:01+00:00"
-        },
-        {
-          "titolo": "Powerful storm pummels southern California with extreme rainfall and flooding– as it happened",
-          "sommario": "This live blog is now closed.",
-          "link": "https://www.theguardian.com/us-news/live/2026/dec/01/california-los-angeles-storm-weather-updates",
-          "pubblicato": "2026-12-02T03:19:35+00:00"
-        },
-        {
-          "titolo": "Lanlan Yang admits drunken Sydney crash of $1.5m Rolls Royce that injured Kyle Sandilands’ driver",
-          "sommario": "Police withdraw remaining charges after high-profile defendant pleads guilty to dangerous driving occasioning grievous bodily harm A high-profile Sydney woman has admitted she was drunk when she crashed her $1.5m Rolls-Royce into a car driven by FM radio host.",
-          "link": "https://www.theguardian.com/australia-news/2026/dec/02/lanlan-yang-high-profile-sydney-chinese-heiress-pleads-guilty-dangerous-driving-rolls-royce-crash-ntwnfb",
-          "pubblicato": "2026-12-02T03:19:07+00:00"
         }
       ]
     },
@@ -1382,34 +1332,34 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Tributes flow for Michael Caine, dead at 93",
-          "sommario": "Tributes have been flowing in for British actor Michael Caine who died at age 93.",
-          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/tributes-flow-for-michael-caine-dead-at-93?traffic_source=rss",
-          "pubblicato": "2026-12-02T04:15:21+00:00"
+          "titolo": "OpenAI models beat UK’s toughest-ever cybersecurity test",
+          "sommario": "AI Security Institute says GPT-6.2 Astra and GPT-6 Astra can defeat best-practice cybersecurity measures.",
+          "link": "https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test?traffic_source=rss",
+          "pubblicato": "2026-12-02T05:03:15+00:00"
         },
         {
-          "titolo": "Trump praises Azerbaijani rug featuring his face",
-          "sommario": "Donald Trump praised a portrait rug gifted by Azerbaijan, calling it a ‘magnificent masterpiece’.",
-          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/2-12-clip-trump-praises-portrait-rug-from-azerbaijan?traffic_source=rss",
-          "pubblicato": "2026-12-02T03:09:44+00:00"
+          "titolo": "Papua New Guinea rejects Bougainville’s bid for independence",
+          "sommario": "Lawmakers vote against ratifying a referendum in which residents of Bougainville overwhelmingly chose independence.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/papua-new-guinea-rejects-bougainvilles-bid-for-independence?traffic_source=rss",
+          "pubblicato": "2026-12-02T04:50:35+00:00"
         },
         {
-          "titolo": "Saudi Arabia, Qatar sign defence cooperation agreement",
-          "sommario": "Pact will contribute to the Qatari-Saudi 'defence partnership and enhanced joint coordination', minister says.",
-          "link": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement?traffic_source=rss",
-          "pubblicato": "2026-12-02T02:52:13+00:00"
+          "titolo": "Iran threatens Gulf oil exports as Trump says he’s not looking for a deal",
+          "sommario": "Iran's parliament speaker warns of retaliation unless the US lifts its blockade of Iranian ports.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal?traffic_source=rss",
+          "pubblicato": "2026-12-02T04:44:15+00:00"
         },
         {
-          "titolo": "US business leaders pay tribute to legendary investor Warren Buffett",
-          "sommario": "Bill Gates and Tim Cook lead tributes to 'Oracle of Omaha'.",
-          "link": "https://www.aljazeera.com/economy/2026/12/2/business-leaders-pay-tribute-to-legendary-investor-warren-buffett?traffic_source=rss",
-          "pubblicato": "2026-12-02T02:30:39+00:00"
+          "titolo": "US House passes bill to force further Epstein file releases",
+          "sommario": "The bill would allow state attorneys general and victims to sue the federal government for the release of more records.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/us-house-passes-bill-to-force-further-epstein-file-releases?traffic_source=rss",
+          "pubblicato": "2026-12-02T04:41:23+00:00"
         },
         {
-          "titolo": "Canada reveals 125,000 global affairs files were breached in cyberattacks",
-          "sommario": "Officials have blamed 'malicious actors' using AI-enabled tools, but further details have yet to be released.",
-          "link": "https://www.aljazeera.com/news/2026/12/2/canada-reveals-125000-global-affairs-files-were-breached-in-cyberattacks?traffic_source=rss",
-          "pubblicato": "2026-12-02T02:29:22+00:00"
+          "titolo": "US lawmakers react to Jensen Huang closed-door testimony",
+          "sommario": "Nvidia CEO Jensen Huang has been grilled by US lawmakers in an 11-hour long closed-door session on Capitol Hill.",
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/us-lawmakers-react-to-jensen-huang-closed-door-testimony?traffic_source=rss",
+          "pubblicato": "2026-12-02T04:36:14+00:00"
         }
       ]
     },
@@ -1456,6 +1406,18 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Patriot and THAAD: Is their juice still worth the squeeze?",
+          "sommario": "Immediately after the First Gulf War in 1991, the Army told President George H.W. Bush that its Patriot air defenses were spectacularly successful against Iraqi leader Saddam Hussein’s “SCUD” ballistic missiles attacking targets in Saudi Arabia and Israel.",
+          "link": "https://responsiblestatecraft.org/patriot-and-thaad-iran-war/",
+          "pubblicato": "2026-12-02T05:05:02+00:00"
+        },
+        {
+          "titolo": "Zarif's 'Audacity' may have anticipated Iran's worst year",
+          "sommario": "As the U.S.-Iran war drags on, a new translation of a former Iranian foreign minister’s memoir provides crucial context for the choices and institutional struggles that preceded the confrontation.",
+          "link": "https://responsiblestatecraft.org/zarif-iran-war/",
+          "pubblicato": "2026-12-02T05:05:02+00:00"
+        },
+        {
           "titolo": "Senators intro bolder deal to stop US blockade, most war funds",
           "sommario": "Senate Democrats are ready to play hardball with Iran war funding, including cutting off resources for the U.S. Naval blockade of the Hormuz Strait.",
           "link": "https://responsiblestatecraft.org/senate-defund-iran-war/",
@@ -1472,18 +1434,6 @@
           "sommario": "Antony Blinken exited the government job that left his reputation in near tatters, and is going back to the one that made him rich.",
           "link": "https://responsiblestatecraft.org/blinken-westexec-consulting/",
           "pubblicato": "2026-12-01T12:26:59+00:00"
-        },
-        {
-          "titolo": "Is China losing the battle for influence in the Pacific islands?",
-          "sommario": "Australia and the Solomon Islands have reached a deal that has been hailed as a major victory for Canberra and a blow to China’s ambitions in the south Pacific.",
-          "link": "https://responsiblestatecraft.org/china-and-solomon-islands/",
-          "pubblicato": "2026-12-01T05:05:02+00:00"
-        },
-        {
-          "titolo": "Why Spain's election is a disaster for Middle East peace",
-          "sommario": "President Donald Trump has predictably rejoiced at Spanish Prime Minister Pedro Sánchez’s electoral defeat. As the results of the snap parliamentary elections on November 29 came in, the U.S. president declared that “Spain has a chance to be great again.",
-          "link": "https://responsiblestatecraft.org/spain-elections-iran-war/",
-          "pubblicato": "2026-12-01T05:05:02+00:00"
         }
       ]
     },
@@ -1722,6 +1672,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Why Trump is releasing classified files about Bigfoot - podcast",
+          "sommario": "Reged Ahmad and Jonathan Yerushalmy take a journey into the paranormal this week. They look at why the US government has just released official files into documentation of suspected Bigfoot sightings.",
+          "link": "https://www.theguardian.com/us-news/audio/2026/dec/02/why-trump-is-releasing-classified-files-about-bigfoot-podcast",
+          "pubblicato": "2026-12-02T05:13:19+00:00"
+        },
+        {
           "titolo": "Sluggish USWNT loses 1-0 to Jamaica: What went wrong, and what does it mean for the World Cup?",
           "sommario": "A fantastic Jamaica performance saw the Reggae Girlz get their first-ever goal and win against the US A well-organized, composed Jamaica side scored their first-ever goal against the US, and the home side’s late push for an equalizer never bore fruit as Emma.",
           "link": "https://www.theguardian.com/football/2026/dec/01/uswnt-jamaica-concacaf-world-cup",
@@ -1744,12 +1700,6 @@
           "sommario": "Legislation will narrow environmental and legal reviews to speed up big energy and infrastructure projects The US ⁠House of Representatives has voted to pass legislation that will create the most sweeping reforms of federal permitting rules for big energy and.",
           "link": "https://www.theguardian.com/us-news/2026/dec/01/house-baaja-energy-bill",
           "pubblicato": "2026-12-02T00:27:09+00:00"
-        },
-        {
-          "titolo": "Christa Pike to leave prison infirmary two months after botched execution",
-          "sommario": "Pike has been in isolation since leaving Tennessee hospital following failed execution that spurred global outcry Tennessee officials have agreed to move Christa Pike out of a prison infirmary where she has been in isolation since returning to prison after.",
-          "link": "https://www.theguardian.com/us-news/2026/dec/01/christa-pike-prison-infirmary-execution-tennessee",
-          "pubblicato": "2026-12-02T00:23:33+00:00"
         }
       ]
     },
@@ -1862,7 +1812,32 @@
       "nome": "Italia Che Cambia",
       "url": "https://www.italiachecambia.org/feed/",
       "attivo": true,
-      "articoli": []
+      "articoli": [
+        {
+          "titolo": "Riforma della caccia, tutto rinviato al 2027. Le associazioni: la partita è ancora aperta",
+          "sommario": "Il voto sulla riforma della caccia non arriverà prima di gennaio 2027. La conferenza dei capigruppo della Camera ha fissato al nuovo anno l’esame degli articoli e il voto finale del provvedimento.",
+          "link": "https://www.italiachecambia.org/news/riforma-della-caccia-tutto-rinviato-2027/",
+          "pubblicato": "2026-12-01T10:59:12+00:00"
+        },
+        {
+          "titolo": "A Milano c’è il Bar BIP, dove il caffè si serve senza fretta e l’inclusione diventa lavoro",
+          "sommario": "“Bip” è il suono che in televisione copre una parolaccia, qualcosa che si vuole censurare o nascondere.",
+          "link": "https://www.italiachecambia.org/2026/12/bar-bip-milano/",
+          "pubblicato": "2026-12-01T07:29:04+00:00"
+        },
+        {
+          "titolo": "Che costi ha la sostenibilità? Ce lo racconta il paesaggio sardo",
+          "sommario": "La Sardegna cambia. Cambiano le stagioni, la consistenza della terra, il colore dei campi e il ritmo delle piogge. Cambia anche il modo in cui osserviamo ciò che ci circonda.",
+          "link": "https://www.italiachecambia.org/2026/12/costi-sostenibilita-paesaggio/",
+          "pubblicato": "2026-12-01T07:28:24+00:00"
+        },
+        {
+          "titolo": "Bombe carta e bombe di guano: Roma e le cose che non vediamo – 1/12/2026",
+          "sommario": "Guardalo ora #Storni GreenMe – Sembra un film di Hitchcock, ma è Roma: a Montesacro piovono escrementi di storni (e i residenti escono con l’ombrello) ilMeteo – Roma, emergenza storni a Montesacro: perché migliaia di uccelli scelgono la città per dormire?",
+          "link": "https://www.italiachecambia.org/podcast/bombe-carta-e-storni-roma/",
+          "pubblicato": "2026-12-01T06:43:25+00:00"
+        }
+      ]
     },
     "https://clb.org.hk/en/feed.xml": {
       "nome": "China Labour Bulletin (CLB)",

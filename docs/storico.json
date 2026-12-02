@@ -2,12 +2,12 @@
   "episodi": [
     {
       "data": "2026-12-02",
-      "titolo": "Notiziario radiofonico del 2 dicembre 2026",
-      "descrizione": "Edizione del notiziario radiofonico con approfondimenti su politica estera, tecnologia, salute e cronaca.",
+      "titolo": "Notiziario del 2 dicembre 2026",
+      "descrizione": "Il notiziario odierno copre la difficile situazione umanitaria a Kiev tra gelo e blackout, il respingimento dell'indipendenza di Bougainville in Papua Nuova Guinea e il nuovo record di riscaldamento globale.",
       "filename": "notiziario-2026-12-02.mp3",
-      "descrizione_breve": "2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, Droni a lungo raggio, Mercato auto, L'America è senza immigrati.",
-      "durata_secondi": 915.935964,
-      "dimensione": 14656199,
+      "descrizione_breve": "2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, La Terra ha appena battuto, Mercato auto, Patriot e THAAD.",
+      "durata_secondi": 2115.34093,
+      "dimensione": 33846377,
       "modalita": "llm",
       "categorie": [
         "italia",
@@ -23,7 +23,7 @@
       "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
       "velocita": 1.1,
       "tts_motore": "google",
-      "pubblicato": "2026-12-02T05:07:46.114675+00:00",
+      "pubblicato": "2026-12-02T06:10:25.375834+00:00",
       "guid": "notiziario-2026-12-02"
     },
     {
