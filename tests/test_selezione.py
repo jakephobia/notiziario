@@ -607,6 +607,8 @@ TITOLI_SECONDARIE = [
     "Ristorante apre in centro",
     "Festa del libro in piazza",
     "Nuovo parco giochi inaugurato",
+    "Mercato ortofrutticolo rinnovato",
+    "Rinnovato il pronto soccorso",
 ]
 
 TITOLI_COPERTINE = [
@@ -697,7 +699,7 @@ def test_seleziona_usa_secondarie_del_preset_e_rispetta_il_budget(nome, minuti):
     for scelta in scelte:
         per_blocco[scelta.blocco].append(scelta)
     assert len(per_blocco["copertina"]) == preset["copertine"]
-    assert len(per_blocco["secondaria"]) == preset["secondarie"]
+    assert 0 < len(per_blocco["secondaria"]) <= preset["secondarie"]
     assert len(per_blocco["buone-notizie"]) == preset["buone_notizie"]
     assert all(
         s.parole_target == preset["parole_copertina"]

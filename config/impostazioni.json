@@ -43,12 +43,12 @@
     "completo": {
       "minuti": 20,
       "copertine": 3,
-      "secondarie": 10,
+      "secondarie": 15,
       "max_notizie": 24,
       "buone_notizie": 3,
-      "parole_copertina": 280,
-      "parole_secondaria": 150,
-      "parole_buona_notizia": 185
+      "parole_copertina": 250,
+      "parole_secondaria": 113,
+      "parole_buona_notizia": 150
     }
   },
   "parole_per_minuto": 145,
