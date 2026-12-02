@@ -1,5 +1,5 @@
 {
-  "generato": "2026-12-02T06:57:42+00:00",
+  "generato": "2026-12-02T07:09:27+00:00",
   "fonti": {
     "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml": {
       "nome": "ANSA",
@@ -44,10 +44,16 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Istanza di revisione per Stasi, 'logico il racconto sul ritrovamento del corpo'",
+          "titolo": "L'Accademia degli orrori, studenti violentati e segregati",
+          "sommario": "Il manette il promotore dell'istituto di studi umanistici e quattro professori",
+          "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/01/laccademia-degli-orrori-studenti-violentati-e-segregati_4b13a34c-15aa-4888-aedd-3b034eb85721.html",
+          "pubblicato": "2026-12-02T06:59:11+00:00"
+        },
+        {
+          "titolo": "Istanza di revisione per Alberto Stasi: 'Logico il racconto sul ritrovamento del corpo'",
           "sommario": "A marzo il giudizio di ammissibilità da parte della Corte d'appello di Brescia",
           "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/01/a-marzo-udienza-a-brescia-per-le-istanze-di-revisione-della-condanna-di-stasi_d99506bc-849f-462d-9304-51b541f94460.html",
-          "pubblicato": "2026-12-02T04:47:50+00:00"
+          "pubblicato": "2026-12-02T06:54:10+00:00"
         },
         {
           "titolo": "Imprenditrice rapita e uccisa, pm 'è stato un femminicidio di 'ndrangheta'",
@@ -66,12 +72,6 @@
           "sommario": "Il tribunale accoglie la richiesta dei genitori preoccupati per le condizioni dei figli",
           "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/01/ansia-e-stress-per-i-bimbi-del-bosco-disposta-visita-neuropsichiatrica_1ab3e273-877c-41af-8a8a-94ff4e16ac8c.html",
           "pubblicato": "2026-12-01T19:50:22+00:00"
-        },
-        {
-          "titolo": "'Prove nascoste su Garlasco', il fascicolo sulle indagini del Ris",
-          "sommario": "Ipotesi depistaggio, nel mirino pm il capitano Marino. Teste: 'Mi disse di test negativo'",
-          "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/01/prove-nascoste-su-garlasco-il-fascicolo-sulle-indagini-del-ris_61230da8-ed9c-4cca-ba6f-83eed83b0858.html",
-          "pubblicato": "2026-12-01T19:42:56+00:00"
         }
       ]
     },
@@ -538,10 +538,16 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Dal figlio a Bill Gates a Obama, gli omaggi all’«oracolo di Omaha»",
+          "titolo": "Nvidia, Huang al Congresso: i nostri chip introdotti illegamente in Cina. Vance mi ha chiesto di tornare",
+          "sommario": "Durante un’audizione cruciale al Congresso americano, l’amministratore delegato di Nvidia, Jensen Huang, ha ammesso per la prima volta che i chip della sua azienda sono stati introdotti illegalmente in Cina,.",
+          "link": "https://www.ilsole24ore.com/art/nvidia-huang-congresso-nostri-chip-introdotti-illegamente-cina-vance-mi-ha-chiesto-tornare-AJ8ASHZC",
+          "pubblicato": "2026-12-02T06:52:00+00:00"
+        },
+        {
+          "titolo": "Dal figlio a Bill Gates a Obama, gli omaggi all’«Oracolo di Omaha»",
           "sommario": "La morte di Warren Buffett a 96 anni ha suscitato reazioni dal mondo degli affari e della filantropia, oltre che da parte di amici e familiari. Poco dopo l’annuncio della.",
           "link": "https://www.ilsole24ore.com/art/dal-figlio-bill-gates-obama-omaggi-all-oracolo-omaha-AJUmmGZC",
-          "pubblicato": "2026-12-02T06:46:28+00:00"
+          "pubblicato": "2026-12-02T06:46:00+00:00"
         },
         {
           "titolo": "No Ue ai controlli sull’export in Cina imposti dagli Stati Uniti",
@@ -560,12 +566,6 @@
           "sommario": "Occhio al marchio registrato in Cina. Sono circa 50 milioni i cosiddetti depositi speculativi perché rimangono solo sulla carta. Cosi Pechino ha cambiato dopo quarant’anni le regole del gioco imponendo.",
           "link": "https://www.ilsole24ore.com/art/rivoluzione-pechino-obbligo-utilizzo-tutelare-marchi-registrati-AJCKcKXC",
           "pubblicato": "2026-12-01T19:30:42+00:00"
-        },
-        {
-          "titolo": "Nvidia, Trump valuta acquisto quota da parte del governo. Huang al Congresso sui chip alla Cina: «Rispettate tutte le leggi»",
-          "sommario": "L’amministratore delegato difende il gruppo dalle accuse di aver favorito l’accesso di Pechino ai semiconduttori americani. Dopo lo scandalo che ha portato alle sue dimissioni e al successivo reintegro, Nvidia rafforza i controlli sulle esportazioni",
-          "link": "https://www.ilsole24ore.com/art/nvidia-huang-congresso-caso-chip-cina-abbiamo-rispettato-tutte-leggi-AJy03XYC",
-          "pubblicato": "2026-12-01T15:03:00+00:00"
         }
       ]
     },
@@ -631,6 +631,12 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "Mercedes e Meta, gli occhiali smart ricevono l’audio dell’auto",
+          "sommario": "Gli occhiali di Meta potranno fare da uscita audio per il navigatore delle Mercedes. La casa tedesca ha annunciato l’accordo il 1° dicembre e nel 2027 comincerà dagli Stati Uniti, con alcuni modelli della gamma.",
+          "link": "https://www.hdblog.it/indossabili/articoli/n678967/mercedes-meta-occhiali-smart-audio-auto-mb-os/",
+          "pubblicato": "2026-12-02T05:55:00+00:00"
+        },
+        {
           "titolo": "NVIDIA svela Nemotron 4, il modello Super arriverà a inizio 2027",
           "sommario": "NVIDIA ha annunciato Nemotron 4, una nuova famiglia di modelli a pesi aperti. Il primo a uscire sarà Nemotron 4 Super, atteso all’inizio del 2027, poi toccherà a Ultra e Lightning.",
           "link": "https://www.hdblog.it/nvidia/articoli/n678972/nvidia-nemotron-4-super-2027-modelli-aperti/",
@@ -653,12 +659,6 @@
           "sommario": "Il mese di dicembre potrebbe sbloccare una volta per tutte il dossier Tesla Assisted Driving ( TAD ), ovvero il nome scelto per portare in Europa il sistema FSD (Supervised).",
           "link": "https://www.hdmotori.it/tesla-fsd-tad-europa-omologazione-commissione-europea/",
           "pubblicato": "2026-12-01T18:00:15+00:00"
-        },
-        {
-          "titolo": "Meta Muse Charm, partono i preordini negli USA: ecco quanto costa",
-          "sommario": "Meta Muse Charm è finalmente disponibile ai preordini: come anticipato dai leaker, costa 299 dollari. Le consegne effettive inizieranno dopodomani, 3 dicembre; naturalmente per ora è disponibile solo negli Stati Uniti.",
-          "link": "https://www.hdblog.it/indossabili/articoli/n678981/meta-muse-charm-preordini-quando-usa/",
-          "pubblicato": "2026-12-01T17:45:00+00:00"
         }
       ]
     },
@@ -667,6 +667,12 @@
       "url": "https://www.editorialedomani.it/rss",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "È morto Warren Buffett a 96 anni, Obama: «Cercava tenacemente il valore»",
+          "sommario": "L’investitore statunitense ha guidato per decenni il fondo Berkshire Hathaway, che prima di diventare un colosso degli investimenti, era una società tessile in declino.",
+          "link": "https://www.editorialedomani.it/politica/mondo/warren-buffett-morto-96-anni-obama-bill-gates-wall-street-pr6xxxac",
+          "pubblicato": "2026-12-02T06:53:10+00:00"
+        },
         {
           "titolo": "Pochi bambini, la società invecchia: serve una cultura dell’età anziana attiva",
           "sommario": "Occorre imparare a dare spazio, forma e significato alla nuova durata dell’esistenza. Ciò significa riconoscere il diritto al riposo e alla lentezza, ma anche rendere possibile continuare a scegliere e sentirsi parte di una rete di relazioni.",
@@ -690,12 +696,6 @@
           "sommario": "L’inchiesta della procura di Roma, secondo quanto rivela Repubblica, sarebbe sulla certificazione dei requisiti. Sulla nomina c’era stata la spinta politica della Lega: Pepe è molto vicino al deputato e imprenditore Angelucci.",
           "link": "https://www.editorialedomani.it/politica/italia/mario-pepe-covip-curriculum-falso-indagato-swmexb14",
           "pubblicato": "2026-12-01T20:19:35+00:00"
-        },
-        {
-          "titolo": "Come fermare i fanatismi in nome di ebrei e cristiani",
-          "sommario": "",
-          "link": "https://www.editorialedomani.it/idee/commenti/ebrei-cristiani-attacchi-coloni-chiese-cisgiordania-jlmnpkzb",
-          "pubblicato": "2026-12-01T20:04:52+00:00"
         }
       ]
     },
@@ -742,34 +742,34 @@
       "attivo": true,
       "articoli": [
         {
-          "titolo": "Compianto per la caduta di Pedro Sanchez. Via i visionari, avanti gli opportunisti",
-          "sommario": "Poco più che ragazzino divenni un fan sfegatato di John Fitzgerald Kennedy e del Kennedismo.",
-          "link": "https://www.ilfattoquotidiano.it/2026/12/02/pedro-sanchez-crisi-sinistra-europea-analisi-pellizzetti/8589709/",
-          "pubblicato": "2026-12-02T05:24:06+00:00"
+          "titolo": "Identikit dei super ricchi italiani: per il 60% sono ereditieri (e il fisco li favorisce). Perché serve una tassa minima sui grandi patrimoni",
+          "sommario": "Pubblichiamo un estratto dal saggio I ricchi nell’Italia di oggi di Demetrio Gabbuti, Demetrio Guzzardi e Salvatore Morelli, tratto dal sessantesimo annale di Fondazione Giangiacomo Feltrinelli, “Questione di Classe”, a cura di Luciano Fasano, Alessandro.",
+          "link": "https://www.ilfattoquotidiano.it/2026/12/02/identikit-dei-super-ricchi-italiani-per-il-60-sono-ereditieri-e-il-fisco-li-favorisce-perche-serve-una-tassa-minima-sui-grandi-patrimoni/8587575/",
+          "pubblicato": "2026-12-02T06:56:12+00:00"
         },
         {
-          "titolo": "“I Knicks non andranno alla casa Bianca, non vogliono incontrare Trump”: l’indiscrezione di “The Athletic”",
-          "sommario": "I New York Knicks potrebbero rinunciare alla visita alla Casa Bianca per celebrare il titolo NBA conquistato lo scorso giugno.",
-          "link": "https://www.ilfattoquotidiano.it/2026/12/01/new-york-knicks-nba-casa-bianca-visita-trump-non-andranno/8590189/",
-          "pubblicato": "2026-12-01T20:12:23+00:00"
+          "titolo": "Spagna, scontri con banche e fondi Usa: perché la finanza ha scommesso sul dopo Sánchez. L’analisi di Alessandro Volpi",
+          "sommario": "Pubblichiamo l’analisi del voto spagnolo di Alessandro Volpi, docente di Storia contemporanea all’Università di Pisa e autore del recente volume La finanza è colpevole (Einaudi, 2026).",
+          "link": "https://www.ilfattoquotidiano.it/2026/12/02/elezioni-spagna-sanchez-finanza-notizie/8589700/",
+          "pubblicato": "2026-12-02T06:56:09+00:00"
         },
         {
-          "titolo": "Tragedia alla maratona di Filadelfia: Anthony Ellis collassa e poi muore per rabdomiolisi. Un altro caso dopo New York",
-          "sommario": "Il mondo della maratona è nuovamente sotto choc per la morte di un giovane corridore, deceduto dopo aver tagliato il traguardo della 42 chilometri di Filadelfia.",
-          "link": "https://www.ilfattoquotidiano.it/2026/12/01/maratona-filadelfia-morto-anthony-ellis-rabdomiolisi/8590174/",
-          "pubblicato": "2026-12-01T19:35:13+00:00"
+          "titolo": "Scuola, gli insegnanti italiani guadagnano fino al 27% in meno degli impiegati. E i maestri prendono meno degli operai",
+          "sommario": "Gli insegnanti hanno stipendi più bassi dei colleghi europei, ma anche di diverse categorie di lavoratori italiani. Più dei tagli d’organico, è forse un tema che merita priorità. Anche perché adeguare le retribuzioni non costerebbe più di altre politiche.",
+          "link": "https://www.ilfattoquotidiano.it/2026/12/02/stipendi-insegnanti-italiani-europa-analisi-lavoce-info/8589745/",
+          "pubblicato": "2026-12-02T06:56:03+00:00"
         },
         {
-          "titolo": "Bertolucci: “Non mi piace questa formula della Coppa Davis, sembra un Mondiale”. Perché il nuovo format divide tennisti ed ex tennisti",
-          "sommario": "La Coppa Davis continua a dividere il mondo del tennis.",
-          "link": "https://www.ilfattoquotidiano.it/2026/12/01/bertolucci-coppa-davis-non-mi-piace-questa-formula-sembra-un-mondiale/8590154/",
-          "pubblicato": "2026-12-01T19:08:03+00:00"
+          "titolo": "Sicurezza scuole, Valditara annuncia di bloccare i fondi ai Comuni senza certificazioni. Anci: “Penalizza gli enti locali e danneggia le imprese”",
+          "sommario": "Le amministrazioni comunali che non renderanno pubblici i dati sulle certificazioni (incendio, collaudo statico, agibilità) non avranno subito i soldi che spettano loro dal governo. Parola del ministro dell’Istruzione e del Merito, Giuseppe Valditara.",
+          "link": "https://www.ilfattoquotidiano.it/2026/12/02/sicurezza-scuole-valditara-annuncia-di-bloccare-i-fondi-ai-comuni-senza-certificazioni-anci-penalizza-gli-enti-locali-e-danneggia-le-imprese/8590108/",
+          "pubblicato": "2026-12-02T06:55:57+00:00"
         },
         {
-          "titolo": "Il consigliere di Fdi bolla come “antisemite” le proteste verso il contro-documentario Naza in Regione Lombardia",
-          "sommario": "Non si fermano le polemiche dopo la proiezione di lunedì sera in Regione del contro documentario “Naza – the real story” realizzato da riservisti dell’esercito israeliano.",
-          "link": "https://www.ilfattoquotidiano.it/2026/12/01/il-consigliere-di-fdi-bolla-come-antisemite-le-proteste-verso-il-contro-documentario-naza-in-regione-lombardia/8589824/",
-          "pubblicato": "2026-12-01T18:53:33+00:00"
+          "titolo": "Ex lavoratori socialmente utili, svolta sulle pensioni: riconosciuti i contributi pregressi",
+          "sommario": "Una sentenza potrebbe ridare un po’ di fiducia a decine di migliaia di ex lavoratori socialmente utili, altrimenti condannati a pensioni da fame.",
+          "link": "https://www.ilfattoquotidiano.it/2026/12/02/ex-lavoratori-socialmente-utili-svolta-sulle-pensioni-riconosciuti-i-contributi-pregressi/8590134/",
+          "pubblicato": "2026-12-02T06:55:52+00:00"
         }
       ]
     },
@@ -778,6 +778,12 @@
       "url": "https://www.open.online/feed/",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "L’esercito di Israele sgombera i coloni in Cisgiordania dopo gli attacchi alle chiese",
+          "sommario": "12 arresti, ma i fermati non sono sospettati di essere coinvolti negli incendi.",
+          "link": "https://www.open.online/2026/12/02/cisgiordania-israele-sgombero-coloni-ramallah/",
+          "pubblicato": "2026-12-02T06:59:40+00:00"
+        },
         {
           "titolo": "Gli orrori dell’Accademia di Frascati: «Tutti dovevano concedersi al Maestro, ci baciava ovunque»",
           "sommario": "Le carte dell'inchiesta sull'Accademia di Villa Falconieri e sul presidente Luigi Miraglia L'articolo Gli orrori dell’Accademia di Frascati: «Tutti dovevano concedersi al Maestro, ci baciava ovunque» proviene da Open.",
@@ -801,12 +807,6 @@
           "sommario": "Qualche tempo fa le due facevano sapere che non si sopportavano. Ora la francese sarà ad Atreju. E insieme correranno per le elezioni nel 2027 in una campagna parallela. Con buona pace di Salvini.",
           "link": "https://www.open.online/2026/12/02/giorgia-meloni-marine-le-pen-atreju-vannacci-salvini/",
           "pubblicato": "2026-12-02T04:42:13+00:00"
-        },
-        {
-          "titolo": "De Gennaro ha favorito Berlusconi e la mafia? Cosa non torna nella storia di Ilda Boccassini",
-          "sommario": "La giudice racconta nel suo libro i verbali di Cancemi e spiega con precisione quale fu il danno alle indagini dell'epoca. Ma il comportamento dello Squalo con D'Avanzo forse tradisce un travaglio interiore.",
-          "link": "https://www.open.online/2026/12/02/gianni-de-gennaro-berlusconi-cosa-nostra-boccassini/",
-          "pubblicato": "2026-12-02T04:00:11+00:00"
         }
       ]
     },
@@ -1320,6 +1320,18 @@
       "attivo": true,
       "articoli": [
         {
+          "titolo": "‘Sleeps with the fishes’: Big Build official deleted text messages with former CFMEU organiser, inquiry hears",
+          "sommario": "Victorian government bureaucrat Darren Driscoll received message from organiser Joe Myles in June 2022 A Big Build official has been grilled by a royal commission for deleting text messages with a former senior CFMEU organiser.",
+          "link": "https://www.theguardian.com/australia-news/2026/dec/02/victoria-big-build-official-deleted-text-messages-former-cfmeu-organiser-royal-commission-hears-ntwnfb",
+          "pubblicato": "2026-12-02T06:54:25+00:00"
+        },
+        {
+          "titolo": "One person missing and many others rescued as powerful storm hits southern California",
+          "sommario": "Firefighters rescue several people trapped by rising waters as torrential downpour sparks flash floods across LA region An older man was missing and feared dead, and multiple people were rescued from flood waters, as a massive rainstorm pounded the Los.",
+          "link": "https://www.theguardian.com/us-news/2026/dec/01/la-storm-heavy-rain-flooding-california",
+          "pubblicato": "2026-12-02T06:45:21+00:00"
+        },
+        {
           "titolo": "NHS patients in England to be offered AI test that can predict heart attacks a decade in advance",
           "sommario": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart attacks a decade in.",
           "link": "https://www.theguardian.com/society/2026/dec/02/nhs-patients-england-ai-test-predict-heart-attack-risk",
@@ -1336,18 +1348,6 @@
           "sommario": "Poll show society needs ‘cultural reset to stamp out epidemic of violence against women and girls’, say Lib Dems Fewer than half of women would feel confident reporting a sexual assault to the police, polling for the Liberal Democrats has found.",
           "link": "https://www.theguardian.com/society/2026/dec/02/fewer-than-half-women-confident-reporting-sexual-assault-uk-poll",
           "pubblicato": "2026-12-02T06:00:23+00:00"
-        },
-        {
-          "titolo": "Cold case police appeal over unsolved 1978 killing of Bath woman",
-          "sommario": "Detectives in Beryl Culverwell murder inquiry want to trace cheating salesperson who said he saw car leaving her home Detectives have made a fresh appeal for information about the brutal and apparently motiveless killing of a child psychologist in Bath 50.",
-          "link": "https://www.theguardian.com/uk-news/2026/dec/02/beryl-culverwell-1978-murder-inquiry-cold-case-police-appeal-bath",
-          "pubblicato": "2026-12-02T06:00:22+00:00"
-        },
-        {
-          "titolo": "Club revolt sparked by $5 gate fees ends as Football Queensland agrees to review",
-          "sommario": "Rebel clubs say governing body’s changes are ‘positive’ after months of complaints about transparency, fees and centralised control Get our breaking news email, free app or daily news podcast Football Queensland has agreed to commission an independent review.",
-          "link": "https://www.theguardian.com/australia-news/2026/dec/02/football-queensland-kids-soccer-gate-fee-review-grassroots-clubs",
-          "pubblicato": "2026-12-02T05:04:30+00:00"
         }
       ]
     },
@@ -1356,6 +1356,12 @@
       "url": "https://www.aljazeera.com/xml/rss/all.xml",
       "attivo": true,
       "articoli": [
+        {
+          "titolo": "Israeli forces launch operation targeting six illegal West Bank settlements",
+          "sommario": "The operation targeting 'flashpoints of violence' comes a day after Israelis from illegal settlements attacked churches.",
+          "link": "https://www.aljazeera.com/news/2026/12/2/israeli-forces-launch-operation-targeting-six-illegal-west-bank-settlements?traffic_source=rss",
+          "pubblicato": "2026-12-02T06:28:31+00:00"
+        },
         {
           "titolo": "India’s delimitation bill is a blueprint for permanent BJP rule",
           "sommario": "After purging millions from electoral rolls, the Indian state is now set to redraw the map of political representation.",
@@ -1379,12 +1385,6 @@
           "sommario": "Waste piled up for three weeks across Palestinian towns near Jerusalem, forcing residents to burn or bury rubbish.",
           "link": "https://www.aljazeera.com/news/2026/12/2/israeli-landfill-closure-fuels-environmental-crisis-in-occupied-west-bank?traffic_source=rss",
           "pubblicato": "2026-12-02T05:52:42+00:00"
-        },
-        {
-          "titolo": "Bulldozer at glacial lake: Kashmiris protest India building Himalayan road",
-          "sommario": "Excavation near Sheshnag Lake sparks fears of ecological destruction as India pushes through infrastructure projects.",
-          "link": "https://www.aljazeera.com/news/2026/12/2/bulldozer-at-glacial-lake-kashmiris-protest-india-building-himalayan-road?traffic_source=rss",
-          "pubblicato": "2026-12-02T05:37:40+00:00"
         }
       ]
     },

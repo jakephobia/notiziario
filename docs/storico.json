@@ -3,11 +3,11 @@
     {
       "data": "2026-12-02",
       "titolo": "Notiziario del 2 dicembre 2026",
-      "descrizione": "Il notiziario odierno si apre con la situazione umanitaria a Kiev, il voto del Parlamento della Papua Nuova Guinea sull'indipendenza di Bougainville e un'analisi sull'instabilità globale.",
+      "descrizione": "Notizie di attualità dal mondo, dall'Italia e approfondimenti scientifici e tecnologici.",
       "filename": "notiziario-2026-12-02.mp3",
-      "descrizione_breve": "2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, L'era dell'instabilità, Mercato auto, Droni a lungo raggio.",
-      "durata_secondi": 914.246553,
-      "dimensione": 14629032,
+      "descrizione_breve": "2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, Molise il maxi regalo di Natale, Mercato auto, Droni a lungo raggio.",
+      "durata_secondi": 1012.516916,
+      "dimensione": 16201394,
       "modalita": "llm",
       "categorie": [
         "italia",
@@ -23,7 +23,7 @@
       "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
       "velocita": 1.1,
       "tts_motore": "google",
-      "pubblicato": "2026-12-02T06:57:42.432069+00:00",
+      "pubblicato": "2026-12-02T07:09:27.356046+00:00",
       "guid": "notiziario-2026-12-02"
     },
     {
