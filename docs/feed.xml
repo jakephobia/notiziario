@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Wed, 02 Dec 2026 07:09:27 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 06:14:32 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 3 dicembre 2026</title>
+      <description>3 dicembre 2026 - Il modello Minneapolis, L'attacco dei coloni contro una chiesa, Manovra e ingorgo decreti, Addio ansia da ricarica, Arriva il primo piano d'azione.</description>
+      <pubDate>Thu, 03 Dec 2026 06:14:32 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-03</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-03/notiziario-2026-12-03.mp3" length="13262305" type="audio/mpeg" />
+      <itunes:duration>00:13:49</itunes:duration>
+      <itunes:summary>3 dicembre 2026 - Il modello Minneapolis, L'attacco dei coloni contro una chiesa, Manovra e ingorgo decreti, Addio ansia da ricarica, Arriva il primo piano d'azione.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 2 dicembre 2026</title>
       <description>2 dicembre 2026 - A Kiev tra fame, La Papua Nuova Guinea respinge, Molise il maxi regalo di Natale, Mercato auto, Droni a lungo raggio.</description>
