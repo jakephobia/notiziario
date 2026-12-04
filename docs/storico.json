@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-04",
+      "titolo": "Notiziario Radiofonico di Venerdì 4 dicembre 2026",
+      "descrizione": "Notiziario radiofonico completo per la giornata di venerdì 4 dicembre 2026 con approfondimenti dall'Italia e dal mondo, novità scientifiche, tecnologiche, ambientali e buone notizie.",
+      "filename": "notiziario-2026-12-04.mp3",
+      "descrizione_breve": "4 dicembre 2026 - Chi resiste non è solo, Due gradi, Il Consolato di Bruxelles fa, Il futuro ha i loro occhi, Dalla Taunus alla Capri.",
+      "durata_secondi": 1238.247868,
+      "dimensione": 19812980,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-04T06:16:45.010198+00:00",
+      "guid": "notiziario-2026-12-04"
+    },
+    {
       "data": "2026-12-03",
       "titolo": "Notiziario del 3 dicembre 2026",
       "descrizione": "Il notiziario odierno si apre con l'analisi del calo di consenso di Donald Trump dopo i fatti di Minneapolis e l'attacco incendiario contro una chiesa in Cisgiordania.",
