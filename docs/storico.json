@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-07",
+      "titolo": "Notiziario del 7 dicembre 2026",
+      "descrizione": "Il notiziario odierno si apre con le novità tattiche delle forze armate ucraine, l'analisi sulla sicurezza delle infrastrutture critiche in Europa e le polemiche sui fondi destinati alla Tunisia.",
+      "filename": "notiziario-2026-12-07.mp3",
+      "descrizione_breve": "7 dicembre 2026 - Droni e guerra digitale, Sicurezza privata e minacce pubbliche, Come funzionano i falsi aiuti, La maestra mi svegliò e mi, Un giudice stabilisce che OpenAI.",
+      "durata_secondi": 859.173243,
+      "dimensione": 13747974,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-07T06:14:46.770373+00:00",
+      "guid": "notiziario-2026-12-07"
+    },
+    {
       "data": "2026-12-06",
       "titolo": "Notiziario radiofonico del 6 dicembre 2026",
       "descrizione": "Notiziario radiofonico completo con le principali notizie di politica estera, cronaca, tecnologia, ambiente e attualità internazionale e nazionale.",

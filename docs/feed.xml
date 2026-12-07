@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Sun, 06 Dec 2026 06:16:27 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 06:14:46 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 7 dicembre 2026</title>
+      <description>7 dicembre 2026 - Droni e guerra digitale, Sicurezza privata e minacce pubbliche, Come funzionano i falsi aiuti, La maestra mi svegliò e mi, Un giudice stabilisce che OpenAI.</description>
+      <pubDate>Mon, 07 Dec 2026 06:14:46 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-07</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-07/notiziario-2026-12-07.mp3" length="13747974" type="audio/mpeg" />
+      <itunes:duration>00:14:19</itunes:duration>
+      <itunes:summary>7 dicembre 2026 - Droni e guerra digitale, Sicurezza privata e minacce pubbliche, Come funzionano i falsi aiuti, La maestra mi svegliò e mi, Un giudice stabilisce che OpenAI.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario radiofonico del 6 dicembre 2026</title>
       <description>6 dicembre 2026 - Progetti comuni in campo minerario, Il governo Wilson valuta la cancellazione, Xnulinux mostra il desktop di macOS, Valle Limosa, Soldi alla sanità pubblica.</description>
