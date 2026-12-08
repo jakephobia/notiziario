@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Mon, 07 Dec 2026 06:14:46 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 06:14:28 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -16,11 +16,27 @@
     </image>
     <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
     <notiziario:categorie>Italia, Mondo, Tecnologia, Scienza e salute, Ambiente, Buone notizie, Cronaca, Approfondimento</notiziario:categorie>
-    <notiziario:modalita>llm</notiziario:modalita>
+    <notiziario:modalita>fallback</notiziario:modalita>
     <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario di martedì 8 dicembre 2026</title>
+      <description>8 dicembre 2026 - Brasile il governo Lula propone, La Corea del Nord ha chiesto, Condono De Leo, Idrogeno bianco, Omicidio Giacomo Bongiorni a Massa.</description>
+      <pubDate>Tue, 08 Dec 2026 06:14:28 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-08</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-08/notiziario-2026-12-08.mp3" length="13460418" type="audio/mpeg" />
+      <itunes:duration>00:14:01</itunes:duration>
+      <itunes:summary>8 dicembre 2026 - Brasile il governo Lula propone, La Corea del Nord ha chiesto, Condono De Leo, Idrogeno bianco, Omicidio Giacomo Bongiorni a Massa.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>fallback</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 7 dicembre 2026</title>
       <description>7 dicembre 2026 - Droni e guerra digitale, Sicurezza privata e minacce pubbliche, Come funzionano i falsi aiuti, La maestra mi svegliò e mi, Un giudice stabilisce che OpenAI.</description>
