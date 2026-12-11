@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-11",
+      "titolo": "Notiziario di venerdì 11 dicembre 2026",
+      "descrizione": "Notiziario radiofonico completo di venerdì 11 dicembre 2026 con le ultime notizie dall'Italia e dal mondo.",
+      "filename": "notiziario-2026-12-11.mp3",
+      "descrizione_breve": "11 dicembre 2026 - Eisenkot sente Trump e rilancia l'alleanza, Israele Gadi Eisenkot è il nuovo, Dario Amodei di Anthropic è, Oltre la metà delle visite si, Copernicus novembre il primo mese.",
+      "durata_secondi": 1099.162789,
+      "dimensione": 17587765,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-11T06:17:39.508157+00:00",
+      "guid": "notiziario-2026-12-11"
+    },
+    {
       "data": "2026-12-10",
       "titolo": "Notiziario del 10 dicembre 2026",
       "descrizione": "Notiziario radiofonico del 10 dicembre 2026 con le principali notizie di Italia, Mondo, Scienza, Ambiente, Tecnologia e Buone notizie.",
