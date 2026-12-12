@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-12",
+      "titolo": "Notiziario del 12 dicembre 2026",
+      "descrizione": "Il notiziario di sabato 12 dicembre 2026 copre le principali notizie dal mondo e dall'Italia, con approfondimenti su crisi umanitarie, attualità politica, tecnologia e scienza, concludendo con buone notizie sulla biodiversità.",
+      "filename": "notiziario-2026-12-12.mp3",
+      "descrizione_breve": "12 dicembre 2026 - La guerra che uccide due volte, La debole forza dell'inerme, Noi giornalisti davanti alla Storia, Cuba sotto pressione, Accordo in Ue sul 22esimo pacchetto.",
+      "durata_secondi": 1014.919728,
+      "dimensione": 16239847,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-12T06:15:41.009415+00:00",
+      "guid": "notiziario-2026-12-12"
+    },
+    {
       "data": "2026-12-11",
       "titolo": "Notiziario di venerdì 11 dicembre 2026",
       "descrizione": "Notiziario radiofonico completo di venerdì 11 dicembre 2026 con le ultime notizie dall'Italia e dal mondo.",

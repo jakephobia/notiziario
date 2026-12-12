@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Fri, 11 Dec 2026 06:17:39 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:15:41 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 12 dicembre 2026</title>
+      <description>12 dicembre 2026 - La guerra che uccide due volte, La debole forza dell'inerme, Noi giornalisti davanti alla Storia, Cuba sotto pressione, Accordo in Ue sul 22esimo pacchetto.</description>
+      <pubDate>Sat, 12 Dec 2026 06:15:41 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-12</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-12/notiziario-2026-12-12.mp3" length="16239847" type="audio/mpeg" />
+      <itunes:duration>00:16:55</itunes:duration>
+      <itunes:summary>12 dicembre 2026 - La guerra che uccide due volte, La debole forza dell'inerme, Noi giornalisti davanti alla Storia, Cuba sotto pressione, Accordo in Ue sul 22esimo pacchetto.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario di venerdì 11 dicembre 2026</title>
       <description>11 dicembre 2026 - Eisenkot sente Trump e rilancia l'alleanza, Israele Gadi Eisenkot è il nuovo, Dario Amodei di Anthropic è, Oltre la metà delle visite si, Copernicus novembre il primo mese.</description>
