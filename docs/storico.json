@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-14",
+      "titolo": "Notiziario del 14 dicembre 2026",
+      "descrizione": "Il notiziario odierno si apre con il G20 di Miami sotto la presidenza Trump, prosegue con le tensioni politiche in Italia e la cronaca delle manifestazioni romane, concludendosi con segnali di distensione dal nuovo governo israeliano.",
+      "filename": "notiziario-2026-12-14.mp3",
+      "descrizione_breve": "14 dicembre 2026 - Accordo Washington Baku, Al via il G20 a Miami, Da che parte stare, Il campo largo tenta di ricucire, Una possibilità su 20 milioni.",
+      "durata_secondi": 1126.717574,
+      "dimensione": 18028712,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-14T06:13:01.766887+00:00",
+      "guid": "notiziario-2026-12-14"
+    },
+    {
       "data": "2026-12-13",
       "titolo": "Notiziario radiofonico del 13 dicembre 2026",
       "descrizione": "Notiziario radiofonico basato sulle principali notizie di attualità estera, italiana, tecnologia, ambiente e cronaca.",

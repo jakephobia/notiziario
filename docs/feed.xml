@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Sun, 13 Dec 2026 06:15:38 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 06:13:01 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 14 dicembre 2026</title>
+      <description>14 dicembre 2026 - Accordo Washington Baku, Al via il G20 a Miami, Da che parte stare, Il campo largo tenta di ricucire, Una possibilità su 20 milioni.</description>
+      <pubDate>Mon, 14 Dec 2026 06:13:01 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-14</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-14/notiziario-2026-12-14.mp3" length="18028712" type="audio/mpeg" />
+      <itunes:duration>00:18:47</itunes:duration>
+      <itunes:summary>14 dicembre 2026 - Accordo Washington Baku, Al via il G20 a Miami, Da che parte stare, Il campo largo tenta di ricucire, Una possibilità su 20 milioni.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario radiofonico del 13 dicembre 2026</title>
       <description>13 dicembre 2026 - Trump Zelensky, Dalla propaganda al porta a porta, Piazza Fontana, CieID è la seconda app gratuita, Slitta la revisione dell'Ets in Europa.</description>
