@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Mon, 14 Dec 2026 06:13:01 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:15:09 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 15 dicembre 2026</title>
+      <description>15 dicembre 2026 - La lezione indonesiana, Perché sindrome dell'accerchiamento e declino russo, Pancreas casi in aumento fino, Messina Denaro, Condono ancora tensioni nella maggioranza.</description>
+      <pubDate>Tue, 15 Dec 2026 06:15:09 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-15</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-15/notiziario-2026-12-15.mp3" length="12081571" type="audio/mpeg" />
+      <itunes:duration>00:12:35</itunes:duration>
+      <itunes:summary>15 dicembre 2026 - La lezione indonesiana, Perché sindrome dell'accerchiamento e declino russo, Pancreas casi in aumento fino, Messina Denaro, Condono ancora tensioni nella maggioranza.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 14 dicembre 2026</title>
       <description>14 dicembre 2026 - Accordo Washington Baku, Al via il G20 a Miami, Da che parte stare, Il campo largo tenta di ricucire, Una possibilità su 20 milioni.</description>

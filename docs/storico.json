@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-15",
+      "titolo": "Notiziario del 15 dicembre 2026",
+      "descrizione": "Il notiziario di martedì 15 dicembre 2026 copre i principali fatti di cronaca, politica e attualità scientifica, con approfondimenti sulla storia indonesiana, le inchieste giudiziarie su Cosa Nostra e le sfide ambientali globali.",
+      "filename": "notiziario-2026-12-15.mp3",
+      "descrizione_breve": "15 dicembre 2026 - La lezione indonesiana, Perché sindrome dell'accerchiamento e declino russo, Pancreas casi in aumento fino, Messina Denaro, Condono ancora tensioni nella maggioranza.",
+      "durata_secondi": 755.023129,
+      "dimensione": 12081571,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-15T06:15:09.420950+00:00",
+      "guid": "notiziario-2026-12-15"
+    },
+    {
       "data": "2026-12-14",
       "titolo": "Notiziario del 14 dicembre 2026",
       "descrizione": "Il notiziario odierno si apre con il G20 di Miami sotto la presidenza Trump, prosegue con le tensioni politiche in Italia e la cronaca delle manifestazioni romane, concludendosi con segnali di distensione dal nuovo governo israeliano.",
