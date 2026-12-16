@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Tue, 15 Dec 2026 06:15:09 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:13:44 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 16 dicembre 2026</title>
+      <description>16 dicembre 2026 - Carceri israeliane, Politica estera, Trump Putin, Il Parlamento dà il via libera, Microsoft riscrive l'app Xbox per PC.</description>
+      <pubDate>Wed, 16 Dec 2026 06:13:44 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-16</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-16/notiziario-2026-12-16.mp3" length="20219236" type="audio/mpeg" />
+      <itunes:duration>00:21:04</itunes:duration>
+      <itunes:summary>16 dicembre 2026 - Carceri israeliane, Politica estera, Trump Putin, Il Parlamento dà il via libera, Microsoft riscrive l'app Xbox per PC.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 15 dicembre 2026</title>
       <description>15 dicembre 2026 - La lezione indonesiana, Perché sindrome dell'accerchiamento e declino russo, Pancreas casi in aumento fino, Messina Denaro, Condono ancora tensioni nella maggioranza.</description>

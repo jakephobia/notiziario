@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-16",
+      "titolo": "Notiziario del 16 dicembre 2026",
+      "descrizione": "Il notiziario di mercoledì 16 dicembre 2026 analizza le tensioni geopolitiche in Israele, il vertice del G20 negli Stati Uniti, la prospettiva della politica estera americana, le nuove normative europee contro gli abusi sui minori e i progressi dell'intelligenza artificiale in ambito sanitario.",
+      "filename": "notiziario-2026-12-16.mp3",
+      "descrizione_breve": "16 dicembre 2026 - Carceri israeliane, Politica estera, Trump Putin, Il Parlamento dà il via libera, Microsoft riscrive l'app Xbox per PC.",
+      "durata_secondi": 1263.640204,
+      "dimensione": 20219236,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-16T06:13:44.472292+00:00",
+      "guid": "notiziario-2026-12-16"
+    },
+    {
       "data": "2026-12-15",
       "titolo": "Notiziario del 15 dicembre 2026",
       "descrizione": "Il notiziario di martedì 15 dicembre 2026 copre i principali fatti di cronaca, politica e attualità scientifica, con approfondimenti sulla storia indonesiana, le inchieste giudiziarie su Cosa Nostra e le sfide ambientali globali.",
