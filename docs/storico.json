@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-18",
+      "titolo": "Notiziario del 18 dicembre 2026",
+      "descrizione": "Notiziario radiofonico con le principali notizie di politica, economia, esteri e attualità.",
+      "filename": "notiziario-2026-12-18.mp3",
+      "descrizione_breve": "18 dicembre 2026 - I 27 Ue rinviano l'intesa, Slitta ancora la commissione Bilancio, Arriva il sì finale del Consiglio, Difendere la ricerca pubblica, Il paese dove l'età media è.",
+      "durata_secondi": 792.809274,
+      "dimensione": 12685940,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-18T06:13:07.885725+00:00",
+      "guid": "notiziario-2026-12-18"
+    },
+    {
       "data": "2026-12-17",
       "titolo": "Notiziario radiofonico del 17 dicembre 2026",
       "descrizione": "Notiziario radiofonico con le principali notizie dall'Italia e dal mondo: politica internazionale, economia, salute, ambiente, cronaca, tecnologia e buone notizie.",
