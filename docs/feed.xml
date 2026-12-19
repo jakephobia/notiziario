@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Fri, 18 Dec 2026 06:13:07 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 06:14:49 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 19 dicembre 2026</title>
+      <description>19 dicembre 2026 - In Italia si ha paura, La crudeltà, La presidenza irlandese dell'UE prosegue, Volvo cede a Geely il controllo, La Commissione europea rafforza la risposta.</description>
+      <pubDate>Sat, 19 Dec 2026 06:14:49 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-19</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-19/notiziario-2026-12-19.mp3" length="14891928" type="audio/mpeg" />
+      <itunes:duration>00:15:31</itunes:duration>
+      <itunes:summary>19 dicembre 2026 - In Italia si ha paura, La crudeltà, La presidenza irlandese dell'UE prosegue, Volvo cede a Geely il controllo, La Commissione europea rafforza la risposta.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 18 dicembre 2026</title>
       <description>18 dicembre 2026 - I 27 Ue rinviano l'intesa, Slitta ancora la commissione Bilancio, Arriva il sì finale del Consiglio, Difendere la ricerca pubblica, Il paese dove l'età media è.</description>
