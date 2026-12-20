@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Sat, 19 Dec 2026 06:14:49 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 06:12:38 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario radiofonico del 20 dicembre 2026</title>
+      <description>20 dicembre 2026 - JD Vance fischiato e contestato, Il governo contro il Parto Dolce, Venezia il ticket d'ingresso potrà salire, Visti passaporti e proprietà, Un polo logistico al posto.</description>
+      <pubDate>Sun, 20 Dec 2026 06:12:38 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-20</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-20/notiziario-2026-12-20.mp3" length="13240154" type="audio/mpeg" />
+      <itunes:duration>00:13:47</itunes:duration>
+      <itunes:summary>20 dicembre 2026 - JD Vance fischiato e contestato, Il governo contro il Parto Dolce, Venezia il ticket d'ingresso potrà salire, Visti passaporti e proprietà, Un polo logistico al posto.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 19 dicembre 2026</title>
       <description>19 dicembre 2026 - In Italia si ha paura, La crudeltà, La presidenza irlandese dell'UE prosegue, Volvo cede a Geely il controllo, La Commissione europea rafforza la risposta.</description>

@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-20",
+      "titolo": "Notiziario radiofonico del 20 dicembre 2026",
+      "descrizione": "Edizione del venti dicembre 2026 con le principali notizie di politica internazionale, cronaca, sanità e attualità.",
+      "filename": "notiziario-2026-12-20.mp3",
+      "descrizione_breve": "20 dicembre 2026 - JD Vance fischiato e contestato, Il governo contro il Parto Dolce, Venezia il ticket d'ingresso potrà salire, Visti passaporti e proprietà, Un polo logistico al posto.",
+      "durata_secondi": 827.437891,
+      "dimensione": 13240154,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-20T06:12:38.327609+00:00",
+      "guid": "notiziario-2026-12-20"
+    },
+    {
       "data": "2026-12-19",
       "titolo": "Notiziario del 19 dicembre 2026",
       "descrizione": "Edizione del notiziario del 19 dicembre 2026 con focus su economia, geopolitica, tecnologia e cronaca.",
