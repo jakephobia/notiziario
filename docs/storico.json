@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-22",
+      "titolo": "Notiziario del 22 dicembre 2026",
+      "descrizione": "Notiziario radiofonico giornaliero con le principali notizie di Italia, mondo, tecnologia, scienza, ambiente e cronaca.",
+      "filename": "notiziario-2026-12-22.mp3",
+      "descrizione_breve": "22 dicembre 2026 - In Myanmar è genocidio, Putin vuole reclutare oltre mezzo milione, Bruxelles valuta la svolta, 'Nduja tartufi mancette e condono, Nato e Russia rischiano la guerra.",
+      "durata_secondi": 1119.887438,
+      "dimensione": 17919207,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-22T06:18:13.659753+00:00",
+      "guid": "notiziario-2026-12-22"
+    },
+    {
       "data": "2026-12-21",
       "titolo": "Notiziario del 21 dicembre 2026",
       "descrizione": "Il notiziario del 21 dicembre 2026 copre i principali fatti di cronaca internazionale, politica italiana e innovazione tecnologica.",
