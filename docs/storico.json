@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-23",
+      "titolo": "Notiziario del 23 dicembre 2026",
+      "descrizione": "Il notiziario di mercoledì 23 dicembre 2026 analizza la situazione geopolitica con l'attacco al ponte di Crimea, i dati Eurostat sui profughi ucraini e le nuove strategie di cybersicurezza italiana.",
+      "filename": "notiziario-2026-12-23.mp3",
+      "descrizione_breve": "23 dicembre 2026 - Il ponte della Crimea resisterà fino, Oltre 4, Hard Power e Cultural Diplomacy, Cybersicurezza a Palazzo Chigi la Strategia, Ucraina record di bambini uccisi.",
+      "durata_secondi": 1308.183107,
+      "dimensione": 20931856,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-23T06:15:42.187145+00:00",
+      "guid": "notiziario-2026-12-23"
+    },
+    {
       "data": "2026-12-22",
       "titolo": "Notiziario del 22 dicembre 2026",
       "descrizione": "Notiziario radiofonico giornaliero con le principali notizie di Italia, mondo, tecnologia, scienza, ambiente e cronaca.",
