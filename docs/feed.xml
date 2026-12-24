@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Wed, 23 Dec 2026 06:15:42 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:14:23 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 24 dicembre 2026</title>
+      <description>24 dicembre 2026 - Caccia finlandese abbatte un velivolo proveniente, L'Assemblea generale Onu nomina formalmente Pollard, Trump firma il Farm Bill, Sanità digitale.</description>
+      <pubDate>Thu, 24 Dec 2026 06:14:23 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-24</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-24/notiziario-2026-12-24.mp3" length="20122687" type="audio/mpeg" />
+      <itunes:duration>00:20:58</itunes:duration>
+      <itunes:summary>24 dicembre 2026 - Caccia finlandese abbatte un velivolo proveniente, L'Assemblea generale Onu nomina formalmente Pollard, Trump firma il Farm Bill, Sanità digitale.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del 23 dicembre 2026</title>
       <description>23 dicembre 2026 - Il ponte della Crimea resisterà fino, Oltre 4, Hard Power e Cultural Diplomacy, Cybersicurezza a Palazzo Chigi la Strategia, Ucraina record di bambini uccisi.</description>

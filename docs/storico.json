@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-24",
+      "titolo": "Notiziario del 24 dicembre 2026",
+      "descrizione": "Notiziario del 24 dicembre 2026 che copre le principali notizie di politica internazionale, cronaca italiana, scienza e buone notizie.",
+      "filename": "notiziario-2026-12-24.mp3",
+      "descrizione_breve": "24 dicembre 2026 - Caccia finlandese abbatte un velivolo proveniente, L'Assemblea generale Onu nomina formalmente Pollard, Trump firma il Farm Bill, Sanità digitale.",
+      "durata_secondi": 1257.607052,
+      "dimensione": 20122687,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-24T06:14:23.386210+00:00",
+      "guid": "notiziario-2026-12-24"
+    },
+    {
       "data": "2026-12-23",
       "titolo": "Notiziario del 23 dicembre 2026",
       "descrizione": "Il notiziario di mercoledì 23 dicembre 2026 analizza la situazione geopolitica con l'attacco al ponte di Crimea, i dati Eurostat sui profughi ucraini e le nuove strategie di cybersicurezza italiana.",
