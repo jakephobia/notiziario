@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-25",
+      "titolo": "Notiziario radiofonico del 25 dicembre 2026",
+      "descrizione": "Notiziario radiofonico con aggiornamenti dall'Italia e dal mondo, notizie di cronaca, tecnologia, ambiente e il blocco delle buone notizie in chiusura.",
+      "filename": "notiziario-2026-12-25.mp3",
+      "descrizione_breve": "25 dicembre 2026 - Due uomini trovati morti dopo, Infezioni respiratorie in aumento, La pressione esplicita di Webuild, Appello a Mattarella contro la tassa, Isole Canarie.",
+      "durata_secondi": 725.359297,
+      "dimensione": 11606769,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-25T06:14:42.564817+00:00",
+      "guid": "notiziario-2026-12-25"
+    },
+    {
       "data": "2026-12-24",
       "titolo": "Notiziario del 24 dicembre 2026",
       "descrizione": "Notiziario del 24 dicembre 2026 che copre le principali notizie di politica internazionale, cronaca italiana, scienza e buone notizie.",
