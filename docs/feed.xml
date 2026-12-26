@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Fri, 25 Dec 2026 06:14:42 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 06:16:30 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario radiofonico del 26 dicembre 2026</title>
+      <description>26 dicembre 2026 - Soffocato da un boccone di carne, Natale dei Reali inglesi, Ray Ban e Oakley Meta, Natale con 25 gradi a Domodossola, L'ultimo cdm dell'anno del governo Meloni.</description>
+      <pubDate>Sat, 26 Dec 2026 06:16:30 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-26</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-26/notiziario-2026-12-26.mp3" length="13892588" type="audio/mpeg" />
+      <itunes:duration>00:14:28</itunes:duration>
+      <itunes:summary>26 dicembre 2026 - Soffocato da un boccone di carne, Natale dei Reali inglesi, Ray Ban e Oakley Meta, Natale con 25 gradi a Domodossola, L'ultimo cdm dell'anno del governo Meloni.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario radiofonico del 25 dicembre 2026</title>
       <description>25 dicembre 2026 - Due uomini trovati morti dopo, Infezioni respiratorie in aumento, La pressione esplicita di Webuild, Appello a Mattarella contro la tassa, Isole Canarie.</description>
