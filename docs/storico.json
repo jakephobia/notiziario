@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-27",
+      "titolo": "Notizionario di domenica 27 dicembre 2026",
+      "descrizione": "Notiziario radiofonico con le notizie principali dall'Italia e dal mondo di domenica 27 dicembre 2026.",
+      "filename": "notiziario-2026-12-27.mp3",
+      "descrizione_breve": "27 dicembre 2026 - Campo Felice, L'eterna illusione yankee di regolare, La Libia è cruciale, Serbia alle urne per eleggere, Hisense E8T e E8T Pro.",
+      "durata_secondi": 965.922404,
+      "dimensione": 15455755,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-27T06:18:17.039855+00:00",
+      "guid": "notiziario-2026-12-27"
+    },
+    {
       "data": "2026-12-26",
       "titolo": "Notiziario radiofonico del 26 dicembre 2026",
       "descrizione": "Notiziario radiofonico completo con le notizie principali di cronaca, politica, tecnologia, ambiente, esteri e buone notizie.",
