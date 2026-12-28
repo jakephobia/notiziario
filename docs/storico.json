@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-28",
+      "titolo": "Notiziario del 28 dicembre 2026",
+      "descrizione": "Il notiziario odierno si apre con le forti tensioni tra Cuba e Stati Uniti, seguite dal resoconto sulle elezioni presidenziali in Serbia. Spazio poi alla crisi della sanità pubblica in Italia, agli aggiornamenti dal fronte ucraino e alle ultime novità scientifiche e tecnologiche.",
+      "filename": "notiziario-2026-12-28.mp3",
+      "descrizione_breve": "28 dicembre 2026 - Tensione Cuba Usa, L'Ucraina che resiste, La Serbia a Saicic, Diritto alla salute e Sanità pubblica, Saicic verso la vittoria nelle elezioni.",
+      "durata_secondi": 1074.949524,
+      "dimensione": 17200317,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-28T06:14:53.237368+00:00",
+      "guid": "notiziario-2026-12-28"
+    },
+    {
       "data": "2026-12-27",
       "titolo": "Notizionario di domenica 27 dicembre 2026",
       "descrizione": "Notiziario radiofonico con le notizie principali dall'Italia e dal mondo di domenica 27 dicembre 2026.",
