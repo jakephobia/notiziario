@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2026-12-30",
+      "titolo": "Notiziario del 30 dicembre 2026",
+      "descrizione": "Il notiziario del 30 dicembre 2026 analizza la situazione in Iran, l'approvazione della manovra finanziaria italiana, la situazione politica in Spagna, le tragedie in montagna e le prospettive ambientali per il nuovo anno.",
+      "filename": "notiziario-2026-12-30.mp3",
+      "descrizione_breve": "30 dicembre 2026 - Iran la guerra sospesa che nessuno, Su clima, Crans Montana, Manovra il governo pone la fiducia, Telefonata di Putin a Diáz Canel.",
+      "durata_secondi": 1253.672517,
+      "dimensione": 20059994,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2026-12-30T06:13:52.354048+00:00",
+      "guid": "notiziario-2026-12-30"
+    },
+    {
       "data": "2026-12-29",
       "titolo": "Notiziario radiofonico del 29 dicembre 2026",
       "descrizione": "Notiziario radiofonico con le ultime notizie dall'Italia e dal mondo: l'attacco statunitense a Cuba e le reazioni internazionali, la fiducia sulla manovra al Senato, i dati Oms sulla salute, le notizie di cronaca, tecnologia e le buone notizie di chiusura.",

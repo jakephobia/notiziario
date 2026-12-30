@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Tue, 29 Dec 2026 06:18:12 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:13:52 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario del 30 dicembre 2026</title>
+      <description>30 dicembre 2026 - Iran la guerra sospesa che nessuno, Su clima, Crans Montana, Manovra il governo pone la fiducia, Telefonata di Putin a Diáz Canel.</description>
+      <pubDate>Wed, 30 Dec 2026 06:13:52 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2026-12-30</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2026-12-30/notiziario-2026-12-30.mp3" length="20059994" type="audio/mpeg" />
+      <itunes:duration>00:20:54</itunes:duration>
+      <itunes:summary>30 dicembre 2026 - Iran la guerra sospesa che nessuno, Su clima, Crans Montana, Manovra il governo pone la fiducia, Telefonata di Putin a Diáz Canel.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario radiofonico del 29 dicembre 2026</title>
       <description>29 dicembre 2026 - L'azzardo di Washington contro L'Avana, Manovra il governo pone la fiducia, Il leader di Cuba dichiara, Civici il patto tra Onorato, Dalla malaria all'Hiv.</description>
