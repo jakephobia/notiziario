@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2027-01-01",
+      "titolo": "Notiziario del primo gennaio 2027",
+      "descrizione": "Il notiziario odierno apre con il ritiro della missione Unifil in Libano e le riflessioni ambientali di inizio anno. Spazio al messaggio di fine anno di Sergio Mattarella, agli sviluppi internazionali in America Latina e ai progressi nella ricerca scientifica pediatrica.",
+      "filename": "notiziario-2027-01-01.mp3",
+      "descrizione_breve": "1 gennaio 2027 - Libano conclusa la missione Unifil, Il nuovo commissario alle aree protette, Perché il 2027 è l'anno giusto, Israele all'Unicef, Gli attacchi a Cuba ancora.",
+      "durata_secondi": 906.046417,
+      "dimensione": 14497793,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2027-01-01T06:12:49.589494+00:00",
+      "guid": "notiziario-2027-01-01"
+    },
+    {
       "data": "2026-12-31",
       "titolo": "Notiziario radiofonico del 31 dicembre 2026",
       "descrizione": "Edizione del notiziario radiofonico di giovedì 31 dicembre 2026 con le notizie principali dall'Italia e dal mondo, la tecnologia, la salute e le buone notizie di chiusura.",
