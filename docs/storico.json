@@ -1,6 +1,32 @@
 {
   "episodi": [
     {
+      "data": "2027-01-02",
+      "titolo": "Notiziario radiofonico del 2 gennaio 2027",
+      "descrizione": "Le notizie di sabato 2 gennaio 2027: l'emergenza siccità in India, la legge di bilancio in Italia, gli attacchi Usa-Israele in Iran, la presidenza lituana dell'Unione Europea e gli altri fatti della giornata.",
+      "filename": "notiziario-2027-01-02.mp3",
+      "descrizione_breve": "2 gennaio 2027 - India raccolti distrutti e debiti, La manovra guarda alle urne, Parte la presidenza lituana del Consiglio, Francia nella morsa della tempesta Eric, Dai chip ai robot.",
+      "durata_secondi": 893.957664,
+      "dimensione": 14304278,
+      "modalita": "llm",
+      "categorie": [
+        "italia",
+        "mondo",
+        "tecnologia",
+        "scienza-salute",
+        "ambiente",
+        "buone-notizie",
+        "cronaca",
+        "approfondimento"
+      ],
+      "voce": "it-IT-Chirp3-HD-Kore",
+      "voce_label": "Kore - femminile, calda (Google Chirp 3 HD)",
+      "velocita": 1.1,
+      "tts_motore": "google",
+      "pubblicato": "2027-01-02T06:15:43.154054+00:00",
+      "guid": "notiziario-2027-01-02"
+    },
+    {
       "data": "2027-01-01",
       "titolo": "Notiziario del primo gennaio 2027",
       "descrizione": "Il notiziario odierno apre con il ritiro della missione Unifil in Libano e le riflessioni ambientali di inizio anno. Spazio al messaggio di fine anno di Sergio Mattarella, agli sviluppi internazionali in America Latina e ai progressi nella ricerca scientifica pediatrica.",

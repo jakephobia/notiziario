@@ -5,7 +5,7 @@
     <link>https://jakephobia.github.io/notiziario/</link>
     <description>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</description>
     <language>it-it</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:12:49 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:15:43 +0000</lastBuildDate>
     <itunes:author>Notiziario</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:summary>Le notizie del giorno scelte da Jacopo, lette in italiano. Un riassunto quotidiano delle notizie italiane e internazionali.</itunes:summary>
@@ -21,6 +21,22 @@
     <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
     <notiziario:velocita>1.1</notiziario:velocita>
     <notiziario:tts_motore>google</notiziario:tts_motore>
+    <item>
+      <title>Notiziario radiofonico del 2 gennaio 2027</title>
+      <description>2 gennaio 2027 - India raccolti distrutti e debiti, La manovra guarda alle urne, Parte la presidenza lituana del Consiglio, Francia nella morsa della tempesta Eric, Dai chip ai robot.</description>
+      <pubDate>Sat, 02 Jan 2027 06:15:43 +0000</pubDate>
+      <guid isPermaLink="false">notiziario-2027-01-02</guid>
+      <enclosure url="https://github.com/jakephobia/notiziario/releases/download/episodio-2027-01-02/notiziario-2027-01-02.mp3" length="14304278" type="audio/mpeg" />
+      <itunes:duration>00:14:54</itunes:duration>
+      <itunes:summary>2 gennaio 2027 - India raccolti distrutti e debiti, La manovra guarda alle urne, Parte la presidenza lituana del Consiglio, Francia nella morsa della tempesta Eric, Dai chip ai robot.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://jakephobia.github.io/notiziario/copertina.png" />
+      <notiziario:modalita>llm</notiziario:modalita>
+      <notiziario:voce>it-IT-Chirp3-HD-Kore</notiziario:voce>
+      <notiziario:voce_label>Kore - femminile, calda (Google Chirp 3 HD)</notiziario:voce_label>
+      <notiziario:velocita>1.1</notiziario:velocita>
+      <notiziario:tts_motore>google</notiziario:tts_motore>
+    </item>
     <item>
       <title>Notiziario del primo gennaio 2027</title>
       <description>1 gennaio 2027 - Libano conclusa la missione Unifil, Il nuovo commissario alle aree protette, Perché il 2027 è l'anno giusto, Israele all'Unicef, Gli attacchi a Cuba ancora.</description>
